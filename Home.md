@@ -7,7 +7,7 @@ Welcome to the official documentation of **StudyBank**, a project developed for 
 ## Navigation
 
 - [Team](Team)
-- [Project Overview](PAroject-Overview)
+- [[Project Overview]]
 - [Product Vision Board](Product-Vision-Board)
 - [Requirements Specification](Requirements-Specification)
 - [Requirements Prioritisation](Requirements-Prioritisation)
