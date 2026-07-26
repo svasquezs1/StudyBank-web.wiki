@@ -40,7 +40,12 @@ This page contains the functional, non-functional, and logical database requirem
 
 ## Non-Functional Requirements
 
-To be completed.
+- Intuitive and easy-to-use user interface.
+- Responsive design for desktop and mobile devices.
+- Fast page loading.
+- Secure password storage.
+- Restricted access to authenticated users.
+- Compatibility with the latest versions of Google Chrome, Microsoft Edge, and Mozilla Firefox.
 
 ---
 
