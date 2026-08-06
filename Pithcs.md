@@ -13,7 +13,7 @@ StudyBank offers value by reducing the time students spend searching for academi
 StudyBank seeks to create a trusted academic support space where students can share knowledge, find useful resources, and receive help from other members of their university community.
 
 
-Good morning. We're StudyBank.
+## Good morning. We're StudyBank. V2
 
 University students lose time searching for reliable study materials and tutors, because resources are scattered across WhatsApp groups, shared folders, and different platforms.
 
