@@ -13,5 +13,15 @@ StudyBank offers value by reducing the time students spend searching for academi
 StudyBank seeks to create a trusted academic support space where students can share knowledge, find useful resources, and receive help from other members of their university community.
 
 
-v2
+Good morning. We're StudyBank.
+
+University students lose time searching for reliable study materials and tutors, because resources are scattered across WhatsApp groups, shared folders, and different platforms.
+
+StudyBank centralizes that: a web platform for the EAFIT community where students upload and search for study materials, and register as tutors indicating which subjects they teach. Tutor profiles go through approval before appearing in search results, to keep trust within the platform.
+
+*We already have a working MVP: EAFIT users can upload materials and search for tutors quickly and intuitively.*
+
+Our value: less time spent searching for resources, easier access to academic support, and collaborative learning among students.
+
+*We're looking for EAFIT student volunteers to try out the platform and give us feedback before the next sprint.*
 
