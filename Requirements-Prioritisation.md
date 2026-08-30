@@ -23,7 +23,7 @@
 | S | **RF-18.** The system SHOULD PROVIDE registered users WITH THE ABILITY to view tutors sorted from highest to lowest rating. |
 | S | **RF-19.** As soon as a student submits a tutoring request, THE system SHOULD PROVIDE the corresponding tutor WITH a notification. |
 | S | **RF-20.** As soon as a tutor accepts or rejects a request, THE system SHOULD PROVIDE the requesting student WITH a notification. |
-| C | **US-21.** As a registered user, I want to **log out** so that I can end my session securely |
+| M | **US-21.** As a registered user, I want to **log out** so that I can end my session securely |
 | C | **US-22.** As a registered user, I want to **recover my password** so that I can regain access if I forget it |
 | C | **US-23.** As a registered user, I want to **view another user's public profile** so that I can learn more about them |
 | C | **US-24.** As a registered user, I want to **edit a material I uploaded** so that I can correct or update it |
