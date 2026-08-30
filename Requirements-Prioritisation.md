@@ -34,8 +34,8 @@
 | C | **RF-29.** As a registered user, I want to see a panel of the most-downloaded materials so that I discover popular content.
 | C | **US-30.** As a tutor, I want to **view my tutoring statistics** so that I can track my activity |
 | W | **RF-31.** As a registered user, I want to **report inappropriate material** so that the platform stays safe |
-| W | **US-32.**As an administrator, I want to see a **panel of the most-searched subjects/universities** so that I understand platform trends. |
-| W | **US-33.**As a registered user, I want to see a report of the best-rated material per subject so that I quickly find top resources. |
+| W | **RF-32.**As an administrator, I want to see a **panel of the most-searched subjects/universities** so that I understand platform trends. |
+| W | **RF-33.**As a registered user, I want to see a report of the best-rated material per subject so that I quickly find top resources. |
 
  
 
