@@ -4,8 +4,8 @@
 | Priority | RF |
 |---|---|
 | M | **RF-01.** The system shall provide visitors with the ability to register using an institutional email, a password, and academic details (university and major). |
-| M | **RF-02.**The system SHALL provide registered users with the ability to log in using their institutional email and password. |
-| M | **RF-03.**The system SHALL PROVIDE registered users with THE ABILITY TO edit their profile data (university, major, and profile picture) |
+| M | **RF-02.** The system SHALL provide registered users with the ability to log in using their institutional email and password. |
+| M | **RF-03.** The system SHALL PROVIDE registered users with THE ABILITY TO edit their profile data (university, major, and profile picture) |
 | M | **RF-04.** The system SHALL provide registered users with the ability to upload study material, associating it with a subject, a university, and a file type. |
 | M | **RF-05.** The system SHALL PROVIDE registered users with THE ABILITY TO search for study materials using a keyword. |
 | M | **RF-06.** The system SHALL PROVIDE registered users with THE ABILITY TO **filter materials by subject.** |
