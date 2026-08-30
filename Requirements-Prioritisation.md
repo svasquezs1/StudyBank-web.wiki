@@ -10,7 +10,7 @@
 | M | **RF-05.** The system SHALL PROVIDE registered users with THE ABILITY TO search for study materials using a keyword. |
 | M | **RF-06.** The system SHALL PROVIDE registered users with THE ABILITY TO **filter materials by subject.** |
 | M | **RF-07.** The system shall provide registered users with the ability to view the details of a selected material. |
-| M | **RF-08.**The system shall provide registered users with the ability to download a material. |
+| M | **RF-08.** The system shall provide registered users with the ability to download a material. |
 | M | **RF-09.** The system shall provide registered users with the ability to **search for tutors by subject**. |
 | M | **RF-10.** The system shall provide registered users with the ability to **search for tutors by subject**. |
 | M | **RF-11.** The system shall provide students with the ability to request a tutoring session from a tutor, specifying the date, time, and mode (in-person or virtual). |
@@ -18,7 +18,7 @@
 | S | **RF-13.** The system SHOULD PROVIDE registered users with the ability to rate a material on a 1 to 5-star scale after downloading it. |
 | S | **RF-14.** The system SHOULD PROVIDE registered users with the ability to view materials sorted from highest to lowest rating. |
 | S | **RF-15.** THE system SHOULD PROVIDE tutors WITH THE ABILITY TO configure their available schedules. |
-| S | **RF-16.**THE system SHOULD PROVIDE registered users WITH THE ABILITY TO view a tutor's profile along with their average rating. |
+| S | **RF-16.** THE system SHOULD PROVIDE registered users WITH THE ABILITY TO view a tutor's profile along with their average rating. |
 | S | **RF-17.** After completing a tutoring session, THE system SHOULD PROVIDE students WITH THE ABILITY TO rate that session on a 1 to 5-star scale. |
 | S | **RF-18.** The system SHOULD PROVIDE registered users WITH THE ABILITY to view tutors sorted from highest to lowest rating. |
 | S | **RF-19.** As soon as a student submits a tutoring request, THE system SHOULD PROVIDE the corresponding tutor WITH a notification. |
