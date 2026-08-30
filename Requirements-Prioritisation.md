@@ -23,16 +23,17 @@
 | S | **RF-18.** The system SHOULD PROVIDE registered users WITH THE ABILITY to view tutors sorted from highest to lowest rating. |
 | S | **RF-19.** As soon as a student submits a tutoring request, THE system SHOULD PROVIDE the corresponding tutor WITH a notification. |
 | S | **RF-20.** As soon as a tutor accepts or rejects a request, THE system SHOULD PROVIDE the requesting student WITH a notification. |
-| M | **US-21.** As a registered user, I want to **log out** so that I can end my session securely |
-| C | **US-22.** As a registered user, I want to **recover my password** so that I can regain access if I forget it |
-| C | **US-23.** As a registered user, I want to **view another user's public profile** so that I can learn more about them |
-| C | **US-24.** As a registered user, I want to **edit a material I uploaded** so that I can correct or update it |
-| C | **US-25.** As a registered user, I want to **delete a material I uploaded** so that I can remove outdated content |
-| C | **US-26.** As a registered user, I want to **filter materials by university** so that I see content relevant to my institution |
-| C | **US-27.** As a registered user, I want to **comment on or review a material** so that I can share additional feedback |
-| C | **US-28.** As a student, I want to **view the status of my tutoring requests** so that I know if they were accepted |
-| C | **US-29.** As a student, I want to **cancel a tutoring session** so that I can free up the tutor's time if my plans change |
-| C | **US-30.** As a registered user, I want to **see a panel of the most-downloaded materials** so that I discover popular content |
+| M | **RF-21.** As a registered user, I want to **log out** so that I can end my session securely |
+| C | **RF-22.** As a registered user, I want to **recover my password** so that I can regain access if I forget it |
+| C | **RF-23.** As a registered user, I want to **view another user's public profile** so that I can learn more about them |
+| C | **RF-24.** As a registered user, I want to **edit a material I uploaded** so that I can correct or update it |
+| C | **RF-25.** As a registered user, I want to **delete a material I uploaded** so that I can remove outdated content |
+| C | **RF-26.** As a registered user, I want to **comment on or review a material** so that I can share additional feedback |
+| C | **RF-27.** As a student, I want to **view the status of my tutoring requests** so that I know if they were accepted |
+| C | **RF-28.** As a student, I want to **cancel a tutoring session** so that I can free up the tutor's time if my plans change |
+| C | **RF-29.** As a registered user, I want to see a panel of the most-downloaded materials so that I discover popular content.
+| C | **RF-30.** As a tutor, I want to view my tutoring statistics so that I can track my activity.
+ |
 | C | **US-31.** As a tutor, I want to **view my tutoring statistics** so that I can track my activity |
 | W | **US-32.** As a registered user, I want to **report inappropriate material** so that the platform stays safe (not in this sprint) |
 | W | **US-33.** As an administrator, I want to **see a panel of the most-searched subjects/universities** so that I understand platform trends (not in this sprint) |
