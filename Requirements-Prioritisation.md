@@ -33,7 +33,6 @@
 | C | **RF-28.** As a student, I want to **cancel a tutoring session** so that I can free up the tutor's time if my plans change |
 | C | **RF-29.** As a registered user, I want to see a panel of the most-downloaded materials so that I discover popular content.
 | C | **RF-30.** As a tutor, I want to view my tutoring statistics so that I can track my activity.
- |
 | C | **US-31.** As a tutor, I want to **view my tutoring statistics** so that I can track my activity |
 | W | **US-32.** As a registered user, I want to **report inappropriate material** so that the platform stays safe (not in this sprint) |
 | W | **US-33.** As an administrator, I want to **see a panel of the most-searched subjects/universities** so that I understand platform trends (not in this sprint) |
