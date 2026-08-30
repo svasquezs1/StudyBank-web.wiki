@@ -1,28 +1,28 @@
 ## Requirements Prioritisation (MoSCoW)
 **M** = Must have · **S** = Should have · **C** = Could have · **W** = Won't have (this time)
  
-| Priority | US |
+| Priority | RF |
 |---|---|
 | M | **RF-01.** The system shall provide visitors with the ability to register using an institutional email, a password, and academic details (university and major). |
-| M | **US-02.** As a registered user, I want to **log in with my institutional email** so that I can access my account |
-| M | **US-03.** As a registered user, I want to **edit my profile** so that my academic information stays up to date |
-| M | **US-04.** As a registered user, I want to **upload study material** so that I can share it with other students |
-| M | **US-05.** As a registered user, I want to **search materials by keyword** so that I can find what I need quickly |
-| M | **US-06.** As a registered user, I want to **filter materials by subject** so that I only see relevant content |
-| M | **US-07.** As a registered user, I want to **view a material's details** so that I know what I'm about to download |
-| M | **US-08.** As a registered user, I want to **download a material** so that I can study it |
-| M | **US-09.** As a registered user, I want to **register as a tutor** so that I can offer tutoring sessions |
-| M | **US-10.** As a registered user, I want to **search tutors by subject** so that I can find help for a specific course |
-| M | **US-11.** As a student, I want to **request a tutoring session** so that I can get help from a tutor |
-| M | **US-12.** As a tutor, I want to **accept or reject tutoring requests** so that I can manage my schedule |
-| S | **US-13.** As a registered user, I want to **rate a downloaded material** so that I help others find quality content |
-| S | **US-14.** As a registered user, I want to **see materials ranked by rating** so that I find the best resources first |
-| S | **US-15.** As a tutor, I want to **configure my availability** so that students know when I can tutor |
-| S | **US-16.** As a registered user, I want to **view a tutor's profile and rating** so that I can decide whether to book them |
-| S | **US-17.** As a student, I want to **rate a completed tutoring session** so that I can share feedback |
-| S | **US-18.** As a registered user, I want to **see tutors ranked by rating** so that I find the best tutors first |
-| S | **US-19.** As a tutor, I want to **be notified of new tutoring requests** so that I can respond promptly |
-| S | **US-20.** As a student, I want to **be notified when my request is answered** so that I know the outcome |
+| M | **RF-02.**The system SHALL provide registered users with the ability to log in using their institutional email and password. |
+| M | **RF-03.**The system SHALL PROVIDE registered users with THE ABILITY TO edit their profile data (university, major, and profile picture) |
+| M | **RF-04.** The system SHALL provide registered users with the ability to upload study material, associating it with a subject, a university, and a file type. |
+| M | **RF-05.** The system SHALL PROVIDE registered users with THE ABILITY TO search for study materials using a keyword. |
+| M | **RF-06.** The system SHALL PROVIDE registered users with THE ABILITY TO **filter materials by subject.** |
+| M | **RF-07.** The system shall provide registered users with the ability to view the details of a selected material. |
+| M | **RF-08.**The system shall provide registered users with the ability to download a material. |
+| M | **RF-09.** The system shall provide registered users with the ability to **search for tutors by subject**. |
+| M | **RF-10.** The system shall provide registered users with the ability to **search for tutors by subject**. |
+| M | **RF-11.** The system shall provide students with the ability to request a tutoring session from a tutor, specifying the date, time, and mode (in-person or virtual). |
+| M | **RF-12.** The system shall provide tutors with the ability to accept or reject a received tutoring request. |
+| S | **RF-13.** The system SHOULD PROVIDE registered users with the ability to rate a material on a 1 to 5-star scale after downloading it. |
+| S | **RF-14.** The system SHOULD PROVIDE registered users with the ability to view materials sorted from highest to lowest rating. |
+| S | **RF-15.** THE system SHOULD PROVIDE tutors WITH THE ABILITY TO configure their available schedules. |
+| S | **RF-16.**THE system SHOULD PROVIDE registered users WITH THE ABILITY TO view a tutor's profile along with their average rating. |
+| S | **RF-17.** After completing a tutoring session, THE system SHOULD PROVIDE students WITH THE ABILITY TO rate that session on a 1 to 5-star scale. |
+| S | **RF-18.** The system SHOULD PROVIDE registered users WITH THE ABILITY to view tutors sorted from highest to lowest rating. |
+| S | **RF-19.** As soon as a student submits a tutoring request, THE system SHOULD PROVIDE the corresponding tutor WITH a notification. |
+| S | **RF-20.** As soon as a tutor accepts or rejects a request, THE system SHOULD PROVIDE the requesting student WITH a notification. |
 | C | **US-21.** As a registered user, I want to **log out** so that I can end my session securely |
 | C | **US-22.** As a registered user, I want to **recover my password** so that I can regain access if I forget it |
 | C | **US-23.** As a registered user, I want to **view another user's public profile** so that I can learn more about them |
