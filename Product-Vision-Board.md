@@ -9,7 +9,7 @@ The Product Vision Board summarizes the vision, target users, needs, proposed so
   </tr>
   <tr>
     <td colspan="4">
-      To simplify university life and academic workload by developing an accessible platform for all college students nationwide. Promoting learning, teaching diversity, and collaborative work, while helping students achieve better grades, improve study habits, and reduce academic stress.
+      To simplify university life and academic workload by developing an accessible platform for all EAFIT students—promoting learning, diversity in teaching, and collaborative work, while helping students achieve better grades, improve study habits, and reduce academic stress.
     </td>
   </tr>
   <tr>
@@ -40,9 +40,9 @@ The Product Vision Board summarizes the vision, target users, needs, proposed so
     </td>
     <td valign="top">
       <ul>
-        <li><strong>Nationwide coverage and scale:</strong> become the collaborative university repository with the highest number of active class notes and registered tutors nationwide.</li>
-        <li><strong>Democratization of knowledge:</strong> provide equitable access to high-quality study materials for students from any university across the country.</li>
-        <li><strong>Search and scheduling efficiency:</strong> reduce the time needed to find relevant study notes or confirm a tutoring session to under 2 minutes.</li>
+        <li><strong>EAFIT-Wide Coverage and Scale::</strong> Become the leading collaborative university repository with the highest number of active class notes and registered tutors across all faculties at EAFIT.</li>
+        <li><strong>Democratization of knowledge:</strong> Provide equitable access to high-quality study materials for all EAFIT students, regardless of their major or semester.</li>
+        <li><strong>Search and scheduling efficiency:</strong> Reduce the time needed to find relevant study notes or confirm a tutoring session to under 2 minutes.</li>
       </ul>
     </td>
   </tr>
