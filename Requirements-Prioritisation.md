@@ -3,7 +3,7 @@
  
 | Priority | US |
 |---|---|
-| M | **US-01.** As a visitor, I want to **register using my institutional email** so that I can access the platform |
+| M | **RF-01.** The system shall provide visitors with the ability to register using an institutional email, a password, and academic details (university and major). |
 | M | **US-02.** As a registered user, I want to **log in with my institutional email** so that I can access my account |
 | M | **US-03.** As a registered user, I want to **edit my profile** so that my academic information stays up to date |
 | M | **US-04.** As a registered user, I want to **upload study material** so that I can share it with other students |
