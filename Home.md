@@ -13,10 +13,9 @@ Welcome to the official documentation of **StudyBank**, a project developed for 
 - [Requirements Prioritisation](Requirements-Prioritisation)
 - [Domain Model](Domain-Model)
 - [Architecture & Diagrams](Architecture-and-Diagrams)
-- [Activities / Homeworks](Activities-Homeworks)
 - [Meeting Minutes](Meeting-Minutes)
 
 ## Quick links
 
 - [Repository README](../blob/main/README.md)
-- [Project Board](PASTE-PROJECT-BOARD-LINK-HERE)
+- [Project Board](https://github.com/users/svasquezs1/projects/2)
