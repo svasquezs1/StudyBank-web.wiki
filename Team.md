@@ -15,3 +15,23 @@
 - **Project Management:** GitHub Projects.
 - **Documentation:** GitHub Wiki.
 - **Meetings:** Weekly meetings according to the team's availability.
+
+## Git Identity Clarification
+
+During the first sprint, some commits made by **Samuel Serna Patiño** were recorded under the Git identity:
+
+`Juan Serna <juanserna@MacBook-Air-Serna.local>`
+
+This identity was automatically generated from the local macOS environment before the Git user information was properly configured.
+
+The following commits belong to Samuel Serna Patiño:
+
+- `4eae099` — feat: add tutor registration with subject selection
+- `904219b` — feat: add tutor search by subject
+- `4bc7f24` — feat: link tutoring pages from navigation
+
+The Git configuration has since been corrected to:
+
+`Samuel Serna Patiño <sserna@eafit.edu.co>`
+
+Future commits from Samuel will use this identity. The existing commits were left unchanged to preserve the repository history.
