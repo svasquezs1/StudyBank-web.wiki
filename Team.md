@@ -2,11 +2,11 @@
 
 ## Team Members
 
-| Name | GitHub | Contact |
-|------|--------|---------|
-| Samuel Serna Patiño | [@sserna12](https://github.com/sserna12) | sserna@eafit.edu.co |
-| Sebastian Vasquez Saldarriaga | [@svasquezs1](https://github.com/svasquezs1) | svasquezs1@eafit.edu.co |
-| Gisel Lorena Jaramillo Carmona | Pending | gljaramilc@eafit.edu.co |
+| Name | Role | GitHub | Contact |
+|------|------|--------|---------|
+| Sebastián Vásquez Saldarriaga | Backend — Accounts & Materials | [@svasquezs1](https://github.com/svasquezs1) | svasquezs1@eafit.edu.co |
+| Gisel Lorena Jaramillo Carmona | Backend — Materials | [@gljaramilloc](https://github.com/gljaramilloc) | gljaramilc@eafit.edu.co |
+| Samuel Serna Patiño | Backend — Tutoring | [@sserna12](https://github.com/sserna12) | sserna@eafit.edu.co |
 
 ## Ways of Working
 
