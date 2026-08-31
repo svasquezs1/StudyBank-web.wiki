@@ -6,6 +6,21 @@ Each entry follows the standard weekly format: what was done last week, what wil
 
 ---
 
+## Index
+
+- [Sprint 1](#sprint-1)
+  - [Meeting 1 — 16/07/2026](#meeting-1--16072026)
+  - [Meeting 2 — 23/07/2026](#meeting-2--23072026)
+  - [Meeting 3 — 30/07/2026](#meeting-3--30072026)
+  - [Sprint 1 Delivery — 06/08/2026](#-sprint-1-delivery--06082026)
+- [Sprint 2](#sprint-2)
+  - [Meeting 1 — 13/08/2026](#meeting-1--13082026-post-defense)
+  - [Meeting 2 — 20/08/2026](#meeting-2--20082026)
+  - [Meeting 3 — 27/08/2026](#meeting-3--27082026)
+  - [Sprint 2 Delivery — 03/09/2026](#-sprint-2-delivery--03092026)
+
+---
+
 ## Sprint 1
 
 ### Meeting 1 — 16/07/2026
