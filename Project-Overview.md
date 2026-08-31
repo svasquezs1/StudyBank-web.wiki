@@ -48,7 +48,7 @@ Additional tutoring functions, such as requesting tutoring sessions and acceptin
 
 StudyBank is a standalone and self-contained web application. It is not a component of an existing Universidad EAFIT system and does not currently depend on integration with university platforms or third-party academic systems.
 
-The application follows Django’s Model-View-Template architecture and is accessed through a responsive web interface.
+The application follows Django's Model-View-Template architecture and is accessed through a responsive web interface.
 
 ## System Interfaces
 
@@ -84,6 +84,18 @@ The project uses the following software components:
 ### Communication interface
 
 Communication between the browser and the server takes place through standard HTTP or HTTPS requests.
+
+### Memory
+
+No unusual memory constraints apply. The system runs within the resource limits of the free-tier hosting environment used for deployment (PythonAnywhere).
+
+### Operations
+
+StudyBank operates as a standard request-response web application. There are no background batch jobs, scheduled tasks, or long-running processes in the current scope.
+
+### Site adaptation requirements
+
+Each deployment environment (local development vs. production) is configured exclusively through environment variables (`.env`), including the secret key, debug flag, allowed hosts, and optional Cloudflare R2 credentials. No source code changes are required to adapt the system between environments.
 
 ## Environment Configuration
 
@@ -126,16 +138,31 @@ The following features are outside the current MVP:
 
 ## Limitations
 
-- Registration is restricted to institutional email addresses ending in `@eafit.edu.co`.
-- The system currently focuses on Universidad EAFIT students.
-- The platform requires a modern browser and an internet connection.
-- Local file storage is suitable for development but not for a multi-server production deployment.
-- StudyBank is an academic support application and does not process safety-critical or financial information.
-- Accessibility support is currently limited to responsive design and semantic HTML.
+a) **Regulatory policies.** Registration is restricted to institutional email addresses ending in `@eafit.edu.co`; the system does not currently support users from other institutions.
+
+b) **Hardware limitations.** None beyond requiring a device capable of running a modern web browser with internet access.
+
+c) **Interfaces to other applications.** The system depends on Cloudflare R2 for production file storage; if R2 is not configured, file storage falls back to the local filesystem, which is not suitable for a multi-server production deployment.
+
+d) **Parallel operation.** Not applicable; the system does not run in parallel with a legacy system it replaces.
+
+e) **Audit functions.** Not implemented in the current scope. Django's admin panel provides basic staff-only visibility into records, but no dedicated audit log exists yet.
+
+f) **Control functions.** Access to protected actions (uploading material, registering as a tutor, requesting tutoring) is restricted to authenticated users through Django's authentication framework.
+
+g) **Signal handshake protocols.** Not applicable; the system does not communicate with external hardware devices.
+
+h) **Quality requirements.** See the Non-Functional Requirements section in Requirements Specification (usability, performance, security, browser compatibility).
+
+i) **Criticality of the application.** StudyBank is an academic support tool; it does not process financial transactions or safety-critical data. Its failure would inconvenience users but does not pose a safety risk.
+
+j) **Safety and security considerations.** Passwords are stored using Django's default password hashing (PBKDF2); access to protected resources is restricted to authenticated users; tutor profiles require administrative approval before appearing in search results.
+
+k) **Physical/mental considerations.** Not applicable to the current scope of the product.
 
 ## Security Considerations
 
-- Passwords are stored using Django’s password hashing system.
+- Passwords are stored using Django's password hashing system.
 - Protected actions are restricted to authenticated users.
 - Tutor profiles must be approved before appearing in tutor searches.
 - Sensitive configuration values are managed through environment variables.
