@@ -1,8 +1,5 @@
 # Product Vision Board
-
 The Product Vision Board summarizes the vision, target users, needs, proposed solution, and business goals of the StudyBank project.
-
-
 <table>
   <tr>
     <th colspan="4" align="left">Vision</th>
@@ -32,30 +29,26 @@ The Product Vision Board summarizes the vision, target users, needs, proposed so
     </td>
     <td valign="top">
       <ul>
-        <li>Study bank containing course-specific university notes, as well as options for tutoring or study groups.</li>
+        <li>Study bank containing course-specific university notes, as well as tutoring options.</li>
         <li>Rating system for notes and tutors based on user reviews, ranked from highest to lowest.</li>
-        <li>Scheduling feature to book in-person or virtual meetings/sessions with tutors or groups and check their availability.</li>
+        <li>Scheduling feature to book in-person or virtual tutoring sessions and check tutor availability.</li>
         <li>Tutor registration allowing interested students to offer their tutoring services.</li>
       </ul>
     </td>
     <td valign="top">
       <ul>
-        <li><strong>EAFIT-Wide Coverage and Scale::</strong> Become the leading collaborative university repository with the highest number of active class notes and registered tutors across all faculties at EAFIT.</li>
+        <li><strong>EAFIT-Wide Coverage and Scale:</strong> Become the leading collaborative university repository with the highest number of active class notes and registered tutors across all faculties at EAFIT.</li>
         <li><strong>Democratization of knowledge:</strong> Provide equitable access to high-quality study materials for all EAFIT students, regardless of their major or semester.</li>
         <li><strong>Search and scheduling efficiency:</strong> Reduce the time needed to find relevant study notes or confirm a tutoring session to under 2 minutes.</li>
       </ul>
     </td>
   </tr>
 </table>
-
-
 ---
 
 The board includes:
-
 - Vision
 - Target Group
 - Needs
 - Product
 - Business Goals
-
