@@ -11,7 +11,7 @@
 | M | **RF-06.** The system SHALL PROVIDE registered users with THE ABILITY TO **filter materials by subject.** |
 | M | **RF-07.** The system shall provide registered users with the ability to view the details of a selected material. |
 | M | **RF-08.** The system shall provide registered users with the ability to download a material. |
-| M | **RF-09.** The system shall provide registered users with the ability to **search for tutors by subject**. |
+| M | **RF-09.** The system shall provide registered users with the ability to **register as a tutor, indicating the subjects offered**. |
 | M | **RF-10.** The system shall provide registered users with the ability to **search for tutors by subject**. |
 | M | **RF-11.** The system shall provide students with the ability to request a tutoring session from a tutor, specifying the date, time, and mode (in-person or virtual). |
 | M | **RF-12.** The system shall provide tutors with the ability to accept or reject a received tutoring request. |
@@ -28,14 +28,14 @@
 | C | **RF-23.** As a registered user, I want to **view another user's public profile** so that I can learn more about them |
 | C | **RF-24.** As a registered user, I want to **edit a material I uploaded** so that I can correct or update it |
 | C | **RF-25.** As a registered user, I want to **delete a material I uploaded** so that I can remove outdated content |
-| C | **RF-26.** As a registered user, I want to **comment on or review a material** so that I can share additional feedback |
+| C | **RF-26.** THE system SHOULD PROVIDE registered users WITH THE ABILITY TO **filter study materials by university**, so that they can see only the materials relevant to their own institution. |
 | C | **RF-27.** As a student, I want to **view the status of my tutoring requests** so that I know if they were accepted |
 | C | **RF-28.** As a student, I want to **cancel a tutoring session** so that I can free up the tutor's time if my plans change |
-| C | **RF-29.** As a registered user, I want to see a panel of the most-downloaded materials so that I discover popular content.
-| C | **US-30.** As a tutor, I want to **view my tutoring statistics** so that I can track my activity |
+| C | **RF-29.** As a registered user, I want to see a panel of the most-downloaded materials so that I discover popular content. |
+| C | **RF-30.** As a tutor, I want to **view my tutoring statistics** so that I can track my activity |
 | W | **RF-31.** As a registered user, I want to **report inappropriate material** so that the platform stays safe |
-| W | **RF-32.**As an administrator, I want to see a **panel of the most-searched subjects/universities** so that I understand platform trends. |
-| W | **RF-33.**As a registered user, I want to see a report of the best-rated material per subject so that I quickly find top resources. |
+| W | **RF-32.** As an administrator, I want to see a **panel of the most-searched subjects/universities** so that I understand platform trends. |
+| W | **RF-33.** As a registered user, I want to see a report of the best-rated material per subject so that I quickly find top resources. |
 
  
 
