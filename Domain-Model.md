@@ -2,8 +2,6 @@
 
 This page describes the main entities of StudyBank and the relationships between them.
 
-The domain model reflects the current structure of the project and distinguishes between implemented entities and entities planned for later iterations.
-
 ---
 
 ## Entity-Relationship Diagram
@@ -20,6 +18,10 @@ erDiagram
 
     USER ||--o| TUTORPROFILE : "has"
     TUTORPROFILE }o--o{ SUBJECT : "offers"
+
+    USER ||--o{ TUTORINGREQUEST : "requests as student"
+    TUTORPROFILE ||--o{ TUTORINGREQUEST : "receives as tutor"
+    SUBJECT ||--o{ TUTORINGREQUEST : "requested for"
 
     UNIVERSITY {
         int id PK
@@ -68,6 +70,19 @@ erDiagram
         int user_id FK
         boolean is_approved
     }
+
+    TUTORINGREQUEST {
+        int id PK
+        int student_id FK
+        int tutor_id FK
+        int subject_id FK
+        datetime scheduled_at
+        string mode
+        text message
+        string status
+        datetime created_at
+        datetime updated_at
+    }
 ```
 
 ---
@@ -115,6 +130,7 @@ A user may:
 - Belong to an academic program.
 - Upload study materials.
 - Have one tutor profile.
+- Submit tutoring requests as a student.
 - Use a profile picture.
 
 Main attributes:
@@ -177,8 +193,6 @@ Main attributes:
 - `file`: uploaded resource.
 - `uploaded_at`: upload date and time.
 
-The `Course` and `Material` entities belong to the study materials module and may still be under development depending on the current sprint scope.
-
 ---
 
 ### Subject
@@ -215,6 +229,7 @@ Each tutor profile:
 - May offer one or more subjects.
 - Contains an approval status.
 - Is hidden from tutor searches until approved.
+- May receive multiple tutoring requests.
 
 Main attributes:
 
@@ -222,6 +237,29 @@ Main attributes:
 - `is_approved`: indicates whether the tutor has been approved by an administrator.
 
 The relationship between `TutorProfile` and `Subject` is many-to-many.
+
+---
+
+### TutoringRequest
+
+`TutoringRequest` represents a session request sent by a student to a tutor for a specific subject.
+
+A tutoring request belongs to:
+
+- One student (the user who submitted it).
+- One tutor (the `TutorProfile` who receives it).
+- One subject.
+
+Main attributes:
+
+- `student_id`: foreign key referencing `User`.
+- `tutor_id`: foreign key referencing `TutorProfile`.
+- `subject_id`: foreign key referencing `Subject` (`on_delete=PROTECT`, so a subject cannot be deleted while tutoring requests reference it).
+- `scheduled_at`: the requested date and time for the session.
+- `mode`: session mode, either `in_person` or `virtual`.
+- `message`: optional note from the student to the tutor.
+- `status`: request status — `pending` (default), `accepted`, or `rejected`.
+- `created_at` / `updated_at`: timestamps for auditing.
 
 ---
 
@@ -237,6 +275,9 @@ The relationship between `TutorProfile` and `Subject` is many-to-many.
 | Course | One-to-many | Material | Multiple materials may belong to one course. |
 | User | One-to-one | TutorProfile | A user may have at most one tutor profile. |
 | TutorProfile | Many-to-many | Subject | Tutors may offer several subjects, and subjects may have several tutors. |
+| User | One-to-many | TutoringRequest | A user may submit multiple tutoring requests as a student. |
+| TutorProfile | One-to-many | TutoringRequest | A tutor may receive multiple tutoring requests. |
+| Subject | One-to-many | TutoringRequest | A subject may be referenced by multiple tutoring requests. |
 
 ---
 
@@ -253,25 +294,6 @@ A future refactor may unify both entities if the team determines that they repre
 
 ---
 
-## Planned Tutoring Request Entity
-
-A future version of the domain model may include a `TutoringRequest` entity.
-
-Its expected purpose is to connect:
-
-- A student.
-- A tutor.
-- A subject.
-- A proposed date and time.
-- A session mode, such as virtual or in person.
-- A request status, such as pending, accepted, or rejected.
-
-This entity is associated with the planned tutoring request and management requirements.
-
-It is not included in the current diagram because it has not yet been implemented.
-
----
-
 ## Current Implementation Status
 
 The following domain entities are currently implemented:
@@ -279,13 +301,10 @@ The following domain entities are currently implemented:
 - `University`
 - `Program`
 - `User`
-- `Subject`
-- `TutorProfile`
-
-The following entities are part of the documented product domain but may remain under development depending on the sprint status:
-
 - `Course`
 - `Material`
+- `Subject`
+- `TutorProfile`
 - `TutoringRequest`
 
 Implementation status is tracked through GitHub Issues, Pull Requests, and the project board.
