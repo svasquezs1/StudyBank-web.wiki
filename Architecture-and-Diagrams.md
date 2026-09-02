@@ -53,6 +53,41 @@ flowchart LR
 
 ---
 
+## Component Diagram
+ 
+<img width="1209" height="515" alt="image" src="https://github.com/user-attachments/assets/0f614e70-5b9f-4099-8a8b-b471cd2ce8c9" />
+
+
+The diagram shows three components: **accounts**, **materials**, and **tutoring**, along with their connections. The **accounts** component contains the functions:
+
+- Register a new account using an institutional email (`register`).
+- Log in with an institutional email and password (`login`).
+- Edit profile data — university, program, and profile picture (`edit_profile`).
+- Log out of the current session (`logout`).
+
+The **materials** component contains the functions:
+
+- Upload a study material, associating it with a course, university, and file type (`upload`).
+- List all available study materials (`material_list`).
+- View the details of a selected material (`material_detail`).
+- Download a material (`download_material`).
+
+The **tutoring** component contains the functions:
+
+- Register as a tutor, indicating the subjects offered (`register_tutor`).
+- Search for approved tutors by subject (`tutor_search`).
+- Request a tutoring session from a tutor, specifying date, time, and mode (`request_tutoring`).
+- View the student's own tutoring requests and their status (`my_tutoring_requests`).
+- View the tutoring requests received by a tutor (`incoming_tutoring_requests`).
+- Accept a pending tutoring request (`accept_tutoring_request`).
+- Reject a pending tutoring request (`reject_tutoring_request`).
+
+Additionally, the diagram shows that both **materials** and **tutoring** depend on the `login` function of **accounts**: every function in these two components is restricted to authenticated users, so none of them can be executed without a valid session. This dependency is represented with dashed lines directed to the `login` interface.
+
+Finally, all the functionalities represented in this diagram are explicitly available on the web application through buttons, menus, or other navigation options.
+
+---
+
 ## 3. Model-View-Template Pattern
 
 StudyBank follows Django's Model-View-Template pattern.
