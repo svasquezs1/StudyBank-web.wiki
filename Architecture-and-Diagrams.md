@@ -4,6 +4,31 @@ This page describes the current technical architecture of StudyBank, its main co
 
 The application is designed as a standalone Django web system and follows the Model-View-Template architectural pattern.
 
+## Index
+
+- [1. Architecture Overview](#1-architecture-overview)
+- [2. High-Level Architecture Diagram](#2-high-level-architecture-diagram)
+- [Component Diagram](#component-diagram)
+- [3. Model-View-Template Pattern](#3-model-view-template-pattern)
+- [4. Application Modules](#4-application-modules)
+  - [Accounts Module](#accounts-module)
+  - [Materials Module](#materials-module)
+  - [Tutoring Module](#tutoring-module)
+- [5. Request-Response Flow](#5-request-response-flow)
+- [6. Tutor Registration Flow](#6-tutor-registration-flow)
+- [7. Tutor Search Flow](#7-tutor-search-flow)
+- [8. Data Storage](#8-data-storage)
+  - [Relational Database](#relational-database)
+  - [Static Files](#static-files)
+  - [Media Files](#media-files)
+- [9. External Software Components](#9-external-software-components)
+- [10. Environment Configuration](#10-environment-configuration)
+- [Deployment Diagram](#deployment-diagram)
+- [11. Deployment Environments](#11-deployment-environments)
+- [12. Security Architecture](#12-security-architecture)
+- [13. Interface Design](#13-interface-design)
+- [14. Current Architecture Status](#14-current-architecture-status)
+
 ---
 
 ## 1. Architecture Overview
@@ -55,8 +80,7 @@ flowchart LR
 
 ## Component Diagram
  
-<img width="1209" height="515" alt="image" src="https://github.com/user-attachments/assets/0f614e70-5b9f-4099-8a8b-b471cd2ce8c9" />
-
+<img width="100%" style="max-width: 900px;" alt="image" src="https://github.com/user-attachments/assets/0f614e70-5b9f-4099-8a8b-b471cd2ce8c9" />
 
 The diagram shows three components: **accounts**, **materials**, and **tutoring**, along with their connections. The **accounts** component contains the functions:
 
@@ -383,6 +407,22 @@ Actual `.env` files and secret values must not be committed to GitHub.
 
 ---
 
+<img width="100%" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/fad5c470-2f5c-45b9-aa35-a264701fda37" />
+
+The deployment diagram shows two main types of devices: the client (on the left) and the server (in the center), where the application
+runs.
+
+The **client device** is the access point from which users connect to the application. Since it is a web application, users can access it from computers and mobile devices. Each type of device is represented as an independent node, and each operating system has a web browser installed, which allows access to the application.
+
+The **server device**, named `PythonAnywhere Server`, hosts the application. Since it will be deployed on PythonAnywhere, the operating system is specified as Linux. The elements that must be installed on the server are also listed: the programming language, the package manager, the version control system, and the project's components — the web framework and the required libraries (`Pillow`, `django-storages`, `boto3`, `whitenoise`, `python-dotenv`).
+
+The diagram also includes the **project's apps**, which correspond to the application's modules: `accounts`, `materials`, and `tutoring`. It also indicates the file that contains the list of project dependencies (`requirements.txt`).
+
+Finally, the database used is specified — SQLite3 — along with the tables that will be created in the web application, grouped by the app that owns them: `University`, `Program`, and `User` (accounts); `Course` and `Material` (materials); `Subject`, `TutorProfile`, and `TutoringRequest` (tutoring).
+
+The `Cloudflare R2` device is represented without internal details, as it is only used conditionally in production when the corresponding credentials are configured; in local development, uploaded files are stored on the local filesystem instead.
+
+---
 ## 11. Deployment Environments
 
 ### Local Development
