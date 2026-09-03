@@ -23,11 +23,11 @@ The application is designed as a standalone Django web system and follows the Mo
   - [Media Files](#media-files)
 - [9. External Software Components](#9-external-software-components)
 - [10. Environment Configuration](#10-environment-configuration)
-- [11. Deployment Diagram](#deployment-diagram)
-- [12. Deployment Environments](#11-deployment-environments)
-- [13. Security Architecture](#12-security-architecture)
-- [14. Interface Design](#13-interface-design)
-- [15. Current Architecture Status](#14-current-architecture-status)
+- [11. Deployment Diagram](#11-deployment-diagram)
+- [12. Deployment Environments](#12-deployment-environments)
+- [13. Security Architecture](#13-security-architecture)
+- [14. Interface Design](#14-interface-design)
+- [15. Current Architecture Status](#15-current-architecture-status)
 
 ---
 
