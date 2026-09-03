@@ -23,11 +23,11 @@ The application is designed as a standalone Django web system and follows the Mo
   - [Media Files](#media-files)
 - [9. External Software Components](#9-external-software-components)
 - [10. Environment Configuration](#10-environment-configuration)
-- [Deployment Diagram](#deployment-diagram)
-- [11. Deployment Environments](#11-deployment-environments)
-- [12. Security Architecture](#12-security-architecture)
-- [13. Interface Design](#13-interface-design)
-- [14. Current Architecture Status](#14-current-architecture-status)
+- [11. Deployment Diagram](#deployment-diagram)
+- [12. Deployment Environments](#11-deployment-environments)
+- [13. Security Architecture](#12-security-architecture)
+- [14. Interface Design](#13-interface-design)
+- [15. Current Architecture Status](#14-current-architecture-status)
 
 ---
 
@@ -406,6 +406,7 @@ An example configuration file is provided through:
 Actual `.env` files and secret values must not be committed to GitHub.
 
 ---
+## 11. Deployment Diagram
 
 <img width="100%" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/fad5c470-2f5c-45b9-aa35-a264701fda37" />
 
@@ -423,7 +424,7 @@ Finally, the database used is specified — SQLite3 — along with the tables th
 The `Cloudflare R2` device is represented without internal details, as it is only used conditionally in production when the corresponding credentials are configured; in local development, uploaded files are stored on the local filesystem instead.
 
 ---
-## 11. Deployment Environments
+## 12. Deployment Environments
 
 ### Local Development
 
@@ -465,7 +466,7 @@ The specific production deployment platform must be documented once the final de
 
 ---
 
-## 12. Security Architecture
+## 13. Security Architecture
 
 StudyBank applies the following security controls:
 
@@ -483,7 +484,7 @@ Passwords are never stored as plain text.
 
 ---
 
-## 13. Interface Design
+## 14. Interface Design
 
 The user interface follows a shared design system:
 
@@ -506,7 +507,7 @@ All main application pages should extend this shared template to maintain consis
 
 ---
 
-## 14. Current Architecture Status
+## 15. Current Architecture Status
 
 The following components are currently implemented:
 
