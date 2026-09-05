@@ -4,7 +4,7 @@ This page documents the versioned artifacts developed during in-class working se
 
 ## Pitch Versions --- 08/06/2026
 
-See the full text of each version on the [Pitches](Pithces) page.
+See the full text of each version on the [Pitches](Pitches) page.
 
 
 ## Component Diagram Versions --- 08/27/2026
