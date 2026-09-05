@@ -79,8 +79,8 @@ flowchart LR
 ---
 
 ## Component Diagram
- 
-<img width="100%" style="max-width: 900px;" alt="image" src="https://github.com/user-attachments/assets/0f614e70-5b9f-4099-8a8b-b471cd2ce8c9" />
+
+<img width="100%" style="max-width: 900px;" alt="Component Diagram" src="https://github.com/user-attachments/assets/d9bbc5ad-9082-4ec1-8477-ab239b176eef" />
 
 The diagram shows three components: **accounts**, **materials**, and **tutoring**, along with their connections. The **accounts** component contains the functions:
 
