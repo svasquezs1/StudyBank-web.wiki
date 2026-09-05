@@ -14,7 +14,7 @@ The video also walks through the functional requirements already implemented in 
 
 ## Video link Sprint 2
 
-* 
+* https://youtu.be/SBLEIfDHuFg
 
 ---
 
