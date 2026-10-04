@@ -1,6 +1,6 @@
 # Deliverable 2: Solution Design + Functionality Preview
  
-**Sprint 2** · 07/08/2026 – 03/09/2026
+**Sprint 2**
  
 This page shows the project as it was delivered at the end of Sprint 2. Corrections made after the instructor's feedback on this deliverable are documented in [Deliverable 3](Deliverable-3).
  
@@ -396,7 +396,16 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
  
 ## 2. Mockups
  
-> ⚠️ **FALTANTE (corrección del docente — SEB-6, GIS-4, SAM-3):** en el Sprint 2 no se hicieron mockups de las pantallas del sprint (edición de perfil, búsqueda y filtro de materiales, solicitud de tutoría), cada uno respondiendo What, Where y How. Se hacen ahora → van en Deliverable 3.
+> ⚠️ **FALTANTE (corrección del docente):** la plantilla pide mockups o wireframes de las vistas donde se reflejan los requisitos del Sprint 2, respondiendo What, Where y How. No se hicieron. Vistas que deben cubrirse:
+>
+> | Vista | Requisito | Responsable |
+> |---|---|---|
+> | Edit profile | RF-03 | Sebastián (SEB-6) |
+> | Search and filter materials | RF-05, RF-06 | Gisel (GIS-4) |
+> | Tutoring request | RF-11 | Samuel (SAM-3) |
+> | Incoming requests (accept / reject) | RF-12 | Samuel (SAM-3) |
+>
+> RF-21 (log out) es un botón del menú; basta con que aparezca en el navbar de cualquiera de los mockups. Se hacen ahora → van en Deliverable 3.
  
 ---
  
@@ -416,6 +425,14 @@ Main libraries at the end of Sprint 2 (`requirements.txt`):
 | whitenoise | 6.12.0 |
 | python-dotenv | 1.2.2 |
  
+Commits in Sprint 2 by team member (excluding merge commits):
+ 
+| Team member | Commits | Example |
+|---|---|---|
+| Sebastián Vásquez | 4 | `feat: add profile editing form with name, university, program and picture` |
+| Gisel Jaramillo | 3 | `Implementation RF-05 and RF-06: Keyword search and course filtering` |
+| Samuel Serna | 3 | `feat: add tutoring request decision management` |
+ 
 ---
  
 ## 4. Video
@@ -425,7 +442,15 @@ The video (approximately 6 minutes) recaps StudyBank's problem and solution, and
  
 The video walks through the functional requirements completed in Sprint 2: RF-03 and RF-21 (accounts), RF-05 and RF-06 (study materials), and RF-11 and RF-12 (tutoring) — completing all 12 Must-have requirements from the original specification. It also includes a live demonstration of the full flow: editing a profile, searching and filtering materials, and requesting and responding to a tutoring session.
  
-> ⚠️ **FALTANTE (corrección del docente):** la plantilla pide un pitch de 1 minuto presentado por una sola persona y una duración de 4 a 5 minutos; el video dura aproximadamente 6. Se aplica en el video del Deliverable 3.
+> ⚠️ **FALTANTE (corrección del docente):** el video no sigue la estructura de la plantilla, que pide 4 a 5 minutos en total (este dura aproximadamente 6):
+>
+> | Parte | Duración | Contenido |
+> |---|---|---|
+> | Pitch, presentado por **un solo integrante** | 1 min | Integrantes, nombre del proyecto, problema, solución, dónde están y a dónde quieren llegar |
+> | Requisitos del sprint | 2 min | Explicación de los requisitos, **sin leerlos** |
+> | Evidencia | 2 min | Demostración de que se cumplieron los requisitos planeados |
+>
+> Todos los integrantes deben aparecer. Se aplica en el video del Deliverable 3.
  
 ---
  
@@ -458,7 +483,7 @@ Weekly meetings for planning, resolving doubts, assigning issues to each team me
 * 27/08/2026 — [Img 3](https://drive.google.com/file/d/1BMV6lSbTbp5M7QnonoDS8cb4gxRMRIxF/view?usp=sharing), [Img 4](https://drive.google.com/file/d/12PjBsRGZ81nk2KWs15QZkSwZDp1yMfbH/view?usp=sharing)
 Weekly answers by team member: [Weekly Meetings — Sprint 2](Weekly-Meetings#sprint-2).
  
-> ⚠️ **FALTANTE (corrección del docente — SEB-9, GIS-6, SAM-4):** las actas del Sprint 2 se escribieron en plural colectivo ("What did we do"), no con las respuestas individuales de cada integrante, y la reunión del 03/09/2026 quedó sin completar.
+> ⚠️ **FALTANTE (corrección del docente — SEB-9, GIS-6, SAM-4):** las actas del Sprint 2 se escribieron en plural colectivo ("What did we do"), no con las respuestas individuales de cada integrante, y la reunión del 03/09/2026 quedó sin completar. Cada integrante debe responder las tres preguntas de la plantilla: *What did you do last week? What are you going to do this week? Are there any obstacles in the way?*
  
 ### 5.3 Retrospective
  
