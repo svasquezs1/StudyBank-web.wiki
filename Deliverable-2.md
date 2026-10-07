@@ -127,91 +127,80 @@ This model describes the main entities of StudyBank and the relationships betwee
 
 ```mermaid
 erDiagram
-    accounts_university  ||--o{ accounts_program            : "university_id"
-    accounts_university  ||--o{ accounts_user               : "university_id"
-    accounts_program     ||--o{ accounts_user               : "program_id"
-    accounts_university  ||--o{ materials_material          : "university_id"
-    materials_course     ||--o{ materials_material          : "course_id"
-    accounts_user        ||--o{ materials_material          : "uploaded_by_id"
-    accounts_user        ||--|| tutoring_tutorprofile       : "user_id (UNIQUE)"
-    tutoring_tutorprofile ||--o{ tutoring_tutorprofile_subjects : "tutorprofile_id"
-    tutoring_subject     ||--o{ tutoring_tutorprofile_subjects : "subject_id"
-    accounts_user        ||--o{ tutoring_tutoringrequest    : "student_id"
-    tutoring_tutorprofile ||--o{ tutoring_tutoringrequest   : "tutor_id"
-    tutoring_subject     ||--o{ tutoring_tutoringrequest    : "subject_id"
+    UNIVERSITY ||--o{ PROGRAM : "offers"
+    UNIVERSITY ||--o{ USER : "attended by"
+    PROGRAM ||--o{ USER : "enrolled in"
 
-    accounts_university {
-        integer id PK
-        varchar(150) name "UNIQUE"
+    UNIVERSITY ||--o{ MATERIAL : "associated with"
+    COURSE ||--o{ MATERIAL : "categorizes"
+    USER ||--o{ MATERIAL : "uploads"
+
+    USER ||--o| TUTORPROFILE : "has"
+    TUTORPROFILE }o--o{ SUBJECT : "offers"
+
+    USER ||--o{ TUTORINGREQUEST : "requests as student"
+    TUTORPROFILE ||--o{ TUTORINGREQUEST : "receives as tutor"
+    SUBJECT ||--o{ TUTORINGREQUEST : "requested for"
+
+    UNIVERSITY {
+        int id PK
+        string name
     }
 
-    accounts_program {
-        integer id PK
-        varchar(150) name
-        integer university_id FK
+    PROGRAM {
+        int id PK
+        string name
+        int university_id FK
     }
 
-    accounts_user {
-        integer id PK
-        varchar(128) password
-        datetime last_login "NULL"
-        boolean is_superuser
-        varchar(150) first_name
-        varchar(150) last_name
-        boolean is_staff
-        boolean is_active
-        datetime date_joined
-        varchar(254) email "UNIQUE"
-        varchar(100) profile_picture "NULL"
-        integer program_id FK "NULL"
-        integer university_id FK "NULL"
+    USER {
+        int id PK
+        string email
+        string password
+        int university_id FK
+        int program_id FK
+        image profile_picture
     }
 
-    materials_course {
-        integer id PK
-        varchar(150) name
+    COURSE {
+        int id PK
+        string name
     }
 
-    materials_material {
-        integer id PK
-        varchar(200) title
-        text description "NULL"
-        varchar(20) file_type
-        varchar(100) file
+    MATERIAL {
+        int id PK
+        string title
+        text description
+        int uploaded_by_id FK
+        int course_id FK
+        int university_id FK
+        string file_type
+        file file
         datetime uploaded_at
-        integer course_id FK
-        integer university_id FK
-        integer uploaded_by_id FK
     }
 
-    tutoring_subject {
-        integer id PK
-        varchar(100) name "UNIQUE"
+    SUBJECT {
+        int id PK
+        string name
     }
 
-    tutoring_tutorprofile {
-        integer id PK
+    TUTORPROFILE {
+        int id PK
+        int user_id FK
         boolean is_approved
-        integer user_id FK "UNIQUE"
     }
 
-    tutoring_tutorprofile_subjects {
-        integer id PK
-        integer tutorprofile_id FK
-        integer subject_id FK
-    }
-
-    tutoring_tutoringrequest {
-        integer id PK
+    TUTORINGREQUEST {
+        int id PK
+        int student_id FK
+        int tutor_id FK
+        int subject_id FK
         datetime scheduled_at
-        varchar(20) mode
+        string mode
         text message
-        varchar(20) status
+        string status
         datetime created_at
         datetime updated_at
-        integer student_id FK
-        integer tutor_id FK
-        integer subject_id FK
     }
 
 
