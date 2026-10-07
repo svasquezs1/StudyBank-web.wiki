@@ -71,8 +71,14 @@ Image updated on 10/09/2026.
 > - Escribir debajo, de forma explícita, **qué cambió** frente al Deliverable 2.
  
 **Changes from Deliverable 2:**
- 
-> ⚠️ **FALTANTE**
+
+<a href="https://github.com/user-attachments/assets/TU-URL-AQUI" target="_blank">
+  <img width="100%" alt="Relational data model" src="https://github.com/user-attachments/assets/TU-URL-AQUI" />
+</a>
+
+*Click the diagram to open it in full size.*
+
+**Changes from the previous version:** converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
  
 ---
  
