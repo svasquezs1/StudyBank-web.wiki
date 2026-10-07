@@ -73,7 +73,7 @@ Image updated on 10/09/2026.
 **Changes from Deliverable 2:**
 
 <a href="https://github.com/user-attachments/assets/TU-URL-AQUI" target="_blank">
-  <img width="100%" alt="Relational data model" src="https://github.com/user-attachments/assets/TU-URL-AQUI" />
+  <img width="100%" alt="Relational data model" src="...assets/586575e5-9c27-4741-bbef-aee4b5286f24" />
 </a>
 
 *Click the diagram to open it in full size.*
