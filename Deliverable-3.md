@@ -76,7 +76,6 @@ Image updated on 10/09/2026.
   <img style="max-width: 100%; height: auto;" alt="Diagrama detallado" src="https://github.com/user-attachments/assets/2a402fb5-277d-458d-b77e-5760b5a937a4" />
 </a>
 <br>
-<small><i>Haz clic en la imagen para ampliarla.</i></small>
 
 *Click the diagram to open it in full size.*
 
