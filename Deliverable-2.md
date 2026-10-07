@@ -124,17 +124,13 @@ Finally, all the functionalities represented in this diagram are explicitly avai
 This model describes the main entities of StudyBank and the relationships between them, as of Sprint 2.
  
 #### Entity-Relationship Diagram
- 
-```
+
 <img width="100%" style="max-width: 1000px;" alt="Relational data model" src="https://github.com/user-attachments/assets/8f3acb8e-b2bb-4b7e-a21b-68c6ac2725bf" />
 
 **Changes from the previous version:** converted the entity-relationship diagram into a
 relational model with data types, and added the intermediate table
 `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
 
-
-```
- 
 #### Entity Descriptions
  
 ##### University
