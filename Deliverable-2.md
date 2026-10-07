@@ -117,8 +117,6 @@ Additionally, the diagram shows that both **materials** and **tutoring** depend 
  
 Finally, all the functionalities represented in this diagram are explicitly available on the web application through buttons, menus, or other navigation options.
  
-> ⚠️ **FALTANTE:** en el Sprint 2 se implementaron la búsqueda y el filtro de materiales (RF-05 y RF-06, función `search_materials`), pero ni la descripción ni la imagen entregadas los incluyen. La imagen se actualizó el 10/09/2026, ya en el Sprint 3 → va en Deliverable 3.
- 
 ---
  
 ### 1.3 Data Model
