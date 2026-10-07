@@ -125,11 +125,97 @@ This model describes the main entities of StudyBank and the relationships betwee
  
 #### Entity-Relationship Diagram
 
-<img width="100%" style="max-width: 1000px;" alt="Relational data model" src="https://github.com/user-attachments/assets/8f3acb8e-b2bb-4b7e-a21b-68c6ac2725bf" />
+```mermaid
+erDiagram
+    accounts_university  ||--o{ accounts_program            : "university_id"
+    accounts_university  ||--o{ accounts_user               : "university_id"
+    accounts_program     ||--o{ accounts_user               : "program_id"
+    accounts_university  ||--o{ materials_material          : "university_id"
+    materials_course     ||--o{ materials_material          : "course_id"
+    accounts_user        ||--o{ materials_material          : "uploaded_by_id"
+    accounts_user        ||--|| tutoring_tutorprofile       : "user_id (UNIQUE)"
+    tutoring_tutorprofile ||--o{ tutoring_tutorprofile_subjects : "tutorprofile_id"
+    tutoring_subject     ||--o{ tutoring_tutorprofile_subjects : "subject_id"
+    accounts_user        ||--o{ tutoring_tutoringrequest    : "student_id"
+    tutoring_tutorprofile ||--o{ tutoring_tutoringrequest   : "tutor_id"
+    tutoring_subject     ||--o{ tutoring_tutoringrequest    : "subject_id"
 
-**Changes from the previous version:** converted the entity-relationship diagram into a
-relational model with data types, and added the intermediate table
-`tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
+    accounts_university {
+        integer id PK
+        varchar(150) name "UNIQUE"
+    }
+
+    accounts_program {
+        integer id PK
+        varchar(150) name
+        integer university_id FK
+    }
+
+    accounts_user {
+        integer id PK
+        varchar(128) password
+        datetime last_login "NULL"
+        boolean is_superuser
+        varchar(150) first_name
+        varchar(150) last_name
+        boolean is_staff
+        boolean is_active
+        datetime date_joined
+        varchar(254) email "UNIQUE"
+        varchar(100) profile_picture "NULL"
+        integer program_id FK "NULL"
+        integer university_id FK "NULL"
+    }
+
+    materials_course {
+        integer id PK
+        varchar(150) name
+    }
+
+    materials_material {
+        integer id PK
+        varchar(200) title
+        text description "NULL"
+        varchar(20) file_type
+        varchar(100) file
+        datetime uploaded_at
+        integer course_id FK
+        integer university_id FK
+        integer uploaded_by_id FK
+    }
+
+    tutoring_subject {
+        integer id PK
+        varchar(100) name "UNIQUE"
+    }
+
+    tutoring_tutorprofile {
+        integer id PK
+        boolean is_approved
+        integer user_id FK "UNIQUE"
+    }
+
+    tutoring_tutorprofile_subjects {
+        integer id PK
+        integer tutorprofile_id FK
+        integer subject_id FK
+    }
+
+    tutoring_tutoringrequest {
+        integer id PK
+        datetime scheduled_at
+        varchar(20) mode
+        text message
+        varchar(20) status
+        datetime created_at
+        datetime updated_at
+        integer student_id FK
+        integer tutor_id FK
+        integer subject_id FK
+    }
+
+
+```
 
 #### Entity Descriptions
  
