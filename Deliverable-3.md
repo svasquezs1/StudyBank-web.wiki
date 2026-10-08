@@ -412,29 +412,29 @@ Wireframes of the views where the Sprint 2 requirements are reflected. Each mock
 ![Study Material Mockup](https://github.com/user-attachments/assets/6bd7e9f2-5028-4fbf-bb7b-5e31e6607ee1)
 
 *   **What?** 
-    *   Global navigation bar at the top[cite: 2].
-    *   View header with the title "Study material" and a descriptive subtitle[cite: 2].
-    *   Primary action button labeled "Upload material"[cite: 2].
+    *   Global navigation bar at the top.
+    *   View header with the title "Study material" and a descriptive subtitle.
+    *   Primary action button labeled "Upload material".
     *   Search and filter area containing a text input field, a course dropdown menu, a "Search" button, and a "Clear" option[cite: 2].
-    *   Dynamic text indicator showing the number of search results found[cite: 2].
-    *   Result cards displaying the study materials with labels for document type, title, course, university (Universidad EAFIT), uploader email, and an action button[cite: 2].
-    *   Footer containing the platform name and academic project details[cite: 2].
+    *   Dynamic text indicator showing the number of search results found.
+    *   Result cards displaying the study materials with labels for document type, title, course, university (Universidad EAFIT), uploader email, and an action button.
+    *   Footer containing the platform name and academic project details.
 
 *   **Where?** 
-    *   The navigation menu is horizontally aligned at the top edge of the screen[cite: 2].
-    *   The section title and its description are located in the top-left area of the main content section[cite: 2].
-    *   The "Upload material" button is positioned directly below the descriptive text on the left[cite: 2].
-    *   The search bar, course dropdown, and search controls are aligned horizontally on the right side, opposite the main title[cite: 2].
-    *   The results count message is placed centrally, just above the material cards[cite: 2].
-    *   The material result cards are arranged in a grid layout in the lower central area[cite: 2].
-    *   The footer is placed at the very bottom margin of the page[cite: 2].
+    *   The navigation menu is horizontally aligned at the top edge of the screen.
+    *   The section title and its description are located in the top-left area of the main content section.
+    *   The "Upload material" button is positioned directly below the descriptive text on the left.
+    *   The search bar, course dropdown, and search controls are aligned horizontally on the right side, opposite the main title.
+    *   The results count message is placed centrally, just above the material cards.
+    *   The material result cards are arranged in a grid layout in the lower central area.
+    *   The footer is placed at the very bottom margin of the page.
 
 *   **How?** 
-    *   The student clicks the "Upload material" button to navigate to the resource submission form[cite: 2].
-    *   The user types keywords into the search input and selects a specific course from the dropdown menu to filter the content[cite: 2].
-    *   The user clicks the "Search" button to execute the query, which updates the view and displays a confirmation message with the active search parameters[cite: 2].
-    *   The user clicks the "Clear" text link next to the search button to reset all active filters[cite: 2].
-    *   The user clicks the "View Details" button on a specific card to access the full information of that particular document or exam[cite: 2].
+    *   The student clicks the "Upload material" button to navigate to the resource submission form.
+    *   The user types keywords into the search input and selects a specific course from the dropdown menu to filter the content.
+    *   The user clicks the "Search" button to execute the query, which updates the view and displays a confirmation message with the active search parameters.
+    *   The user clicks the "Clear" text link next to the search button to reset all active filters.
+    *   The user clicks the "View Details" button on a specific card to access the full information of that particular document or exam.
  
 #### Tutoring Request (RF-11)
  
@@ -499,7 +499,7 @@ This flow is composed of two main views: finding a tutor and filling out the req
     *   Global navigation bar at the top.
     *   Header featuring the section label "MY TUTORING REQUESTS" and the main title "My requests".
     *   System feedback message confirming the successful submission: "Tutoring request sent successfully. Your request is waiting for the tutor's response."
-    *   A list of request cards displaying the details of the student's tutoring requests[cite: 8].
+    *   A list of request cards displaying the details of the student's tutoring requests.
     *   Each card contains the subject ("Calculo 3"), the target tutor's email, date and time, tutoring mode, current status ("Pending"), and the attached message.
 
 *   **Where?** 
@@ -510,7 +510,7 @@ This flow is composed of two main views: finding a tutor and filling out the req
 
 *   **How?** 
     *   Upon submitting a request, the student is automatically redirected to this view to see the confirmation message[cite: 8].
-    *   The student reviews the details of their submitted requests and verifies that the status is set to "Pending" while awaiting the tutor's response[cite: 8].
+    *   The student reviews the details of their submitted requests and verifies that the status is set to "Pending" while awaiting the tutor's response.
  
 #### Incoming Requests — Accept or Reject (RF-12)
 
