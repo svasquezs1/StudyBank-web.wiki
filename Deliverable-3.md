@@ -79,7 +79,7 @@ Image updated on 10/09/2026.
 
 *Click the diagram to open it in full size.*
 
-#### Changes from the previous version: converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
+**Changes from the previous version:** converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
 
 #### Entity Descriptions
 
@@ -98,7 +98,7 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
+| `id` | INT | PK |
 | `university_id` | INT | FK → `accounts_university` |
 | `name` | VARCHAR(150) | — |
 
