@@ -245,7 +245,7 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
 ### Logo
  
  <p align="center">
-  <img src="https://github.com/user-attachments/assets/93afa1fe-2fc1-4004-9ce8-6935afa5deb4" alt="StudyBank Logo" width="350">
+  <img src="https://github.com/user-attachments/assets/93afa1fe-2fc1-4004-9ce8-6935afa5deb4" alt="StudyBank Logo" width="400">
 </p> 
 
  
