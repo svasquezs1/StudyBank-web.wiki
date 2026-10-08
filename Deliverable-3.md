@@ -438,7 +438,58 @@ Wireframes of the views where the Sprint 2 requirements are reflected. Each mock
  
 #### Tutoring Request (RF-11)
  
-> ⚠️ **FALTANTE (SAM-3 — Samuel):** imagen y respuestas a What, Where y How.
+This flow is composed of two main views: finding a tutor and filling out the request form.
+
+#### Part 1: Find a Tutor View
+
+![Find a Tutor Mockup](image_9814fa.png)
+
+*   **What?** 
+    *   Global navigation bar at the top[cite: 4].
+    *   Header with the section label "TUTOR SEARCH", the main title "Find a tutor", and a brief description[cite: 4].
+    *   Search controls featuring a "Subject" dropdown menu and a "Search" button[cite: 4].
+    *   A result card displaying an approved tutor[cite: 4].
+    *   The tutor result card contains the tutor's email address (`svasquezs1@eafit.edu.co`), the subject they teach ("Calculo 3"), and a "Request tutoring" action button[cite: 4].
+
+*   **Where?** 
+    *   The navigation menu is horizontally aligned at the top edge of the screen[cite: 4].
+    *   The search form and results are enclosed within a large, centered dark card[cite: 4].
+    *   Inside the main container, the title and subtitle are located at the top left[cite: 4].
+    *   The subject dropdown and the "Search" button are horizontally aligned directly below the subtitle[cite: 4].
+    *   The tutor result card is nested inside the main container, positioned below the search controls[cite: 4].
+    *   Inside the result card, the tutor's email is aligned to the left, the subjects to the right, and the action button spans the bottom[cite: 4].
+
+*   **How?** 
+    *   The user interacts with the "Subject" dropdown menu to filter the list of tutors[cite: 4].
+    *   The user clicks the "Search" button to execute the query and display matching tutors[cite: 4].
+    *   The user clicks the "Request tutoring" button on a specific tutor's card to proceed to the session request form[cite: 4].
+
+---
+
+#### Part 2: Request Tutoring Form View
+
+![Request Tutoring Mockup](image_9810fc.png)
+
+*   **What?** 
+    *   Global navigation bar at the top[cite: 3].
+    *   Main container card for the tutoring request form[cite: 3].
+    *   Header featuring the label "TUTORING REQUEST", the title "Request tutoring", and text specifying the target tutor's email address[cite: 3].
+    *   Form fields including a "Subject" dropdown, a "Preferred date and time" picker, a "Tutoring mode" dropdown, and a "Message for the tutor" text area[cite: 3].
+    *   Primary action button labeled "Send request"[cite: 3].
+
+*   **Where?** 
+    *   The global navigation menu remains at the top margin[cite: 3].
+    *   The entire form is enclosed in a dark container centered on the screen[cite: 3].
+    *   The titles and target tutor information are located at the top of the container[cite: 3].
+    *   The input fields (Subject, Date/Time, Mode, Message) are arranged vertically below the header text[cite: 3].
+    *   The "Send request" button is located at the bottom left of the form area[cite: 3].
+
+*   **How?** 
+    *   The student uses the "Subject" dropdown to select the specific class they need help with[cite: 3].
+    *   The student interacts with the date and time picker inputs to set their preferred schedule for the session[cite: 3].
+    *   The student selects the "Tutoring mode" from the provided dropdown list[cite: 3].
+    *   The student types specific details or questions in the "Message for the tutor" text box[cite: 3].
+    *   The student clicks the yellow "Send request" button to submit the application to the selected tutor[cite: 3].
  
 #### Incoming Requests — Accept or Reject (RF-12)
  
