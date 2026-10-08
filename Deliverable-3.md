@@ -242,15 +242,18 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
  
 ## 2. Corporate Image
  
-### Logo
+### Website Logo preview
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/69c8eb42-52bd-4740-87e6-a502b1d8da4e" alt="StudyBank" width="450">
+</p>
  
+### Official StudyBank Logo
  <p align="center">
   <img src="https://github.com/user-attachments/assets/93afa1fe-2fc1-4004-9ce8-6935afa5deb4" alt="StudyBank Logo" width="400">
 </p> 
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/69c8eb42-52bd-4740-87e6-a502b1d8da4e" alt="StudyBank" width="500">
-</p>
+
 
 
  
