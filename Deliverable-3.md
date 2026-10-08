@@ -407,11 +407,34 @@ Wireframes of the views where the Sprint 2 requirements are reflected. Each mock
     *   The user clicks the yellow "Filter" button to apply the criteria and update the results.
     *   The user reviews the materials and clicks the "Download" button on the corresponding card to download the file to their device.
  
-> ⚠️ **FALTANTE (SEB-6 — Sebastián):** imagen y respuestas a What, Where y How.
- 
 #### Search and Filter Materials (RF-05, RF-06)
  
-> ⚠️ **FALTANTE (GIS-4 — Gisel):** imagen y respuestas a What, Where y How.
+![Study Material Mockup](https://github.com/user-attachments/assets/6bd7e9f2-5028-4fbf-bb7b-5e31e6607ee1)
+
+*   **What?** 
+    *   Global navigation bar at the top[cite: 2].
+    *   View header with the title "Study material" and a descriptive subtitle[cite: 2].
+    *   Primary action button labeled "Upload material"[cite: 2].
+    *   Search and filter area containing a text input field, a course dropdown menu, a "Search" button, and a "Clear" option[cite: 2].
+    *   Dynamic text indicator showing the number of search results found[cite: 2].
+    *   Result cards displaying the study materials with labels for document type, title, course, university (Universidad EAFIT), uploader email, and an action button[cite: 2].
+    *   Footer containing the platform name and academic project details[cite: 2].
+
+*   **Where?** 
+    *   The navigation menu is horizontally aligned at the top edge of the screen[cite: 2].
+    *   The section title and its description are located in the top-left area of the main content section[cite: 2].
+    *   The "Upload material" button is positioned directly below the descriptive text on the left[cite: 2].
+    *   The search bar, course dropdown, and search controls are aligned horizontally on the right side, opposite the main title[cite: 2].
+    *   The results count message is placed centrally, just above the material cards[cite: 2].
+    *   The material result cards are arranged in a grid layout in the lower central area[cite: 2].
+    *   The footer is placed at the very bottom margin of the page[cite: 2].
+
+*   **How?** 
+    *   The student clicks the "Upload material" button to navigate to the resource submission form[cite: 2].
+    *   The user types keywords into the search input and selects a specific course from the dropdown menu to filter the content[cite: 2].
+    *   The user clicks the "Search" button to execute the query, which updates the view and displays a confirmation message with the active search parameters[cite: 2].
+    *   The user clicks the "Clear" text link next to the search button to reset all active filters[cite: 2].
+    *   The user clicks the "View Details" button on a specific card to access the full information of that particular document or exam[cite: 2].
  
 #### Tutoring Request (RF-11)
  
