@@ -492,8 +492,27 @@ This flow is composed of two main views: finding a tutor and filling out the req
     *   The student clicks the yellow "Send request" button to submit the application to the selected tutor[cite: 3].
  
 #### Incoming Requests — Accept or Reject (RF-12)
- 
-> ⚠️ **FALTANTE (SAM-3 — Samuel):** imagen y respuestas a What, Where y How.
+
+![Incoming Requests Mockup](https://github.com/user-attachments/assets/a99db663-286a-45a7-a1f7-d7b6faff4db6)
+
+*   **What?** 
+    *   Global navigation bar at the top[cite: 7].
+    *   Header with the section label "TUTORING REQUESTS", the main title "Incoming requests", and a brief descriptive subtitle[cite: 7].
+    *   A detailed request card displaying information about a pending tutoring session[cite: 7].
+    *   The card data includes the subject ("Calculo 3"), the requesting student's email, date and time, tutoring mode, current status ("Pending"), and a specific message from the student[cite: 7].
+    *   Action buttons to respond to the request, labeled "Accept" and "Reject"[cite: 7].
+
+*   **Where?** 
+    *   The navigation menu is positioned horizontally at the top edge of the screen[cite: 7].
+    *   The main title and description are located in the top-left area of the main content container[cite: 7].
+    *   The pending request card is placed centrally below the header text[cite: 7].
+    *   Inside the card, the session details are organized into a two-column layout[cite: 7].
+    *   The "Accept" and "Reject" buttons are vertically stacked in the bottom-left corner of the request card[cite: 7].
+
+*   **How?** 
+    *   The tutor reviews the session details, schedule, and student message directly on the card[cite: 7].
+    *   The tutor clicks the primary yellow "Accept" button to approve the tutoring session[cite: 7].
+    *   Alternatively, the tutor clicks the secondary "Reject" button to decline the student's request[cite: 7].
  
 Log out (RF-21) appears as a button in the navigation bar of the mockups.
  
