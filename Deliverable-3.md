@@ -383,8 +383,7 @@ Corrections requested by the instructor on [Deliverable 2](Deliverable-2), appli
  
 Wireframes of the views where the Sprint 2 requirements are reflected. Each mockup answers: **What?** (main content groups), **Where?** (structure of the information), and **How?** (user interaction).
  
-#### Edit Profile (RF-03)
-### Materials 
+### Edit Profile (RF-03)
 
 ![Materials Mockup](https://github.com/user-attachments/assets/c14b556f-20a3-4bcb-b889-9cdcd1620cb0)
 
