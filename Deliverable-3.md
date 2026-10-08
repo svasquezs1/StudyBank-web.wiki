@@ -442,7 +442,7 @@ This flow is composed of two main views: finding a tutor and filling out the req
 
 #### Part 1: Find a Tutor View
 
-![Find a Tutor Mockup](image_9814fa.png)
+![Find a Tutor Mockup](https://github.com/user-attachments/assets/02b5770f-020e-410b-9992-9eb4b0e93fc0)
 
 *   **What?** 
     *   Global navigation bar at the top[cite: 4].
@@ -468,7 +468,7 @@ This flow is composed of two main views: finding a tutor and filling out the req
 
 #### Part 2: Request Tutoring Form View
 
-![Request Tutoring Mockup](image_9810fc.png)
+![Request Tutoring Mockup](https://github.com/user-attachments/assets/737561b6-86b5-4642-9160-1d15d120ce84)
 
 *   **What?** 
     *   Global navigation bar at the top[cite: 3].
