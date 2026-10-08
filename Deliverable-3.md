@@ -415,7 +415,7 @@ Wireframes of the views where the Sprint 2 requirements are reflected. Each mock
     *   Global navigation bar at the top.
     *   View header with the title "Study material" and a descriptive subtitle.
     *   Primary action button labeled "Upload material".
-    *   Search and filter area containing a text input field, a course dropdown menu, a "Search" button, and a "Clear" option[cite: 2].
+    *   Search and filter area containing a text input field, a course dropdown menu, a "Search" button, and a "Clear" option.
     *   Dynamic text indicator showing the number of search results found.
     *   Result cards displaying the study materials with labels for document type, title, course, university (Universidad EAFIT), uploader email, and an action button.
     *   Footer containing the platform name and academic project details.
@@ -509,7 +509,7 @@ This flow is composed of two main views: finding a tutor and filling out the req
     *   Inside each card, the session details are organized into a two-column grid layout.
 
 *   **How?** 
-    *   Upon submitting a request, the student is automatically redirected to this view to see the confirmation message[cite: 8].
+    *   Upon submitting a request, the student is automatically redirected to this view to see the confirmation message.
     *   The student reviews the details of their submitted requests and verifies that the status is set to "Pending" while awaiting the tutor's response.
  
 #### Incoming Requests — Accept or Reject (RF-12)
