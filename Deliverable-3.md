@@ -445,24 +445,24 @@ This flow is composed of two main views: finding a tutor and filling out the req
 ![Find a Tutor Mockup](https://github.com/user-attachments/assets/02b5770f-020e-410b-9992-9eb4b0e93fc0)
 
 *   **What?** 
-    *   Global navigation bar at the top[cite: 4].
-    *   Header with the section label "TUTOR SEARCH", the main title "Find a tutor", and a brief description[cite: 4].
-    *   Search controls featuring a "Subject" dropdown menu and a "Search" button[cite: 4].
-    *   A result card displaying an approved tutor[cite: 4].
-    *   The tutor result card contains the tutor's email address (`svasquezs1@eafit.edu.co`), the subject they teach ("Calculo 3"), and a "Request tutoring" action button[cite: 4].
+    *   Global navigation bar at the top.
+    *   Header with the section label "TUTOR SEARCH", the main title "Find a tutor", and a brief description.
+    *   Search controls featuring a "Subject" dropdown menu and a "Search" button.
+    *   A result card displaying an approved tutor.
+    *   The tutor result card contains the tutor's email address (`svasquezs1@eafit.edu.co`), the subject they teach ("Calculo 3"), and a "Request tutoring" action button.
 
 *   **Where?** 
-    *   The navigation menu is horizontally aligned at the top edge of the screen[cite: 4].
-    *   The search form and results are enclosed within a large, centered dark card[cite: 4].
-    *   Inside the main container, the title and subtitle are located at the top left[cite: 4].
-    *   The subject dropdown and the "Search" button are horizontally aligned directly below the subtitle[cite: 4].
-    *   The tutor result card is nested inside the main container, positioned below the search controls[cite: 4].
-    *   Inside the result card, the tutor's email is aligned to the left, the subjects to the right, and the action button spans the bottom[cite: 4].
+    *   The navigation menu is horizontally aligned at the top edge of the screen.
+    *   The search form and results are enclosed within a large, centered dark card.
+    *   Inside the main container, the title and subtitle are located at the top left.
+    *   The subject dropdown and the "Search" button are horizontally aligned directly below the subtitle.
+    *   The tutor result card is nested inside the main container, positioned below the search controls.
+    *   Inside the result card, the tutor's email is aligned to the left, the subjects to the right, and the action button spans the bottom.
 
 *   **How?** 
-    *   The user interacts with the "Subject" dropdown menu to filter the list of tutors[cite: 4].
-    *   The user clicks the "Search" button to execute the query and display matching tutors[cite: 4].
-    *   The user clicks the "Request tutoring" button on a specific tutor's card to proceed to the session request form[cite: 4].
+    *   The user interacts with the "Subject" dropdown menu to filter the list of tutors.
+    *   The user clicks the "Search" button to execute the query and display matching tutors.
+    *   The user clicks the "Request tutoring" button on a specific tutor's card to proceed to the session request form.
 
 ---
 
@@ -471,48 +471,69 @@ This flow is composed of two main views: finding a tutor and filling out the req
 ![Request Tutoring Mockup](https://github.com/user-attachments/assets/737561b6-86b5-4642-9160-1d15d120ce84)
 
 *   **What?** 
-    *   Global navigation bar at the top[cite: 3].
-    *   Main container card for the tutoring request form[cite: 3].
+    *   Global navigation bar at the top.
+    *   Main container card for the tutoring request form.
     *   Header featuring the label "TUTORING REQUEST", the title "Request tutoring", and text specifying the target tutor's email address[cite: 3].
-    *   Form fields including a "Subject" dropdown, a "Preferred date and time" picker, a "Tutoring mode" dropdown, and a "Message for the tutor" text area[cite: 3].
-    *   Primary action button labeled "Send request"[cite: 3].
+    *   Form fields including a "Subject" dropdown, a "Preferred date and time" picker, a "Tutoring mode" dropdown, and a "Message for the tutor" text area.
+    *   Primary action button labeled "Send request".
 
 *   **Where?** 
-    *   The global navigation menu remains at the top margin[cite: 3].
-    *   The entire form is enclosed in a dark container centered on the screen[cite: 3].
-    *   The titles and target tutor information are located at the top of the container[cite: 3].
-    *   The input fields (Subject, Date/Time, Mode, Message) are arranged vertically below the header text[cite: 3].
-    *   The "Send request" button is located at the bottom left of the form area[cite: 3].
+    *   The global navigation menu remains at the top margin.
+    *   The entire form is enclosed in a dark container centered on the screen.
+    *   The titles and target tutor information are located at the top of the container.
+    *   The input fields (Subject, Date/Time, Mode, Message) are arranged vertically below the header text.
+    *   The "Send request" button is located at the bottom left of the form area.
 
 *   **How?** 
-    *   The student uses the "Subject" dropdown to select the specific class they need help with[cite: 3].
-    *   The student interacts with the date and time picker inputs to set their preferred schedule for the session[cite: 3].
-    *   The student selects the "Tutoring mode" from the provided dropdown list[cite: 3].
-    *   The student types specific details or questions in the "Message for the tutor" text box[cite: 3].
-    *   The student clicks the yellow "Send request" button to submit the application to the selected tutor[cite: 3].
+    *   The student uses the "Subject" dropdown to select the specific class they need help with.
+    *   The student interacts with the date and time picker inputs to set their preferred schedule for the session.
+    *   The student selects the "Tutoring mode" from the provided dropdown list.
+    *   The student types specific details or questions in the "Message for the tutor" text box.
+    *   The student clicks the yellow "Send request" button to submit the application to the selected tutor.
+
+#### Part 3: My Requests View (Confirmation)
+
+![My Requests Mockup](https://github.com/user-attachments/assets/6949eec2-eff7-4ac2-9bb7-5947ebd0d43c)
+
+*   **What?** 
+    *   Global navigation bar at the top.
+    *   Header featuring the section label "MY TUTORING REQUESTS" and the main title "My requests".
+    *   System feedback message confirming the successful submission: "Tutoring request sent successfully. Your request is waiting for the tutor's response."
+    *   A list of request cards displaying the details of the student's tutoring requests[cite: 8].
+    *   Each card contains the subject ("Calculo 3"), the target tutor's email, date and time, tutoring mode, current status ("Pending"), and the attached message.
+
+*   **Where?** 
+    *   The global navigation menu remains at the top margin.
+    *   The title and success message are located at the top of the main central container.
+    *   The request cards are vertically stacked below the success message within the container.
+    *   Inside each card, the session details are organized into a two-column grid layout.
+
+*   **How?** 
+    *   Upon submitting a request, the student is automatically redirected to this view to see the confirmation message[cite: 8].
+    *   The student reviews the details of their submitted requests and verifies that the status is set to "Pending" while awaiting the tutor's response[cite: 8].
  
 #### Incoming Requests — Accept or Reject (RF-12)
 
 ![Incoming Requests Mockup](https://github.com/user-attachments/assets/a99db663-286a-45a7-a1f7-d7b6faff4db6)
 
 *   **What?** 
-    *   Global navigation bar at the top[cite: 7].
-    *   Header with the section label "TUTORING REQUESTS", the main title "Incoming requests", and a brief descriptive subtitle[cite: 7].
-    *   A detailed request card displaying information about a pending tutoring session[cite: 7].
-    *   The card data includes the subject ("Calculo 3"), the requesting student's email, date and time, tutoring mode, current status ("Pending"), and a specific message from the student[cite: 7].
-    *   Action buttons to respond to the request, labeled "Accept" and "Reject"[cite: 7].
+    *   Global navigation bar at the top.
+    *   Header with the section label "TUTORING REQUESTS", the main title "Incoming requests", and a brief descriptive subtitle.
+    *   A detailed request card displaying information about a pending tutoring session.
+    *   The card data includes the subject ("Calculo 3"), the requesting student's email, date and time, tutoring mode, current status ("Pending"), and a specific message from the student.
+    *   Action buttons to respond to the request, labeled "Accept" and "Reject".
 
 *   **Where?** 
-    *   The navigation menu is positioned horizontally at the top edge of the screen[cite: 7].
-    *   The main title and description are located in the top-left area of the main content container[cite: 7].
-    *   The pending request card is placed centrally below the header text[cite: 7].
-    *   Inside the card, the session details are organized into a two-column layout[cite: 7].
-    *   The "Accept" and "Reject" buttons are vertically stacked in the bottom-left corner of the request card[cite: 7].
+    *   The navigation menu is positioned horizontally at the top edge of the screen.
+    *   The main title and description are located in the top-left area of the main content container.
+    *   The pending request card is placed centrally below the header text.
+    *   Inside the card, the session details are organized into a two-column layout.
+    *   The "Accept" and "Reject" buttons are vertically stacked in the bottom-left corner of the request card.
 
 *   **How?** 
-    *   The tutor reviews the session details, schedule, and student message directly on the card[cite: 7].
-    *   The tutor clicks the primary yellow "Accept" button to approve the tutoring session[cite: 7].
-    *   Alternatively, the tutor clicks the secondary "Reject" button to decline the student's request[cite: 7].
+    *   The tutor reviews the session details, schedule, and student message directly on the card.
+    *   The tutor clicks the primary yellow "Accept" button to approve the tutoring session.
+    *   Alternatively, the tutor clicks the secondary "Reject" button to decline the student's request.
  
 Log out (RF-21) appears as a button in the navigation bar of the mockups.
  
