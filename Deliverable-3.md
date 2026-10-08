@@ -79,7 +79,164 @@ Image updated on 10/09/2026.
 
 *Click the diagram to open it in full size.*
 
-**Changes from the previous version:** converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
+#### Changes from the previous version: converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
+
+#### Entity Descriptions
+
+##### accounts_university
+
+`accounts_university` represents an institution available in StudyBank. A university may offer multiple academic programs, be associated with multiple users, and be associated with multiple study materials.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `name` | VARCHAR(150), UNIQUE | — |
+
+##### accounts_program
+
+`accounts_program` represents an academic program or major offered by a university. Each program belongs to one university, while one university may offer multiple programs.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `university_id` | INTEGER | FK → `accounts_university` |
+| `name` | VARCHAR(150) | — |
+
+##### accounts_user
+
+`accounts_user` represents a registered person on the platform. StudyBank uses the institutional email as the authentication identifier instead of a username. A user may belong to a university and a program, upload materials, have one tutor profile, and submit tutoring requests as a student. `university` and `program` may remain empty when the account is created.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `program_id` | INTEGER, NULL | FK → `accounts_program` |
+| `university_id` | INTEGER, NULL | FK → `accounts_university` |
+| `password` | VARCHAR(128) | — |
+| `last_login` | DATETIME, NULL | — |
+| `is_superuser` | BOOL | — |
+| `first_name` | VARCHAR(150) | — |
+| `last_name` | VARCHAR(150) | — |
+| `is_staff` | BOOL | — |
+| `is_active` | BOOL | — |
+| `date_joined` | DATETIME | — |
+| `email` | VARCHAR(254), UNIQUE | — |
+| `profile_picture` | VARCHAR(100), NULL | — |
+
+##### materials_course
+
+`materials_course` represents a course associated with study materials (e.g. Calculus I, Databases, Operating Systems). A course may be associated with multiple materials.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `name` | VARCHAR(150) | — |
+
+##### materials_material
+
+`materials_material` represents a study resource uploaded by a user (notes, exams, summaries, lab reports, documents or images). A material belongs to one uploader, one course, and one university.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `course_id` | INTEGER | FK → `materials_course` |
+| `university_id` | INTEGER | FK → `accounts_university` |
+| `uploaded_by_id` | INTEGER | FK → `accounts_user` |
+| `title` | VARCHAR(200) | — |
+| `description` | TEXT, NULL | — |
+| `file_type` | VARCHAR(20) | — |
+| `file` | VARCHAR(100) | — |
+| `uploaded_at` | DATETIME | — |
+
+##### tutoring_subject
+
+`tutoring_subject` represents a subject that a tutor can offer (e.g. Calculus, Programming, Physics). Maintained as a fixed catalog through the Django administration panel.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `name` | VARCHAR(100), UNIQUE | — |
+
+##### tutoring_tutorprofile
+
+`tutoring_tutorprofile` extends a registered user with tutoring capabilities. Each tutor profile belongs to exactly one user (one-to-one), may offer one or more subjects, holds an approval status, and is hidden from tutor searches until approved.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `user_id` | INTEGER, UNIQUE | FK → `accounts_user` (one-to-one) |
+| `is_approved` | BOOL | — |
+
+##### tutoring_tutorprofile_subjects (intermediate / junction table)
+
+`tutoring_tutorprofile_subjects` is the **junction table** that implements the many-to-many relationship between `tutoring_tutorprofile` and `tutoring_subject`. Each row links one tutor profile to one subject, and the pair must be unique.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `tutorprofile_id` | INTEGER | FK → `tutoring_tutorprofile` |
+| `subject_id` | INTEGER | FK → `tutoring_subject` |
+| — | — | UNIQUE (`tutorprofile_id`, `subject_id`) |
+
+##### tutoring_tutoringrequest
+
+`tutoring_tutoringrequest` represents a session request sent by a student to a tutor for a specific subject. It belongs to one student (`accounts_user`), one tutor (`tutoring_tutorprofile`), and one subject (`tutoring_subject`, `on_delete=PROTECT`, so a subject cannot be deleted while tutoring requests reference it).
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INTEGER | PK |
+| `student_id` | INTEGER | FK → `accounts_user` |
+| `tutor_id` | INTEGER | FK → `tutoring_tutorprofile` |
+| `subject_id` | INTEGER | FK → `tutoring_subject` |
+| `scheduled_at` | DATETIME | — |
+| `mode` | VARCHAR(20) | — (in_person or virtual) |
+| `message` | TEXT | — |
+| `status` | VARCHAR(20) | — (pending default, accepted, rejected) |
+| `created_at` | DATETIME | — |
+| `updated_at` | DATETIME | — |
+
+#### Relationships Summary
+
+| Source entity | Cardinality | Target entity | Description |
+|---|---|---|---|
+| `accounts_university` | 1 : N | `accounts_program` | A university may offer multiple programs. |
+| `accounts_university` | 1 : N | `accounts_user` | Multiple users may belong to one university. |
+| `accounts_program` | 1 : N | `accounts_user` | Multiple users may belong to one program. |
+| `accounts_user` | 1 : N | `materials_material` | A user may upload multiple materials. |
+| `accounts_university` | 1 : N | `materials_material` | Multiple materials may belong to one university. |
+| `materials_course` | 1 : N | `materials_material` | Multiple materials may belong to one course. |
+| `accounts_user` | 1 : 1 | `tutoring_tutorprofile` | A user may have at most one tutor profile. |
+| `tutoring_tutorprofile` | 1 : N | `tutoring_tutorprofile_subjects` | A tutor profile links to many subject rows. |
+| `tutoring_subject` | 1 : N | `tutoring_tutorprofile_subjects` | A subject links to many tutor-profile rows. |
+| `tutoring_tutorprofile` ↔ `tutoring_subject` | N : M | via `tutoring_tutorprofile_subjects` | Tutors may offer several subjects and subjects may have several tutors — resolved through the junction table. |
+| `accounts_user` | 1 : N | `tutoring_tutoringrequest` | A user may submit multiple tutoring requests as a student. |
+| `tutoring_tutorprofile` | 1 : N | `tutoring_tutoringrequest` | A tutor may receive multiple tutoring requests. |
+| `tutoring_subject` | 1 : N | `tutoring_tutoringrequest` | A subject may be referenced by multiple tutoring requests. |
+
+#### Course and Subject Separation
+
+`materials_course` and `tutoring_subject` are maintained as separate catalogs:
+
+- `materials_course` is used by the study materials module.
+- `tutoring_subject` is used by the tutoring module.
+
+This separation lets both modules be developed independently. A future refactor may unify both entities if the team determines that they represent the same academic concept.
+
+#### Current Implementation Status
+
+The following tables are currently implemented:
+
+- `accounts_university`
+- `accounts_program`
+- `accounts_user`
+- `materials_course`
+- `materials_material`
+- `tutoring_subject`
+- `tutoring_tutorprofile`
+- `tutoring_tutorprofile_subjects`
+- `tutoring_tutoringrequest`
+
+Implementation status is tracked through GitHub Issues, Pull Requests, and the project board.
+
  
 ---
  
