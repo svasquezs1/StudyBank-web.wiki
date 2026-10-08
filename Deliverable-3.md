@@ -89,7 +89,7 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
+| `id` | INT | PK |
 | `name` | VARCHAR(150), UNIQUE | — |
 
 ##### accounts_program
@@ -99,7 +99,7 @@ Image updated on 10/09/2026.
 | Column | Type | Key |
 |---|---|---|
 | `id` | INTEGER | PK |
-| `university_id` | INTEGER | FK → `accounts_university` |
+| `university_id` | INT | FK → `accounts_university` |
 | `name` | VARCHAR(150) | — |
 
 ##### accounts_user
@@ -108,9 +108,9 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
-| `program_id` | INTEGER, NULL | FK → `accounts_program` |
-| `university_id` | INTEGER, NULL | FK → `accounts_university` |
+| `id` | INT | PK |
+| `program_id` | INT, NULL | FK → `accounts_program` |
+| `university_id` | INT, NULL | FK → `accounts_university` |
 | `password` | VARCHAR(128) | — |
 | `last_login` | DATETIME, NULL | — |
 | `is_superuser` | BOOL | — |
@@ -128,7 +128,7 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
+| `id` | INT | PK |
 | `name` | VARCHAR(150) | — |
 
 ##### materials_material
@@ -137,10 +137,10 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
-| `course_id` | INTEGER | FK → `materials_course` |
-| `university_id` | INTEGER | FK → `accounts_university` |
-| `uploaded_by_id` | INTEGER | FK → `accounts_user` |
+| `id` | INT| PK |
+| `course_id` | INT | FK → `materials_course` |
+| `university_id` | INT | FK → `accounts_university` |
+| `uploaded_by_id` | INT| FK → `accounts_user` |
 | `title` | VARCHAR(200) | — |
 | `description` | TEXT, NULL | — |
 | `file_type` | VARCHAR(20) | — |
@@ -153,7 +153,7 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
+| `id` | INT | PK |
 | `name` | VARCHAR(100), UNIQUE | — |
 
 ##### tutoring_tutorprofile
@@ -162,8 +162,8 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
-| `user_id` | INTEGER, UNIQUE | FK → `accounts_user` (one-to-one) |
+| `id` | INT | PK |
+| `user_id` | INT, UNIQUE | FK → `accounts_user` (one-to-one) |
 | `is_approved` | BOOL | — |
 
 ##### tutoring_tutorprofile_subjects (intermediate / junction table)
@@ -172,9 +172,9 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
-| `tutorprofile_id` | INTEGER | FK → `tutoring_tutorprofile` |
-| `subject_id` | INTEGER | FK → `tutoring_subject` |
+| `id` | INT | PK |
+| `tutorprofile_id` | INT| FK → `tutoring_tutorprofile` |
+| `subject_id` | INT| FK → `tutoring_subject` |
 | — | — | UNIQUE (`tutorprofile_id`, `subject_id`) |
 
 ##### tutoring_tutoringrequest
@@ -183,10 +183,10 @@ Image updated on 10/09/2026.
 
 | Column | Type | Key |
 |---|---|---|
-| `id` | INTEGER | PK |
-| `student_id` | INTEGER | FK → `accounts_user` |
-| `tutor_id` | INTEGER | FK → `tutoring_tutorprofile` |
-| `subject_id` | INTEGER | FK → `tutoring_subject` |
+| `id` | INT | PK |
+| `student_id` | INT | FK → `accounts_user` |
+| `tutor_id` | INT | FK → `tutoring_tutorprofile` |
+| `subject_id` | INT | FK → `tutoring_subject` |
 | `scheduled_at` | DATETIME | — |
 | `mode` | VARCHAR(20) | — (in_person or virtual) |
 | `message` | TEXT | — |
@@ -207,7 +207,7 @@ Image updated on 10/09/2026.
 | `accounts_user` | 1 : 1 | `tutoring_tutorprofile` | A user may have at most one tutor profile. |
 | `tutoring_tutorprofile` | 1 : N | `tutoring_tutorprofile_subjects` | A tutor profile links to many subject rows. |
 | `tutoring_subject` | 1 : N | `tutoring_tutorprofile_subjects` | A subject links to many tutor-profile rows. |
-| `tutoring_tutorprofile` ↔ `tutoring_subject` | N : M | via `tutoring_tutorprofile_subjects` | Tutors may offer several subjects and subjects may have several tutors — resolved through the junction table. |
+| `tutoring_tutorprofile` ↔ `tutoring_subject` | N : M |  `tutoring_tutorprofile_subjects` | Tutors may offer several subjects and subjects may have several tutors — resolved through the junction table. |
 | `accounts_user` | 1 : N | `tutoring_tutoringrequest` | A user may submit multiple tutoring requests as a student. |
 | `tutoring_tutorprofile` | 1 : N | `tutoring_tutoringrequest` | A tutor may receive multiple tutoring requests. |
 | `tutoring_subject` | 1 : N | `tutoring_tutoringrequest` | A subject may be referenced by multiple tutoring requests. |
