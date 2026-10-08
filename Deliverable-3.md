@@ -384,30 +384,29 @@ Corrections requested by the instructor on [Deliverable 2](Deliverable-2), appli
 Wireframes of the views where the Sprint 2 requirements are reflected. Each mockup answers: **What?** (main content groups), **Where?** (structure of the information), and **How?** (user interaction).
  
 #### Edit Profile (RF-03)
-
 ### Materials 
 
 ![Materials Mockup](https://github.com/user-attachments/assets/c14b556f-20a3-4bcb-b889-9cdcd1620cb0)
 
 *   **What?** 
-    *   Barra de navegación global en la parte superior[cite: 1].
-    *   Encabezado de la vista con el título "Materials" y una breve descripción[cite: 1].
-    *   Barra principal de búsqueda por texto[cite: 1].
-    *   Sección de filtros con cuatro menús desplegables y un botón de acción[cite: 1].
-    *   Tarjetas de resultados con los materiales de estudio[cite: 1].
+    *   Global navigation bar at the top.
+    *   View header with the "Materials" title and a brief description.
+    *   Main text search bar.
+    *   Filter section with four dropdown menus and an action button.
+    *   Result cards displaying the study materials.
 
 *   **Where?** 
-    *   El menú de navegación se ubica en el margen superior, con el logo a la izquierda y los enlaces a la derecha[cite: 1].
-    *   El título y las instrucciones están en la parte superior izquierda del área de contenido principal[cite: 1].
-    *   La barra de búsqueda se extiende horizontalmente justo debajo del texto descriptivo[cite: 1].
-    *   Los selectores de filtro (Universidad, Programa, Curso y Tema) se alinean en una fila horizontal junto con el botón "Filter"[cite: 1].
-    *   Los resultados de la búsqueda aparecen en la parte inferior organizados en formato de tarjetas, mostrando el título del documento, autor, formato (ej. PDF), calificación y el botón de descarga[cite: 1].
+    *   The navigation menu is located at the top margin, with the logo on the left and links on the right.
+    *   The title and instructions are in the top-left area of the main content section.
+    *   The search bar extends horizontally right below the descriptive text.
+    *   The filter selectors (University, Program, Course, and Topic) are aligned in a horizontal row alongside the "Filter" button.
+    *   Search results appear at the bottom organized in card format, showing the document title, author, format (e.g., PDF), rating, and the download button.
 
 *   **How?** 
-    *   El estudiante puede escribir directamente en la barra de búsqueda para encontrar un material por su nombre[cite: 1].
-    *   Puede utilizar los menús desplegables para acotar la búsqueda jerárquicamente (por ejemplo, seleccionando exclusivamente Universidad EAFIT, seguido de su programa académico, el curso y el tema específico)[cite: 1].
-    *   Hace clic en el botón amarillo "Filter" para aplicar los criterios y actualizar los resultados[cite: 1].
-    *   El usuario revisa los materiales y hace clic en el botón "Download" de la tarjeta correspondiente para descargar el archivo a su equipo[cite: 1].
+    *   The student can type directly into the search bar to find a material by its name.
+    *   The user can use the dropdown menus to narrow the search hierarchically (for example, exclusively selecting Universidad EAFIT, followed by their academic program, course, and specific topic).
+    *   The user clicks the yellow "Filter" button to apply the criteria and update the results.
+    *   The user reviews the materials and clicks the "Download" button on the corresponding card to download the file to their device.
  
 > ⚠️ **FALTANTE (SEB-6 — Sebastián):** imagen y respuestas a What, Where y How.
  
