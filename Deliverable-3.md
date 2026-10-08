@@ -535,7 +535,6 @@ This flow is composed of two main views: finding a tutor and filling out the req
     *   The tutor clicks the primary yellow "Accept" button to approve the tutoring session.
     *   Alternatively, the tutor clicks the secondary "Reject" button to decline the student's request.
  
-Log out (RF-21) appears as a button in the navigation bar of the mockups.
  
 ### 7.3 Pending Corrections to Deliverable 1
  
