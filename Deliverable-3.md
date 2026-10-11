@@ -258,24 +258,24 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
 #### "Less Searching. More Learning. Greater Success."
  
 ### Color Palette
- 
-Colors currently defined in the project's stylesheet (`static/css/styles.css`):
- 
-| Color | Hex | Use |
-|---|---|---|
-| Ink | `#1a1d24` | Main background |
-| Ink soft | `#242832` | Surfaces and cards |
-| Paper | `#f5f2e9` | Main text |
-| Paper dim | `#a8a89c` | Secondary text |
-| Amber | `#e0a458` | Accent and highlights |
-| Amber deep | `#c47f2e` | Accent hover state |
-| Line | `#333744` | Borders |
-| OK | `#7fa88a` | Success states |
-| Danger | `#c96b6b` | Error states |
- 
-**Typography:** Fraunces for headings and the brand name; Inter for interface text.
- 
-> ⚠️ **FALTANTE (Gisel):** confirmar si esta paleta se mantiene como la oficial de la marca o se ajusta junto con el logo. Se recomienda mostrarla también como muestras de color (imagen).
+
+Colors currently defined in the project's stylesheet (`static/css/styles.css`, `:root` block):
+
+| Swatch | Color | CSS variable | Hex | Use |
+|---|---|---|---|---|
+| ![#1a1d24](https://placehold.co/24x24/1a1d24/1a1d24.png) | Ink | `--ink` | `#1a1d24` | Main background |
+| ![#242832](https://placehold.co/24x24/242832/242832.png) | Ink soft | `--ink-soft` | `#242832` | Surfaces and cards |
+| ![#f5f2e9](https://placehold.co/24x24/f5f2e9/f5f2e9.png) | Paper | `--paper` | `#f5f2e9` | Main text |
+| ![#a8a89c](https://placehold.co/24x24/a8a89c/a8a89c.png) | Paper dim | `--paper-dim` | `#a8a89c` | Secondary text |
+| ![#e0a458](https://placehold.co/24x24/e0a458/e0a458.png) | Amber | `--amber` | `#e0a458` | Accent and highlights |
+| ![#c47f2e](https://placehold.co/24x24/c47f2e/c47f2e.png) | Amber deep | `--amber-deep` | `#c47f2e` | Accent hover state |
+| ![#333744](https://placehold.co/24x24/333744/333744.png) | Line | `--line` | `#333744` | Borders |
+| ![#7fa88a](https://placehold.co/24x24/7fa88a/7fa88a.png) | OK | `--ok` | `#7fa88a` | Success states |
+| ![#c96b6b](https://placehold.co/24x24/c96b6b/c96b6b.png) | Danger | `--danger` | `#c96b6b` | Error states |
+
+**Typography:** Fraunces for headings and the brand name; Inter for interface text. Both are loaded from Google Fonts in `base.html` (Fraunces 400/600/900, Inter 400/500/600).
+
+> ✅ **Confirmed:** this palette is the official StudyBank brand palette. The values above match the CSS variables in `static/css/styles.css` and the typography loaded in `base.html`.
  
 ### Product Screenshots
  
