@@ -252,12 +252,8 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
  <p align="center">
   <img src="https://github.com/user-attachments/assets/93afa1fe-2fc1-4004-9ce8-6935afa5deb4" alt="StudyBank Logo" width="400">
 </p> 
-
-
-
-
  
-### Slogan
+## Slogan
  
 #### "Less Searching. More Learning. Greater Success."
  
