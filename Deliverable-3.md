@@ -259,7 +259,7 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
  
 ### Slogan
  
-> ⚠️ **FALTANTE (Gisel)**
+#### "Less Searching. More Learning. Greater Success."
  
 ### Color Palette
  
