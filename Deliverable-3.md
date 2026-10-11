@@ -279,9 +279,6 @@ Colors currently defined in the project's stylesheet (`static/css/styles.css`, `
 | ![#c96b6b](https://placehold.co/24x24/c96b6b/c96b6b.png) | Danger | `--danger` | `#c96b6b` | Error states |
 
 **Typography:** Fraunces for headings and the brand name; Inter for interface text. Both are loaded from Google Fonts in `base.html` (Fraunces 400/600/900, Inter 400/500/600).
-
-> ✅ **Confirmed:** this palette is the official StudyBank brand palette. The values above match the CSS variables in `static/css/styles.css` and the typography loaded in `base.html`.
-### Product Screenshots
  
 > ⚠️ **FALTANTE (Gisel):** capturas de las pantallas principales donde se vean el logo, el slogan y la paleta ya integrados (por ejemplo: inicio, lista de materiales, búsqueda de tutores, perfil).
  
