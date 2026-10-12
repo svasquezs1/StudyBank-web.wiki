@@ -280,7 +280,33 @@ Colors currently defined in the project's stylesheet (`static/css/styles.css`, `
 
 **Typography:** Fraunces for headings and the brand name; Inter for interface text. Both are loaded from Google Fonts in `base.html` (Fraunces 400/600/900, Inter 400/500/600).
  
-> ⚠️ **FALTANTE (Gisel):** capturas de las pantallas principales donde se vean el logo, el slogan y la paleta ya integrados (por ejemplo: inicio, lista de materiales, búsqueda de tutores, perfil).
+### Corporate Image Evidences
+
+The following screenshots show how the StudyBank logo, slogan and color palette are applied consistently across the web application.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3edf7bbe-8703-4d54-8dc8-5e170c8370f4" alt="Corporate image evidence 1" width="800">
+  <br>
+  <em>Evidence 1: Logo, slogan and color palette in the application.</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/62171a54-0c2c-49cf-b353-f1c25f0119b9" alt="Corporate image evidence 2" width="800">
+  <br>
+  <em>Evidence 2: Logo, slogan and color palette in the application.</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2aac9460-f843-4d37-bf8a-fdc7719f4c4b" alt="Corporate image evidence 3" width="800">
+  <br>
+  <em>Evidence 3: Logo, slogan and color palette in the application.</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/90b56521-2df7-4621-9e1d-8b5b4d503299" alt="Corporate image evidence 4" width="800">
+  <br>
+  <em>Evidence 4: Logo, slogan and color palette in the application.</em>
+</p>
  
 ---
  
