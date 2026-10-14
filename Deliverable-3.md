@@ -103,14 +103,14 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
  
 **Changes from Deliverable 2:**
 
-<a href="https://github.com/user-attachments/assets/2a402fb5-277d-458d-b77e-5760b5a937a4" target="_blank">
-  <img style="max-width: 100%; height: auto;" alt="Diagrama detallado" src="https://github.com/user-attachments/assets/2a402fb5-277d-458d-b77e-5760b5a937a4" />
+<a href="https://github.com/user-attachments/assets/b0fab3f1-32aa-4cde-888a-f8fe6d020109" target="_blank">
+  <img style="max-width: 100%; height: auto;" alt="Diagrama detallado" src="https://github.com/user-attachments/assets/b0fab3f1-32aa-4cde-888a-f8fe6d020109" />
 </a>
 <br>
 
 *Click the diagram to open it in full size.*
 
-**Changes from the previous version:** converted the entity-relationship diagram into a relational model with data types, and added the intermediate table `tutoring_tutorprofile_subjects` for the many-to-many relationship between TutorProfile and Subject.
+**Changes from the previous version:** extended the relational model with the material feedback flow (`materials_materialdownload` for RF-14 and `materials_materialrating` for RF-13), the tutoring scheduling and feedback flow (`tutoring_tutoravailability` for RF-15 and `tutoring_tutoringrating` for RF-17/RF-18), and the notifications module (`notifications_notification` for RF-19/RF-20). The `tutoring_tutoringrequest` entity now carries the full session lifecycle (`scheduled_at`, `mode`, `message`, `status`, timestamps).
 
 #### Entity Descriptions
 
@@ -135,7 +135,7 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 
 ##### accounts_user
 
-`accounts_user` represents a registered person on the platform. StudyBank uses the institutional email as the authentication identifier instead of a username. A user may belong to a university and a program, upload materials, have one tutor profile, and submit tutoring requests as a student. `university` and `program` may remain empty when the account is created.
+`accounts_user` represents a registered person on the platform. StudyBank uses the institutional email as the authentication identifier instead of a username. A user may belong to a university and a program, upload materials, have one tutor profile, submit tutoring requests as a student, rate and download materials, rate completed tutoring sessions, and receive notifications. `university` and `program` may remain empty when the account is created.
 
 | Column | Type | Key |
 |---|---|---|
@@ -164,7 +164,7 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 
 ##### materials_material
 
-`materials_material` represents a study resource uploaded by a user (notes, exams, summaries, lab reports, documents or images). A material belongs to one uploader, one course, and one university.
+`materials_material` represents a study resource uploaded by a user (notes, exams, summaries, lab reports, documents or images). A material belongs to one uploader, one course, and one university. It may be downloaded and rated by multiple users.
 
 | Column | Type | Key |
 |---|---|---|
@@ -178,6 +178,34 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 | `file` | VARCHAR(100) | — |
 | `uploaded_at` | DATETIME | — |
 
+##### materials_materialdownload (RF-14)
+
+`materials_materialdownload` records that a user downloaded a material. It enables the "Most Downloaded" ranking and gates the ability to rate a material. Each (material, user) pair is unique; repeated downloads update the counter and timestamp instead of creating new rows.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INT | PK |
+| `material_id` | INT | FK → `materials_material` (CASCADE) |
+| `user_id` | INT | FK → `accounts_user` (CASCADE) |
+| `first_downloaded_at` | DATETIME | — |
+| `last_downloaded_at` | DATETIME | — |
+| `times_downloaded` | INT | — (DEFAULT 1) |
+| — | — | UNIQUE (`material_id`, `user_id`) |
+
+##### materials_materialrating (RF-13)
+
+`materials_materialrating` stores a 1-to-5 star rating a user gives to a material. Each user may rate a given material only once; the rating can be updated afterwards.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INT | PK |
+| `material_id` | INT | FK → `materials_material` (CASCADE) |
+| `user_id` | INT | FK → `accounts_user` (CASCADE) |
+| `score` | SMALLINT | — (CHECK 1–5) |
+| `created_at` | DATETIME | — |
+| `updated_at` | DATETIME | — |
+| — | — | UNIQUE (`material_id`, `user_id`) |
+
 ##### tutoring_subject
 
 `tutoring_subject` represents a subject that a tutor can offer (e.g. Calculus, Programming, Physics). Maintained as a fixed catalog through the Django administration panel.
@@ -189,7 +217,7 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 
 ##### tutoring_tutorprofile
 
-`tutoring_tutorprofile` extends a registered user with tutoring capabilities. Each tutor profile belongs to exactly one user (one-to-one), may offer one or more subjects, holds an approval status, and is hidden from tutor searches until approved.
+`tutoring_tutorprofile` extends a registered user with tutoring capabilities. Each tutor profile belongs to exactly one user (one-to-one), may offer one or more subjects, defines weekly availability slots, holds an approval status, and is hidden from tutor searches until approved.
 
 | Column | Type | Key |
 |---|---|---|
@@ -208,6 +236,20 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 | `subject_id` | INT| FK → `tutoring_subject` |
 | — | — | UNIQUE (`tutorprofile_id`, `subject_id`) |
 
+##### tutoring_tutoravailability (RF-15)
+
+`tutoring_tutoravailability` represents a recurring weekly time slot during which a tutor is available. Each slot belongs to one tutor profile. Slots must be unique per tutor, day and time range.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INT | PK |
+| `tutor_id` | INT | FK → `tutoring_tutorprofile` (CASCADE) |
+| `day_of_week` | SMALLINT | — (0 = Monday … 6 = Sunday) |
+| `start_time` | TIME | — |
+| `end_time` | TIME | — |
+| `is_active` | BOOL | — (DEFAULT true) |
+| — | — | UNIQUE (`tutor_id`, `day_of_week`, `start_time`, `end_time`) |
+
 ##### tutoring_tutoringrequest
 
 `tutoring_tutoringrequest` represents a session request sent by a student to a tutor for a specific subject. It belongs to one student (`accounts_user`), one tutor (`tutoring_tutorprofile`), and one subject (`tutoring_subject`, `on_delete=PROTECT`, so a subject cannot be deleted while tutoring requests reference it).
@@ -217,13 +259,41 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 | `id` | INT | PK |
 | `student_id` | INT | FK → `accounts_user` |
 | `tutor_id` | INT | FK → `tutoring_tutorprofile` |
-| `subject_id` | INT | FK → `tutoring_subject` |
+| `subject_id` | INT | FK → `tutoring_subject` (PROTECT) |
 | `scheduled_at` | DATETIME | — |
 | `mode` | VARCHAR(20) | — (in_person or virtual) |
-| `message` | TEXT | — |
-| `status` | VARCHAR(20) | — (pending default, accepted, rejected) |
+| `message` | TEXT | — (max 500) |
+| `status` | VARCHAR(20) | — (pending default, accepted, rejected, completed) |
 | `created_at` | DATETIME | — |
 | `updated_at` | DATETIME | — |
+
+##### tutoring_tutoringrating (RF-17 / RF-18)
+
+`tutoring_tutoringrating` stores the rating and feedback a student leaves after a completed tutoring session. It is tied one-to-one to a tutoring request, and references the student and the tutor profile involved.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INT | PK |
+| `tutoring_request_id` | INT, UNIQUE | FK → `tutoring_tutoringrequest` (one-to-one, CASCADE) |
+| `student_id` | INT | FK → `accounts_user` (CASCADE) |
+| `tutor_id` | INT | FK → `tutoring_tutorprofile` (CASCADE) |
+| `score` | SMALLINT | — (CHECK 1–5) |
+| `feedback` | TEXT | — (max 1000) |
+| `created_at` | DATETIME | — |
+
+##### notifications_notification (RF-19 / RF-20)
+
+`notifications_notification` represents an in-app notification delivered to a user (e.g. a new tutoring request, a status change, or a system message). It always targets one recipient and may optionally reference the tutoring request that triggered it.
+
+| Column | Type | Key |
+|---|---|---|
+| `id` | INT | PK |
+| `recipient_id` | INT | FK → `accounts_user` (CASCADE) |
+| `tutoring_request_id` | INT, NULL | FK → `tutoring_tutoringrequest` (CASCADE) |
+| `message` | VARCHAR(255) | — |
+| `link` | VARCHAR(200) | — (may be empty) |
+| `is_read` | BOOL | — (DEFAULT false) |
+| `created_at` | DATETIME | — |
 
 #### Relationships Summary
 
@@ -235,13 +305,23 @@ StudyBank follows Django's Model-View-Template architecture. HTTP requests are r
 | `accounts_user` | 1 : N | `materials_material` | A user may upload multiple materials. |
 | `accounts_university` | 1 : N | `materials_material` | Multiple materials may belong to one university. |
 | `materials_course` | 1 : N | `materials_material` | Multiple materials may belong to one course. |
+| `materials_material` | 1 : N | `materials_materialdownload` | A material may be downloaded by multiple users. |
+| `accounts_user` | 1 : N | `materials_materialdownload` | A user may download multiple materials. |
+| `materials_material` | 1 : N | `materials_materialrating` | A material may be rated by multiple users. |
+| `accounts_user` | 1 : N | `materials_materialrating` | A user may rate multiple materials. |
 | `accounts_user` | 1 : 1 | `tutoring_tutorprofile` | A user may have at most one tutor profile. |
 | `tutoring_tutorprofile` | 1 : N | `tutoring_tutorprofile_subjects` | A tutor profile links to many subject rows. |
 | `tutoring_subject` | 1 : N | `tutoring_tutorprofile_subjects` | A subject links to many tutor-profile rows. |
 | `tutoring_tutorprofile` ↔ `tutoring_subject` | N : M |  `tutoring_tutorprofile_subjects` | Tutors may offer several subjects and subjects may have several tutors — resolved through the junction table. |
+| `tutoring_tutorprofile` | 1 : N | `tutoring_tutoravailability` | A tutor profile defines multiple weekly availability slots. |
 | `accounts_user` | 1 : N | `tutoring_tutoringrequest` | A user may submit multiple tutoring requests as a student. |
 | `tutoring_tutorprofile` | 1 : N | `tutoring_tutoringrequest` | A tutor may receive multiple tutoring requests. |
 | `tutoring_subject` | 1 : N | `tutoring_tutoringrequest` | A subject may be referenced by multiple tutoring requests. |
+| `tutoring_tutoringrequest` | 1 : 1 | `tutoring_tutoringrating` | A tutoring request may have at most one rating. |
+| `accounts_user` | 1 : N | `tutoring_tutoringrating` | A student may author multiple tutoring ratings. |
+| `tutoring_tutorprofile` | 1 : N | `tutoring_tutoringrating` | A tutor may receive multiple tutoring ratings. |
+| `accounts_user` | 1 : N | `notifications_notification` | A user may receive multiple notifications. |
+| `tutoring_tutoringrequest` | 1 : N | `notifications_notification` | A tutoring request may trigger multiple notifications (optional, nullable). |
 
 #### Course and Subject Separation
 
@@ -261,10 +341,18 @@ The following tables are currently implemented:
 - `accounts_user`
 - `materials_course`
 - `materials_material`
+- `materials_materialdownload`
+- `materials_materialrating`
 - `tutoring_subject`
 - `tutoring_tutorprofile`
 - `tutoring_tutorprofile_subjects`
+- `tutoring_tutoravailability`
 - `tutoring_tutoringrequest`
+- `notifications_notification`
+
+The following table is implemented in a feature branch and not yet merged into `main`:
+
+- `tutoring_tutoringrating` (RF-17 / RF-18)
 
 Implementation status is tracked through GitHub Issues, Pull Requests, and the project board.
 
