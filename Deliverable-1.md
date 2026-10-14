@@ -366,13 +366,13 @@ Meeting and project planning, including functional and non-functional requiremen
 * [Img 4](https://drive.google.com/file/d/1kf2-dMNpoJyX0CZ-b0RqID0gyktNdEaU/view?usp=share_link)
 Weekly answers by team member: [Weekly Meetings — Sprint 1](Weekly-Meetings#sprint-1).
  
-> ⚠️ **FALTANTE:** en el Sprint 1 solo había fotos, sin fecha, asistentes ni las tres preguntas respondidas por cada integrante. Se completa en la página Weekly Meetings (tareas SEB-9, GIS-6, SAM-4).
+> 🔄 **CORRECCIÓN:** Samuel (SAM-4) completed his individual Sprint 1 answers on [Weekly Meetings](Weekly-Meetings#sprint-1). Sebastián and Gisel still need to complete their individual answers.
  
 ### 4.3 Retrospective
  
 See [Retrospectives — Sprint 1](Retrospectives).
  
-> ⚠️ **FALTANTE:** no existió retrospectiva en el Sprint 1. Se completa en la página Retrospectives (tarea SEB-10, los tres).
+> ✅ **CORREGIDO:** Sprint 1 retrospective documented on [Retrospectives](Retrospectives).
  
 ### 4.4 Class Assignments
  

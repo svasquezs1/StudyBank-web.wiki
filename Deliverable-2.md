@@ -402,8 +402,8 @@ Implementation status is tracked through GitHub Issues, Pull Requests, and the p
 > |---|---|---|
 > | Edit profile | RF-03 | Sebastián (SEB-6) |
 > | Search and filter materials | RF-05, RF-06 | Gisel (GIS-4) |
-> | Tutoring request | RF-11 | Samuel (SAM-3) |
-> | Incoming requests (accept / reject) | RF-12 | Samuel (SAM-3) |
+> | Tutoring request | RF-11 | Samuel (SAM-3) — ✅ documented in Deliverable 3, section 7.2 |
+> | Incoming requests (accept / reject) | RF-12 | Samuel (SAM-3) — ✅ documented in Deliverable 3, section 7.2 |
 >
 > RF-21 (log out) es un botón del menú; basta con que aparezca en el navbar de cualquiera de los mockups. Se hacen ahora → van en Deliverable 3.
  
@@ -483,13 +483,13 @@ Weekly meetings for planning, resolving doubts, assigning issues to each team me
 * 27/08/2026 — [Img 3](https://drive.google.com/file/d/1BMV6lSbTbp5M7QnonoDS8cb4gxRMRIxF/view?usp=sharing), [Img 4](https://drive.google.com/file/d/12PjBsRGZ81nk2KWs15QZkSwZDp1yMfbH/view?usp=sharing)
 Weekly answers by team member: [Weekly Meetings — Sprint 2](Weekly-Meetings#sprint-2).
  
-> ⚠️ **FALTANTE (corrección del docente — SEB-9, GIS-6, SAM-4):** las actas del Sprint 2 se escribieron en plural colectivo ("What did we do"), no con las respuestas individuales de cada integrante, y la reunión del 03/09/2026 quedó sin completar. Cada integrante debe responder las tres preguntas de la plantilla: *What did you do last week? What are you going to do this week? Are there any obstacles in the way?*
+> 🔄 **CORRECCIÓN:** Samuel (SAM-4) completed his individual Sprint 2 answers, including 03/09/2026, on [Weekly Meetings](Weekly-Meetings#sprint-2). Sebastián and Gisel still need to complete their individual answers.
  
 ### 5.3 Retrospective
  
 See [Retrospectives — Sprint 2](Retrospectives).
  
-> ⚠️ **FALTANTE (corrección del docente — SEB-10, los tres):** no existió retrospectiva en el Sprint 2.
+> ✅ **CORREGIDO:** Sprint 2 retrospective documented on [Retrospectives](Retrospectives).
  
 ### 5.4 Class Assignments
  
@@ -616,7 +616,7 @@ Log out (RF-21) was moved from Could have to Must have, since it is a security p
 | RNF-05 | Restricted access | Must | THE system SHALL restrict access to protected resources exclusively to authenticated users, including uploading materials, registering as a tutor, and searching for tutors. |
 | RNF-06 | Browser compatibility | Must | THE system SHALL be compatible with major web browsers, including Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari. |
  
-> ⚠️ **FALTANTE (SAM-1):** los términos subjetivos que señaló el docente siguen sin corregir (RNF-01 "intuitive and user-friendly", RNF-03 "fast page loading" y "normal operating conditions"), y ningún RNF tiene criterio de verificación.
+> ✅ **CORREGIDO (SAM-1):** the current [Requirements](Requirements) page uses objective non-functional requirements and includes a verification criterion for each RNF.
  
 ### 6.6 Product Vision Board
  

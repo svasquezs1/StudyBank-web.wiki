@@ -38,29 +38,60 @@
 ---
  
 ### 1.2 Component Diagram
- 
-<img width="100%" style="max-width: 900px;" alt="Component Diagram" src="https://github.com/user-attachments/assets/d3dc5b73-d4d7-46c5-9d54-79fd3417a17a" />
-Image updated on 10/09/2026.
- 
-> ⚠️ **FALTANTE (Samuel):** diagrama mejorado con los requisitos de este sprint.
-> - Confirmar que la imagen del 10/09 incluye `search_materials` (RF-05, RF-06), que faltaba en el Deliverable 2.
-> - Agregar las funciones de RF-13 a RF-20 y la app `notifications` si se crea, con sus dependencias.
-> - Agregar la **visión general de la arquitectura** (la plantilla la pide explícitamente).
-> - Escribir la **descripción de cada módulo** (accounts, materials, tutoring y los nuevos) con sus funciones.
-> - Escribir debajo, de forma explícita, **qué cambió** frente al Deliverable 2.
- 
+
+The component diagram was updated to reflect the current Sprint 3 architecture in `main`, including the `notifications` application and the new material/tutoring rating and availability flows.
+
+```mermaid
+flowchart LR
+    U[Web Browser] --> A[accounts app]
+    U --> M[materials app]
+    U --> T[tutoring app]
+    U --> N[notifications app]
+
+    A --> AU[(accounts.User)]
+    A --> AP[(accounts.Program / University)]
+
+    M --> MM[(Material / Course)]
+    M --> MD[(MaterialDownload)]
+    M --> MR[(MaterialRating)]
+    M --> AU
+
+    T --> TP[(TutorProfile / Subject)]
+    T --> TA[(TutorAvailability)]
+    T --> TR[(TutoringRequest)]
+    T --> TGR[(TutoringRating)]
+    T --> AU
+
+    N --> NO[(Notification)]
+    N --> TR
+    N --> AU
+
+    TR -- post_save / pre_save signals --> N
+```
+
 **General architecture overview:**
- 
-> ⚠️ **FALTANTE**
- 
+
+StudyBank follows Django's Model-View-Template architecture. HTTP requests are routed through the project URL configuration to one of the application modules. Each app contains views that coordinate forms and domain models, and templates render the resulting HTML. Django's ORM provides persistence and relationships between accounts, study materials, tutoring data and notifications. Authentication is shared across the protected workflows through the custom `accounts.User` model.
+
 **Module descriptions:**
- 
-> ⚠️ **FALTANTE**
- 
+
+- **accounts:** manages registration, authentication integration and profile editing. Its main views are `register` and `edit_profile`, and its user model is referenced by the other applications.
+- **materials:** manages material upload, detail, search/filter, download tracking, material rating and catalog sorting. Sprint 3 added `MaterialDownload` and `MaterialRating`, plus the `rate_material` flow and rating/download-based sorting.
+- **tutoring:** manages tutor registration and search, tutoring requests, tutor decisions, recurring tutor availability, session completion, tutoring ratings and tutor sorting. Sprint 3 added `TutorAvailability`, `TutoringRating`, completed-session handling and rating/popularity ordering.
+- **notifications:** manages the user's notification list and unread count. Django signals observe `TutoringRequest` creation and status changes to create notifications for tutors and students for RF-19 and RF-20.
+- **config:** contains project-wide settings, URL routing, middleware and environment-based configuration used by all applications.
+
 **Changes from Deliverable 2:**
- 
-> ⚠️ **FALTANTE**
- 
+
+- Added the `notifications` application and its dependency on `TutoringRequest` events.
+- Added material download tracking and material ratings for RF-13 and RF-14.
+- Added tutor availability management for RF-15.
+- Added completed tutoring-session ratings for RF-17.
+- Added tutor sorting by rating/review count for RF-18.
+- Added notification flows for RF-19 and RF-20.
+- Confirmed the materials module includes the `search_materials` flow used by RF-05 and RF-06.
+- Updated the tutoring module to include request completion as a prerequisite for rating a session.
+
 ---
  
 ### 1.3 Data Model
@@ -354,10 +385,10 @@ Requirements planned for Sprint 3:
 |---|---|---|---|---|
 | [#14](https://github.com/svasquezs1/StudyBank-web/issues/14) | RF-13 — Rate a downloaded material | Should | Gisel | To Do |
 | [#15](https://github.com/svasquezs1/StudyBank-web/issues/15) | RF-14 — Materials sorted by rating | Should | Gisel | To Do |
-| [#16](https://github.com/svasquezs1/StudyBank-web/issues/16) | RF-15 — Tutor availability | Should | Samuel | To Do |
+| [#16](https://github.com/svasquezs1/StudyBank-web/issues/16) | RF-15 — Tutor availability | Should | Samuel | ✅ Done — PR #68 |
 | [#17](https://github.com/svasquezs1/StudyBank-web/issues/17) | RF-16 — Tutor profile with average rating | Should | Sebastián | To Do |
-| [#18](https://github.com/svasquezs1/StudyBank-web/issues/18) | RF-17 — Rate a completed tutoring session | Should | Samuel | To Do |
-| [#19](https://github.com/svasquezs1/StudyBank-web/issues/19) | RF-18 — Tutors sorted by rating | Should | Samuel | To Do |
+| [#18](https://github.com/svasquezs1/StudyBank-web/issues/18) | RF-17 — Rate a completed tutoring session | Should | Samuel | ✅ Done — PR #69 |
+| [#19](https://github.com/svasquezs1/StudyBank-web/issues/19) | RF-18 — Tutors sorted by rating | Should | Samuel | ✅ Implemented — PR #70 via #69; issue #19 still open |
 | [#20](https://github.com/svasquezs1/StudyBank-web/issues/20) | RF-19 — Notify tutor of a new request | Should | Sebastián | To Do |
 | [#21](https://github.com/svasquezs1/StudyBank-web/issues/21) | RF-20 — Notify student of the decision | Should | Sebastián | To Do |
  
@@ -372,8 +403,8 @@ The acceptance criteria of each requirement are in its GitHub issue.
  
 See [Weekly Meetings — Sprint 3](Weekly-Meetings#sprint-3).
  
-> ⚠️ **FALTANTE (los tres):**
-> - Respuestas individuales de las semanas del Sprint 3 (10/09, 17/09, 24/09, 01/10, 08/10), con las preguntas de la plantilla: *What did you do last week? What are you going to do this week? Are there any obstacles in the way?*
+> 🔄 **PARTIAL:**
+> - Samuel completed his individual answers for Sprint 3 (10/09, 17/09, 24/09, 01/10 and 08/10). Sebastián and Gisel still need to complete their individual answers using the questions required by the template.
 > - **Reuniones con el Product Owner** (la plantilla exige registrarlas).
 > - **Seguimientos con los gerentes de proyecto**, incluida la reunión del reporte de semáforo, con su fecha real.
  
@@ -381,7 +412,7 @@ See [Weekly Meetings — Sprint 3](Weekly-Meetings#sprint-3).
  
 See [Retrospectives — Sprint 3](Retrospectives).
  
-> ⚠️ **FALTANTE (los tres):** la retrospectiva se hace **después** del Sprint Review, respondiendo: What should we continue to do? What should we start doing? What should we stop doing?
+> ✅ **DONE:** Sprint 1, Sprint 2 and Sprint 3 retrospective answers are documented on [Retrospectives](Retrospectives), using the three required questions.
  
 ---
  
@@ -403,11 +434,11 @@ Corrections requested by the instructor on [Deliverable 2](Deliverable-2), appli
 |---|---|---|---|
 | Relational data model with data types and the intermediate table between TutorProfile and Subject | [1.3 Data Model](#13-data-model) | Gisel | ⚠️ Pending |
 | Technology versions in the deployment diagram | [1.1 Deployment Diagram](#11-deployment-diagram) | Sebastián | ⚠️ Pending |
-| Mockups of the Sprint 2 views | [7.2 Mockups](#72-mockups) | Sebastián, Gisel, Samuel | ⚠️ Pending |
+| Mockups of the Sprint 2 views | [7.2 Mockups](#72-mockups) | Sebastián, Gisel, Samuel | ✅ Done — RF-03, RF-05/RF-06, RF-11 and RF-12 mockups documented |
 | Pitch by a single member and 4–5 minute length | [4. Video](#4-video) | Sebastián | ⚠️ Pending |
 | Requirements with status, sprint, and responsible person | [Requirements](Requirements) | Sebastián | ⚠️ Pending |
-| Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | ⚠️ Pending |
-| Sprint 1 and Sprint 2 retrospectives | [Retrospectives](Retrospectives) | Sebastián, Gisel, Samuel | ⚠️ Pending |
+| Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | 🔄 Samuel completed; Sebastián/Gisel still need their individual answers |
+| Sprint 1 and Sprint 2 retrospectives | [Retrospectives](Retrospectives) | Sebastián, Gisel, Samuel | ✅ Done — retrospectives documented |
 | Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ⚠️ Pending |
 | Course filter missing on the materials list; materials list without login | Repository (branch `fix/materials-list-filter`) | Gisel | 🔄 In progress — commit `55765e2` (01/10/2026), not yet merged |
  
@@ -574,13 +605,10 @@ This flow is composed of two main views: finding a tutor and filling out the req
  
 Corrections from the instructor's feedback on [Deliverable 1](Deliverable-1) that remained open.
  
-> ⚠️ **FALTANTE (SAM-1 — Samuel):** requisitos funcionales con la estructura de la plantilla.
-> - Criterio de validación para cada requisito.
-> - RF-21 a RF-33 pasados del formato de historia de usuario al formato de la plantilla.
-> - Palabra clave según la prioridad (Must → SHALL, Should → SHOULD, Could → COULD, Won't → WON'T); RF-26 es Could pero dice SHOULD.
+> ✅ **DONE (SAM-1 — Samuel):** functional requirements were rewritten in the requested template structure on [Requirements](Requirements), each with a validation criterion and the correct MoSCoW keyword (SHALL / SHOULD / COULD / WON'T). RF-21 to RF-33 were converted from user-story wording and RF-26 now uses COULD.
  
-> ⚠️ **FALTANTE (SAM-1 — Samuel):** requisitos no funcionales sin términos subjetivos ("intuitive and user-friendly", "fast", "normal operating conditions", "seamlessly"), sin enunciados negativos y con criterio de verificación.
+> ✅ **DONE (SAM-1 — Samuel):** non-functional requirements were rewritten on [Requirements](Requirements) using objective wording and explicit verification criteria. Subjective expressions and the negative password-storage statement were removed.
  
 > ⚠️ **FALTANTE (GIS-5 — Gisel):** "frequency of use" en los requisitos lógicos de base de datos.
  
-> ⚠️ **FALTANTE (SAM-2, GIS-5 — Samuel y Gisel):** secciones que evalúa la rúbrica y que no existen en la wiki: Purpose, Scope, Definitions, References, External Interfaces, Performance Requirements y Design Constraints.
+> ✅ **DONE (SAM-2 — Samuel; shared with GIS-5):** [Requirements](Requirements) now includes Purpose, Scope, Definitions, References, External Interfaces, Performance Requirements and Design Constraints.
