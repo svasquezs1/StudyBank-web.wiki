@@ -797,6 +797,17 @@ Corrections from the instructor's feedback on [Deliverable 1](Deliverable-1) tha
  
 > ✅ **DONE (SAM-1 — Samuel):** non-functional requirements were rewritten on [Requirements](Requirements) using objective wording and explicit verification criteria. Subjective expressions and the negative password-storage statement were removed.
  
-> ⚠️ **FALTANTE (GIS-5 — Gisel):** "frequency of use" en los requisitos lógicos de base de datos.
+**Frequency of use of the logical database requirements** (item "b) Frequency of use" of the template, missing in [Deliverable 1](Deliverable-1#23-logical-database-requirements)):
+ 
+| Requirement | Write frequency | Read frequency |
+|---|---|---|
+| DBR-01 — Unique institutional email | Once per account, at registration | On every login and on every authenticated request (session user lookup) |
+| DBR-02 — University-Program hierarchy | Rarely: catalogs maintained by the administrator | Every time the registration or profile form is displayed |
+| DBR-03 — Material classification domain | Once per uploaded material | Every time the catalog, a material card or a material detail is displayed |
+| DBR-04 — Material-Course-University association | Once per uploaded material | On every catalog search, course filter and material detail view |
+| DBR-05 — Tutor profile uniqueness | Once per user who registers as a tutor | On every page load for authenticated users (navbar options) and in tutoring views |
+| DBR-06 — Tutor-Subject relationship | When a tutor registers | On every tutor search, tutor profile and tutoring request form |
+| DBR-07 — Tutor approval status | Once per tutor, when the administrator approves the profile | On every tutor search (only approved tutors are listed) |
+| DBR-08 — Uploaded file retention | Once per uploaded material | Every time a material is opened or downloaded |
  
 > ✅ **DONE (SAM-2 — Samuel; shared with GIS-5):** [Requirements](Requirements) now includes Purpose, Scope, Definitions, References, External Interfaces, Performance Requirements and Design Constraints.
