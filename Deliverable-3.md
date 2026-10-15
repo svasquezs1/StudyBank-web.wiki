@@ -512,8 +512,6 @@ The following screenshots show how the StudyBank logo, slogan and color palette 
 - Instructions to run the project: [README](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md)
 - Required libraries: [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt)
 > ⚠️ **FALTANTE (los tres):**
-> - Hasta hoy no hay commits del Sprint 3 en `main`. La plantilla pide commits de **cada** integrante con mensajes descriptivos.
-> - Si se agregan librerías nuevas, actualizar `requirements.txt`.
 > - Actualizar el README con las funcionalidades nuevas del sprint.
 > - Al cierre del sprint, agregar aquí la tabla de commits por integrante (como en Deliverable 2).
  
@@ -521,20 +519,8 @@ The following screenshots show how the StudyBank logo, slogan and color palette 
  
 ## 4. Video
  
-> ⚠️ **FALTANTE (Sebastián: pitch y edición · Gisel: evidencia de usuarios):** video de **4 a 5 minutos** en el que aparezcan los tres integrantes, con esta estructura:
->
-> | Parte | Duración | Contenido |
-> |---|---|---|
-> | Pitch, presentado por **un solo integrante** | 1 min | Integrantes, nombre del proyecto, problema, solución, dónde están y a dónde quieren llegar |
-> | Requisitos del sprint | 1 min | Explicación breve de los requisitos, **sin leerlos** |
-> | Evidencia | 2 min | Demostración de que se cumplieron los requisitos planeados |
-> | Percepción del Product Owner o de usuarios | 1 min | Evidencia de lo que opinan el Product Owner o usuarios potenciales |
->
-> Pendiente definir quién actúa como Product Owner y agendar la sesión con usuarios.
- 
 **Video link:**
- 
-> ⚠️ **FALTANTE**
+
  
 ---
  
