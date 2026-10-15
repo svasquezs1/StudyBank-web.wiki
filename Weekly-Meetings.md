@@ -6,9 +6,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I proposed the StudyBank idea to the team, discussed the problem we want to solve (scattered study materials and lack of access to tutoring) and agreed on the team roles; I took the Scrum Master role.
+
+- **What obstacles did I have?**
+  Defining a scope small enough for the course timeline, since the first ideas included many features.
+
+- **What will I do next week?**
+  I will create the GitHub repository and prepare the Product Vision Board with the team.
 
 > **Gisel Jaramillo**
 
@@ -35,9 +40,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I created the GitHub repository with the project description and prepared the Product Vision Board, which I uploaded to the Wiki.
+
+- **What obstacles did I have?**
+  Agreeing on the target users and the main value of the product, so the vision board stayed focused on EAFIT students.
+
+- **What will I do next week?**
+  I will create the initial Django project structure and organize the backlog and the GitHub Project board.
 
 > **Gisel Jaramillo**
 
@@ -64,9 +74,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I created the initial Django project structure and the README, and organized the backlog in GitHub Projects with MoSCoW priorities and the Sprint 1 issues assigned to each member.
+
+- **What obstacles did I have?**
+  The installed Python version was not compatible with Django 6, so I had to install Python 3.12 and recreate the virtual environment.
+
+- **What will I do next week?**
+  I will configure the base settings, the custom user model with institutional email and the shared base template, so the team can start developing.
 
 > **Gisel Jaramillo**
 
@@ -95,9 +110,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I configured the environment variables, the custom user model and the shared base template and URLs (PRs #28, #30 and #32). I implemented user registration with institutional email (RF-01), login (RF-02) and material upload (RF-04), and reviewed and merged my teammates' Sprint 1 pull requests.
+
+- **What obstacles did I have?**
+  Integrating several branches at the same time caused merge conflicts in `settings.py`, `urls.py` and `base.html`, and we needed a way to share test data without committing the database.
+
+- **What will I do next week?**
+  I will complete the Deliverable 1 documentation in the Wiki and plan the Sprint 2 requirements with the team.
 
 > **Gisel Jaramillo**
 
@@ -124,9 +144,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I completed the Deliverable 1 sections in the Wiki and planned the Sprint 2 requirements, keeping the profile editing (RF-03) and the logout fix (RF-21) for me.
+
+- **What obstacles did I have?**
+  Splitting the Sprint 2 work so each member could work on their own module without depending on the others.
+
+- **What will I do next week?**
+  I will start implementing the profile editing form (RF-03).
 
 > **Gisel Jaramillo**
 
@@ -153,9 +178,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I worked on the profile editing form (RF-03) with first name, last name, university, program and profile picture, and on the component diagram sketch presented in class.
+
+- **What obstacles did I have?**
+  Django's default file input showed "Currently / Clear / Change" controls that did not fit the design, so I had to change the widget.
+
+- **What will I do next week?**
+  I will finish RF-03, fix the logout (RF-21) and apply the instructor's corrections to Deliverable 1.
 
 > **Gisel Jaramillo**
 
@@ -182,9 +212,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I finished profile editing (RF-03, PR #57) and fixed the logout (RF-21, PR #58), reviewed and merged the tutoring request management (RF-12, PR #56), and corrected the README and the Deliverable 1 Wiki pages according to the instructor's feedback.
+
+- **What obstacles did I have?**
+  The logout showed a blank page because Django 5+ only accepts POST for logout, so the navbar link had to be changed to a POST form.
+
+- **What will I do next week?**
+  I will finish the Deliverable 2 documentation and the Sprint 2 video with the team.
 
 > **Gisel Jaramillo**
 
@@ -211,9 +246,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I presented the traffic-light status of the project: the completed requirements, the ones in progress and the pending documentation tasks of each member.
+
+- **What obstacles did I have?**
+  Coordinating the dependencies between modules so that pending tasks of one member did not block the others.
+
+- **What will I do next week?**
+  I will follow up on the pending tasks of each member and report any blocker in the next weekly meeting.
 
 > **Gisel Jaramillo**
 
@@ -242,9 +282,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I completed the Deliverable 2 documentation in the Wiki, prepared the Sprint 2 video with the team and planned Sprint 3, taking RF-16, RF-19 and RF-20.
+
+- **What obstacles did I have?**
+  Keeping the architecture diagrams consistent with what was actually implemented in `main`.
+
+- **What will I do next week?**
+  I will review the Sprint 3 requirements assigned to me and their dependencies with the tutoring module.
 
 > **Gisel Jaramillo**
 
@@ -271,9 +316,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I reviewed the acceptance criteria of RF-16, RF-19 and RF-20 and analysed how they depend on the tutoring module.
+
+- **What obstacles did I have?**
+  RF-16 needs the tutor rating model from RF-17, which had not been implemented yet.
+
+- **What will I do next week?**
+  I will define the approach for the notifications so they do not require changes in the tutoring views.
 
 > **Gisel Jaramillo**
 
@@ -300,9 +350,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I defined the approach for the notifications: a separate `notifications` app that reacts to tutoring request changes through Django signals, without modifying the tutoring views.
+
+- **What obstacles did I have?**
+  Avoiding merge conflicts with the tutoring module, which another member was changing at the same time.
+
+- **What will I do next week?**
+  I will review the instructor's feedback on Deliverable 2 and the current state of the repository.
 
 > **Gisel Jaramillo**
 
@@ -329,9 +384,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I reviewed the instructor's feedback on Deliverable 2 and the repository, and prepared a corrections plan with the tasks of each member and their dependencies.
+
+- **What obstacles did I have?**
+  Several corrections affected the three modules, so the tasks had to be organized to minimize dependencies between members.
+
+- **What will I do next week?**
+  I will reorganize the Wiki deliverables, update the README and implement RF-19 and RF-20.
 
 > **Gisel Jaramillo**
 
@@ -358,9 +418,14 @@
 
 > **Sebastián Vásquez**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+  I reorganized the Wiki deliverables and updated the README, implemented RF-19 and RF-20 (notifications, PRs #63 and #64) and reviewed Gisel's materials fix (PR #62).
+
+- **What obstacles did I have?**
+  A GitHub outage delayed pushing RF-19, and RF-16 was blocked until the tutoring rating model (RF-17) was merged.
+
+- **What will I do next week?**
+  I will implement RF-16, add the technology versions to the deployment diagram and prepare the pitch and the video.
 
 > **Gisel Jaramillo**
 
