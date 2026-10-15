@@ -24,16 +24,32 @@
  
 ## 1. Architecture & Data
  
-### 1.1 Deployment Diagram
- 
-> ⚠️ **FALTANTE (SEB-5 — Sebastián):** diagrama mejorado con los requisitos de este sprint.
-> - Agregar la **versión** de cada tecnología en cada nodo (corrección del docente al Deliverable 2), tomándolas de `requirements.txt`.
-> - Agregar las apps y tablas nuevas que resulten del Sprint 3 (por ejemplo, si se crea la app `notifications`).
-> - Escribir debajo, de forma explícita, **qué cambió** frente al Deliverable 2.
- 
+### Deployment Diagram
+
+<a href="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" target="_blank">
+  <img width="2766" height="1091" style="max-width: 100%; height: auto;" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" />
+</a>
+
+**Diagram description:**
+
+The diagram illustrates the physical deployment architecture and execution environments of the StudyBank project:
+
+*   **Client Devices:** Users access the application from PC devices (Windows, MacOS) or mobile devices (Android, iOS) connecting via the HTTPS protocol.
+*   **Local Server (Execution Environment):** The system is hosted in a Linux environment.
+*   **Base Software:** At the operating system level, the programming language (Python), the package manager (Pip), and the version control system (Git) are installed.
+*   **Project Dependencies:** Through `requirements.txt`, the Django framework (version 6.0.7) and necessary libraries such as Pillow 12.3.0, django-storages 1.14.6, boto3 1.43.56, whitenoise 6.12.0, and python-dotenv 1.2.2 are installed in the environment.
+*   **Django Application:** The project is modularized into four main applications: `accounts`, `materials`, `tutoring`, and `notifications`.
+*   **Database:** SQLite3 is used as a relational database to persist information for all system models (University, Program, User, Course, Material, Subject, TutorProfile, TutoringRequest, MaterialDownload, MaterialRating, TutoringRating, Notification, TutorAvailability).
+*   **External Storage:** The system connects via HTTPS to the Cloudflare R2 service for static and media file management.
+
 **Changes from Deliverable 2:**
- 
-> ⚠️ **FALTANTE:** lista de cambios.
+
+*   Added the exact versions of each technology and library in the corresponding nodes of the diagram, taken directly from the project's `requirements.txt` file (e.g., Django 6.0.7, Pillow 12.3.0, django-storages 1.14.6, etc.) to address the instructor's feedback.
+*   Added the new `notifications` application to the components (Apps) block of the StudyBank project.
+*   Incorporated the new entities/tables into the SQLite3 database resulting from the Sprint 3 functionalities:
+    *   `MaterialDownload` and `MaterialRating` (pertaining to material management and reviews).
+    *   `TutorAvailability` and `TutoringRating` (pertaining to tutor schedule management and session ratings).
+    *   `Notification` (pertaining to the new alerts and notifications functionality).
  
 ---
  
