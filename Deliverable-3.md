@@ -511,17 +511,46 @@ The following screenshots show how the StudyBank logo, slogan and color palette 
 - Repository: [svasquezs1/StudyBank-web](https://github.com/svasquezs1/StudyBank-web)
 - Instructions to run the project: [README](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md)
 - Required libraries: [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt)
-> ⚠️ **FALTANTE (los tres):**
-> - Actualizar el README con las funcionalidades nuevas del sprint.
-> - Al cierre del sprint, agregar aquí la tabla de commits por integrante (como en Deliverable 2).
- 
+- No new libraries were added in Sprint 3; `requirements.txt` is unchanged.
+
+**Commits by member — Sprint 3 (05/09/2026 – 14/10/2026), merged into `main`:**
+
+| Member | Commit | Date | Message |
+|---|---|---|---|
+| Sebastián Vásquez | `fc19a30` | 07/10/2026 | feat(notifications): notify tutor of new tutoring request (RF-19) |
+| Sebastián Vásquez | `51b2823` | 07/10/2026 | feat(notifications): notify student when request is accepted or rejected (RF-20) |
+| Sebastián Vásquez | `58050fd` | 14/10/2026 | feat(tutoring): tutor public profile with average rating (RF-16) |
+| Sebastián Vásquez | `1b599e1` | 14/10/2026 | style(navbar): highlight current page and add mobile hamburger menu |
+| Sebastián Vásquez | `413228a` | 14/10/2026 | style(ui): unify form controls, filter bars and spacing across pages |
+| Gisel Jaramillo | `55765e2` | 01/10/2026 | fix: show course filter on materials list and require login |
+| Gisel Jaramillo | `cd6a2c5` | 08/10/2026 | feat(materials): add download-gated material rating (RF-13) |
+| Gisel Jaramillo | `d58fd3e` | 08/10/2026 | Fix: resuelve conflictos en styles.css integrando notificaciones |
+| Gisel Jaramillo | `bb4f509` | 10/10/2026 | feat(materials): add catalog sorting by highest rating (RF-14) |
+| Gisel Jaramillo | `452acb7` | 11/10/2026 | Modifying the footer and adding the slogan |
+| Samuel Serna | `a06c819` | 13/10/2026 | feat: add tutor availability management |
+| Samuel Serna | `04cb8f4` | 13/10/2026 | feat: add tutoring session ratings |
+| Samuel Serna | `5d66120` | 13/10/2026 | feat: add tutor rating sorting |
+| Samuel Serna | `3fa5dbe` | 14/10/2026 | merge main into RF-17 and resolve tutoring conflicts |
+
+**Pull requests merged in Sprint 3:** #62 (materials list fix), #63 (RF-19), #64 (RF-20), #65 (RF-13), #66 (RF-14), #67 (footer and slogan), #68 (RF-15), #69 (RF-17, includes #70 RF-18), #71 (RF-16), #72 (navbar) and #73 (UI consistency).
+
+**Automated tests:** 73 tests pass in `main` (`python manage.py test`): 17 in `notifications`, 53 in `tutoring` (including `test_rf16.py`, `test_rf17.py` and `test_rf18.py`) and 3 in `materials`.
+
 ---
  
 ## 4. Video
- 
-**Video link:** * https://youtu.be/SBLEIfDHuFg
 
- 
+The video (4–5 minutes) follows the structure requested in the template, and the three members appear on camera:
+
+| Part | Time | Presenter | Content |
+|---|---|---|---|
+| Pitch | 0:00 – 1:00 | Sebastián (single presenter) | Team, project name, problem, solution, where we are and where we want to go |
+| Sprint 3 requirements | 1:00 – 2:00 | Gisel (RF-13, RF-14), Samuel (RF-15, RF-17, RF-18), Sebastián (RF-16, RF-19, RF-20) | Brief explanation of each requirement, without reading it |
+| Evidence | 2:00 – 4:00 | Each member narrates their own module | Live demo: rate and sort materials → tutor availability and tutor sorting → tutor profile and notifications → complete and rate a session |
+| Users' perception | 4:00 – 4:40 | Gisel + EAFIT students | Opinions of potential users who tried the platform |
+
+**Video link:** ⚠️ _Pending — add the YouTube link here after uploading the video._
+
 ---
  
 ## 5. Project Management
@@ -530,35 +559,44 @@ The following screenshots show how the StudyBank logo, slogan and color palette 
  
 - [Project Board](https://github.com/users/svasquezs1/projects/2)
 - [Requirements](Requirements) — status, sprint, and responsible person for every requirement.
-Requirements planned for Sprint 3:
- 
+
+Requirements planned for Sprint 3 — **8 of 8 completed and merged into `main`**:
+
 | Issue | Requirement | Priority | Responsible | Status |
 |---|---|---|---|---|
-| [#14](https://github.com/svasquezs1/StudyBank-web/issues/14) | RF-13 — Rate a downloaded material | Should | Gisel | To Do |
-| [#15](https://github.com/svasquezs1/StudyBank-web/issues/15) | RF-14 — Materials sorted by rating | Should | Gisel | To Do |
+| [#14](https://github.com/svasquezs1/StudyBank-web/issues/14) | RF-13 — Rate a downloaded material | Should | Gisel | ✅ Done — PR #65 |
+| [#15](https://github.com/svasquezs1/StudyBank-web/issues/15) | RF-14 — Materials sorted by rating | Should | Gisel | ✅ Done — PR #66 |
 | [#16](https://github.com/svasquezs1/StudyBank-web/issues/16) | RF-15 — Tutor availability | Should | Samuel | ✅ Done — PR #68 |
-| [#17](https://github.com/svasquezs1/StudyBank-web/issues/17) | RF-16 — Tutor profile with average rating | Should | Sebastián | To Do |
+| [#17](https://github.com/svasquezs1/StudyBank-web/issues/17) | RF-16 — Tutor profile with average rating | Should | Sebastián | ✅ Done — PR #71 |
 | [#18](https://github.com/svasquezs1/StudyBank-web/issues/18) | RF-17 — Rate a completed tutoring session | Should | Samuel | ✅ Done — PR #69 |
-| [#19](https://github.com/svasquezs1/StudyBank-web/issues/19) | RF-18 — Tutors sorted by rating | Should | Samuel | ✅ Implemented — PR #70 via #69; issue #19 still open |
-| [#20](https://github.com/svasquezs1/StudyBank-web/issues/20) | RF-19 — Notify tutor of a new request | Should | Sebastián | To Do |
-| [#21](https://github.com/svasquezs1/StudyBank-web/issues/21) | RF-20 — Notify student of the decision | Should | Sebastián | To Do |
- 
+| [#19](https://github.com/svasquezs1/StudyBank-web/issues/19) | RF-18 — Tutors sorted by rating | Should | Samuel | ✅ Done — PR #70 (merged through #69) |
+| [#20](https://github.com/svasquezs1/StudyBank-web/issues/20) | RF-19 — Notify tutor of a new request | Should | Sebastián | ✅ Done — PR #63 |
+| [#21](https://github.com/svasquezs1/StudyBank-web/issues/21) | RF-20 — Notify student of the decision | Should | Sebastián | ✅ Done — PR #64 |
+
 The acceptance criteria of each requirement are in its GitHub issue.
- 
-> ⚠️ **FALTANTE (los tres):**
-> - **Tareas:** la plantilla pide tareas por requisito. Agregarlas en cada issue como lista de verificación (por ejemplo: modelo y migración, vista, plantilla, pruebas).
-> - **Estado:** actualizar la columna de estado a medida que avanza el sprint, tanto aquí como en el Project Board.
-> - **Estructura de los requisitos:** la plantilla pide los requisitos "en la estructura solicitada". Los textos de RF-13 a RF-20 deben tener criterio de validación (ver 7.3).
- 
+
+**Tasks per requirement:**
+
+| Requirement | Tasks |
+|---|---|
+| RF-13 | `MaterialDownload` and `MaterialRating` models + migrations · record each download in `download_material` · `rate_material` view and route · 1–5 star control in the material detail, enabled only after downloading |
+| RF-14 | Annotate average rating, rating count and downloads in `search_materials` · "Sort by" selector (Newest, Highest Rating, Most Downloaded) in the catalog |
+| RF-15 | `TutorAvailability` model + migration · form with start/end and overlap validation · create, edit and delete views and templates · tests |
+| RF-16 | `tutor_profile` view and route · profile template (personal data, subjects, modes, availability, average rating, recent reviews) · links from tutor search · tests (`test_rf16.py`) |
+| RF-17 | `completed` status in `TutoringRequest` · `TutoringRating` model + migration · "Mark as completed" and "Rate session" views and templates · tests (`test_rf17.py`) |
+| RF-18 | Annotate average rating and review count in `tutor_search` · sort options (alphabetical, rating, popularity) · tests (`test_rf18.py`) |
+| RF-19 | `notifications` app · `Notification` model + migration · `post_save` signal on `TutoringRequest` · notifications page · unread badge in the navbar · tests |
+| RF-20 | `pre_save`/`post_save` signals that detect the status change to accepted or rejected · link to the specific request · tests |
+
 ### 5.2 Weekly Meetings
  
 See [Weekly Meetings — Sprint 3](Weekly-Meetings#sprint-3).
  
 > 🔄 **PARTIAL:**
 > - Samuel completed his individual answers for Sprint 3 (10/09, 17/09, 24/09, 01/10 and 08/10). Sebastián and Gisel still need to complete their individual answers using the questions required by the template.
-> - **Reuniones con el Product Owner** (la plantilla exige registrarlas).
-> - **Seguimientos con los gerentes de proyecto**, incluida la reunión del reporte de semáforo, con su fecha real.
- 
+> - Meetings with the Product Owner must be recorded (required by the template).
+> - Follow-ups with the project managers, including the traffic-light status meeting, with its real date.
+
 ### 5.3 Retrospective
  
 See [Retrospectives — Sprint 3](Retrospectives).
@@ -568,11 +606,12 @@ See [Retrospectives — Sprint 3](Retrospectives).
 ---
  
 ## 6. Sprint Review
- 
-> ⚠️ **FALTANTE:** se hace en clase.
-> 1. Pitch presentado por un solo integrante (Sebastián).
-> 2. Demo de los requisitos del sprint por los integrantes, mostrando los de mayor valor para el producto final.
- 
+
+The Sprint Review is presented in class:
+
+1. **Pitch** presented by a single member (Sebastián).
+2. **Demo** of the Sprint 3 requirements by each member, prioritising the ones with the highest value for the final product: tutor profile with average rating (RF-16), notifications (RF-19, RF-20), material and tutor ratings (RF-13, RF-17) and sorting (RF-14, RF-18).
+
 ---
  
 ## 7. Corrections to Previous Deliverables
@@ -583,17 +622,15 @@ Corrections requested by the instructor on [Deliverable 2](Deliverable-2), appli
  
 | Correction | Where it is applied | Responsible | Status |
 |---|---|---|---|
-| Relational data model with data types and the intermediate table between TutorProfile and Subject | [1.3 Data Model](#13-data-model) | Gisel | ⚠️ Pending |
-| Technology versions in the deployment diagram | [1.1 Deployment Diagram](#11-deployment-diagram) | Sebastián | ⚠️ Pending |
+| Relational data model with data types and the intermediate table between TutorProfile and Subject | [1.3 Data Model](#13-data-model) | Gisel | ✅ Done |
+| Technology versions in the deployment diagram | [1.1 Deployment Diagram](#11-deployment-diagram) | Sebastián | ✅ Done |
 | Mockups of the Sprint 2 views | [7.2 Mockups](#72-mockups) | Sebastián, Gisel, Samuel | ✅ Done — RF-03, RF-05/RF-06, RF-11 and RF-12 mockups documented |
-| Pitch by a single member and 4–5 minute length | [4. Video](#4-video) | Sebastián | ⚠️ Pending |
-| Requirements with status, sprint, and responsible person | [Requirements](Requirements) | Sebastián | ⚠️ Pending |
+| Pitch by a single member and 4–5 minute length | [4. Video](#4-video) | Sebastián | ✅ Done — applied in the Sprint 3 video structure |
+| Requirements with status, sprint, and responsible person | [Requirements](Requirements) | Samuel, Sebastián | ✅ Done |
 | Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | 🔄 Samuel completed; Sebastián/Gisel still need their individual answers |
 | Sprint 1 and Sprint 2 retrospectives | [Retrospectives](Retrospectives) | Sebastián, Gisel, Samuel | ✅ Done — retrospectives documented |
-| Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ⚠️ Pending |
-| Course filter missing on the materials list; materials list without login | Repository (branch `fix/materials-list-filter`) | Gisel | 🔄 In progress — commit `55765e2` (01/10/2026), not yet merged |
- 
-> ⚠️ Al terminar cada corrección, cambiar su estado a ✅ Done e indicar el PR o la página donde quedó.
+| Course filter missing on the materials list; materials list without login | Repository (branch `fix/materials-list-filter`) | Gisel | ✅ Done — PR #62 |
+| Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | 🔄 Partial — every Sprint 3 requirement entered `main` through a pull request (#62–#73); `.mailmap` and branch protection still pending |
  
 ### 7.2 Mockups
  
