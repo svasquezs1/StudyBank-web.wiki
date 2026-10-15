@@ -39,49 +39,98 @@
  
 ### 1.2 Component Diagram
 
+
+
 **General architecture**
+
+
 
 StudyBank is a self-contained web application composed of four main functional modules:
 
-- User and account management.
-- Study material management.
-- Tutoring management.
-- Notifications.
+
+
+User and account management.
+Study material management.
+Tutoring management.
+Notifications.
+
 
 Users access the system through a web browser. Requests are processed by Django, which communicates with the application models and database before returning an HTML response. Tutoring request state changes emit Django Signals that create notifications for the affected users.
 
+
+
 The current application does not expose or consume an external public API.
 
+
+
+---
+
+
+
 ```mermaid
+
 flowchart LR
-    U[University Student] --> B[Web Browser]
 
-    B -->|HTTP / HTTPS| D[Django Application]
+U[University Student] --> B[Web Browser]
 
-    subgraph Django Application
-        URL[URL Router]
-        V[Views]
-        T[Templates]
-        M[Models]
-        A[Authentication and Authorization]
-        S[Static and Media Configuration]
-        Sig[Django Signals]
-    end
 
-    D --> URL
-    URL --> V
-    V --> M
-    V --> T
-    V --> A
-    V --> Sig
-    Sig -->|Create Notifications| M
-    T --> B
 
-    M --> DB[(SQLite Database)]
+B -->|HTTP / HTTPS| D[Django Application]
 
-    S --> W[WhiteNoise Static Files]
-    S --> L[Local Media Storage]
-    S -. Production configuration .-> R[Cloudflare R2 Storage]
+
+
+subgraph Django Application
+
+URL[URL Router]
+
+V[Views]
+
+T[Templates]
+
+M[Models]
+
+A[Authentication and Authorization]
+
+S[Static and Media Configuration]
+
+Sig[Django Signals]
+
+end
+
+
+
+D --> URL
+
+URL --> V
+
+V --> M
+
+V --> T
+
+V --> A
+
+V --> Sig
+
+Sig -->|Create Notifications| M
+
+T --> B
+
+
+
+M --> DB[(SQLite Database)]
+
+S --> W[WhiteNoise Static Files]
+
+S --> L[Local Media Storage]
+
+S -. Production configuration .-> R[Cloudflare R2 Storage]
+
+
+
+
+
+```
+
 
 ---
  
