@@ -19,7 +19,6 @@
 
 - **What did I do this week?**
 I took charge of forming my team, and together with them, began analyzing all the possible projects we could do for the course
-- What obstacles did I have?
 
 - **What obstacles did I have?**
 I didn't have any major difficulties this week; perhaps what took me the most time and effort was setting up the product vision board correctly and ensuring it conveyed what we wanted to achieve with the platform.
