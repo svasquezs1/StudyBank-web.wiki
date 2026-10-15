@@ -86,36 +86,6 @@ flowchart LR
     S -. Production configuration .-> R[Cloudflare R2 Storage]
 
 
-```
-
-<a href="https://github.com/user-attachments/assets/c72d5e56-4db0-45ac-a63d-4cf595becb6e" target="_blank">
-  <img width="1826" height="311" style="max-width: 100%; height: auto;" alt="Component Diagram" src="https://github.com/user-attachments/assets/c72d5e56-4db0-45ac-a63d-4cf595becb6e" />
-</a>
-
-**General architecture overview:**
-
-StudyBank follows Django's Model-View-Template architecture. HTTP requests are routed through the project URL configuration to one of the application modules. Each app contains views that coordinate forms and domain models, and templates render the resulting HTML. Django's ORM provides persistence and relationships between accounts, study materials, tutoring data and notifications. Authentication is shared across the protected workflows through the custom `accounts.User` model.
-
-**Module descriptions:**
-
-- **accounts:** manages registration, authentication integration and profile editing. Its main views are `register` and `edit_profile`, and its user model is referenced by the other applications.
-- **materials:** manages material upload, detail, search/filter, download tracking, material rating and catalog sorting. Sprint 3 added `MaterialDownload` and `MaterialRating`, plus the `rate_material` flow and rating/download-based sorting.
-- **tutoring:** manages tutor registration and search, tutoring requests, tutor decisions, recurring tutor availability, session completion, tutoring ratings and tutor sorting. Sprint 3 added `TutorAvailability`, `TutoringRating`, completed-session handling and rating/popularity ordering.
-- **notifications:** manages the user's notification list and unread count. Django signals observe `TutoringRequest` creation and status changes to create notifications for tutors and students for RF-19 and RF-20.
-- **config:** contains project-wide settings, URL routing, middleware and environment-based configuration used by all applications.
-
-**Changes from Deliverable 2:**
-
-- Added the `notifications` application and its dependency on `TutoringRequest` events.
-- Added material download tracking and material ratings for RF-13 and RF-14.
-- Added tutor availability management for RF-15.
-- Added completed tutoring-session ratings for RF-17.
-- Added tutor sorting by rating/review count for RF-18.
-- Added notification flows for RF-19 and RF-20.
-- Confirmed the materials module includes the `search_materials` flow used by RF-05 and RF-06.
-- Updated the tutoring module to include request completion as a prerequisite for rating a session.
-
-
 
 ---
  
