@@ -39,18 +39,36 @@
  
 ### 1.2 Component Diagram
 
-The component diagram was updated to reflect the current Sprint 3 architecture in main, including the notifications application and the new material/tutoring rating and availability flows.
+The component diagram was updated to reflect the current Sprint 3 architecture in `main`, including the new **notifications** application and the material/tutoring rating and availability flows.
+
+<a href="https://github.com/user-attachments/assets/7c412f16-1afa-48ac-b2c0-b62c1f0fa200" target="_blank">
+  <img style="max-width: 100%; height: auto;" width="1055" height="372" alt="Updated component diagram (Sprint 3)" src="https://github.com/user-attachments/assets/7c412f16-1afa-48ac-b2c0-b62c1f0fa200" />
+</a>
+<br>
+
+*Click the diagram to open it in full size.*
+
+**What changed from the previous version**
+
+- **New `notifications` component.** Added a dedicated notifications application that exposes `notification_list` (RF-19) and `mark_as_read` (RF-20). It is populated through Django signals triggered by tutoring request state changes.
+- **`materials` — new interfaces.**
+  - `search_materials` is now shown explicitly as the real interface behind the catalog (`material_list` only redirects to it). It covers keyword search (RF-05), course filtering (RF-06) and the new sort options "Highest Rating" and "Most Downloaded" (RF-14).
+  - `rate_material` (RF-13) was added, allowing users to rate a material from 1 to 5 stars once they have downloaded it.
+- **`tutoring` — new interface.** Added `my_tutoring_requests`, the student-facing inbox that lists the tutoring requests they have sent.
+- **Signals layer.** Introduced Django Signals as an explicit element: tutoring request creation and status updates emit signals that create the corresponding notifications.
+- **Rating and availability flows.** The data model now backs the material rating/download flow (`materials_materialrating`, `materials_materialdownload`), the tutoring availability flow (`tutoring_tutoravailability`, RF-15) and the tutoring rating flow (`tutoring_tutoringrating`, RF-17/RF-18). The tutoring rating interfaces are implemented in a feature branch and will appear in the component diagram once merged into `main`.
+- **Unchanged.** The `accounts` component keeps its existing interfaces (`Register`, `login`, `logout`, `edit_profile`).
 
 **General architecture overview**
 
-StudyBank follows Django's Model-View-Template architecture. HTTP requests are routed through the project URL configuration to one of the application modules. Each app contains views that coordinate forms and domain models, and templates render the resulting HTML. Django's ORM provides persistence and relationships between accounts, study materials, tutoring data and notifications. Authentication is shared across the protected workflows through the custom accounts.User model.
+StudyBank follows Django's Model-View-Template architecture. HTTP requests are routed through the project URL configuration to one of the application modules. Each app contains views that coordinate forms and domain models, and templates render the resulting HTML. Django's ORM provides persistence and relationships between accounts, study materials, tutoring data and notifications. Authentication is shared across the protected workflows through the custom `accounts.User` model. Tutoring request state changes emit **Django Signals** that create notifications for the affected users.
 
 ```mermaid
 flowchart LR
     U[University Student] --> B[Web Browser]
- 
+
     B -->|HTTP / HTTPS| D[Django Application]
- 
+
     subgraph Django Application
         URL[URL Router]
         V[Views]
@@ -60,7 +78,7 @@ flowchart LR
         S[Static and Media Configuration]
         Sig[Django Signals]
     end
- 
+
     D --> URL
     URL --> V
     V --> M
@@ -69,12 +87,30 @@ flowchart LR
     V --> Sig
     Sig -->|Create Notifications| M
     T --> B
- 
+
+    subgraph Application Modules
+        ACC[accounts]
+        MAT[materials]
+        TUT[tutoring]
+        NOT[notifications]
+    end
+
+    V --> ACC
+    V --> MAT
+    V --> TUT
+    V --> NOT
+
+    ACC -->|Register / login / logout / edit_profile| M
+    MAT -->|upload / material_detail / search_materials / download_material / rate_material| M
+    TUT -->|register_tutoring / tutor_search / request_tutoring / my_tutoring_requests / incoming_tutoring_requests / accept_tutoring_request / reject_tutoring_request| M
+    NOT -->|notification_list / mark_as_read| M
+
     M --> DB[(SQLite Database)]
- 
+
     S --> W[WhiteNoise Static Files]
     S --> L[Local Media Storage]
     S -. Production configuration .-> R[Cloudflare R2 Storage]
+
 ```
 
 **General architecture overview:**
