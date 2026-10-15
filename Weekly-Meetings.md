@@ -175,9 +175,14 @@ Next week, I will meet with my team to plan the next sprint and address any corr
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I focused on refining and updating the wiki documentation from the previous sprint, ensuring consistency between the requirements gathering tables and their priorities. I also worked on improving and correcting the project backlog.
+
+- **What obstacles did I have?**
+My main obstacle was going through the entire documentation for review and revision once again, as it was very time-consuming and tedious to complete.
+
+- **What will I do next week?**
+Next week, I will begin developing my assigned features for this sprint, mainly focusing on the materials module, which is the section I have been working on.
 
 > **Samuel Serna**
 
