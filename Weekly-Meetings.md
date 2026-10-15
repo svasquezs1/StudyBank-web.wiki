@@ -17,9 +17,15 @@
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
+- **What did I do this week?**
+I took charge of forming my team, and together with them, began analyzing all the possible projects we could do for the course
 - What obstacles did I have?
-- What will I do next week?
+
+- **What obstacles did I have?**
+I didn't have any major difficulties this week; perhaps what took me the most time and effort was setting up the product vision board correctly and ensuring it conveyed what we wanted to achieve with the platform.
+
+- **What will I do next week?**
+I will start researching a bit more about Django and its features, as it's a framework I haven't worked with before and it's where we need to develop the project.
 
 > **Samuel Serna**
 
@@ -51,9 +57,14 @@
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
+- **What did I do this week?**
+Following up on my plan from last week, I focused on researching and getting familiar with Django. I learned about its MVT (Model-View-Template) architecture, set up the local development environment, and worked with my team to define the initial app structure and requirements for our platform and the github definition.
+
+- **What obstacles did I have?**
+My main obstacle was overcoming the learning curve of Django, as it is a framework I hadn't worked with before. Understanding how Django handles routing, models, and template rendering took some extra time and reading through documentation to grasp properly.
+
 - What will I do next week?
+I will continue working on refining the functional requirements together with my team and start developing my assigned features for the project.
 
 > **Samuel Serna**
 
@@ -85,9 +96,14 @@
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I was in charge of setting up and organizing the entire project backlog on GitHub. I added all the functional and non-functional requirements previously defined with my team, along with their detailed descriptions and acceptance criteria. Additionally, I created the Git branches for the requirements assigned to me during our weekly meeting (RF-07 and RF-08) and started working on their initial development.
+
+- **What obstacles did I have?**
+My main challenge was organizing and structuring all that information in the backlog, as it involved managing a very extensive and detailed volume of data.
+
+- **What will I do next week?**
+Next week, I will finish developing my assigned functional requirements, push my changes to GitHub, and complete any remaining documentation in the project wiki.
 
 > **Samuel Serna**
 
@@ -121,9 +137,14 @@
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I finished developing the features for the study materials section that I had been working on since last week. I created the corresponding pull request on GitHub and successfully merged the changes into the main branch.
+
+- **What obstacles did I have?**
+The main difficulty was resolving some code errors during development, particularly regarding database models, as well as handling merge conflicts that arose when integrating the branch into main on GitHub.
+
+- **What will I do next week?**
+Next week, I will meet with my team to plan the next sprint and address any corrections or opportunities for improvement that need to be applied to the project.
 
 > **Samuel Serna**
 
@@ -429,9 +450,13 @@
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+
+
+- **What obstacles did I have?**
+
+- **What will I do next week?**
+
 
 > **Samuel Serna**
 
