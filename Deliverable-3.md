@@ -26,9 +26,6 @@
  
 ### Deployment Diagram
 
-<img width="100%" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/fad5c470-2f5c-45b9-aa35-a264701fda37" />
-The deployment diagram shows two main types of devices: the client (on the left) and the server (in the center), where the application runs.
- 
 
 <a href="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" target="_blank">
   <img width="100%" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" />
