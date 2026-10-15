@@ -52,8 +52,6 @@ Users access the system through a web browser. Requests are processed by Django,
 
 The current application does not expose or consume an external public API.
 
----
-
 ```mermaid
 flowchart LR
     U[University Student] --> B[Web Browser]
@@ -84,8 +82,6 @@ flowchart LR
     S --> W[WhiteNoise Static Files]
     S --> L[Local Media Storage]
     S -. Production configuration .-> R[Cloudflare R2 Storage]
-
-
 
 ---
  
