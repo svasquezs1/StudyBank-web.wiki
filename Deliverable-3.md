@@ -58,6 +58,7 @@ flowchart LR
         M[Models]
         A[Authentication and Authorization]
         S[Static and Media Configuration]
+        Sig[Django Signals]
     end
  
     D --> URL
@@ -65,6 +66,8 @@ flowchart LR
     V --> M
     V --> T
     V --> A
+    V --> Sig
+    Sig -->|Create Notifications| M
     T --> B
  
     M --> DB[(SQLite Database)]
