@@ -519,7 +519,7 @@ The following screenshots show how the StudyBank logo, slogan and color palette 
  
 ## 4. Video
  
-**Video link:**
+**Video link:** * https://youtu.be/SBLEIfDHuFg
 
  
 ---
