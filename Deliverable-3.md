@@ -39,34 +39,39 @@
  
 ### 1.2 Component Diagram
 
-The component diagram was updated to reflect the current Sprint 3 architecture in `main`, including the `notifications` application and the new material/tutoring rating and availability flows.
+The component diagram was updated to reflect the current Sprint 3 architecture in main, including the notifications application and the new material/tutoring rating and availability flows.
+
+**General architecture overview**
+
+StudyBank follows Django's Model-View-Template architecture. HTTP requests are routed through the project URL configuration to one of the application modules. Each app contains views that coordinate forms and domain models, and templates render the resulting HTML. Django's ORM provides persistence and relationships between accounts, study materials, tutoring data and notifications. Authentication is shared across the protected workflows through the custom accounts.User model.
 
 ```mermaid
 flowchart LR
-    U[Web Browser] --> A[accounts app]
-    U --> M[materials app]
-    U --> T[tutoring app]
-    U --> N[notifications app]
-
-    A --> AU[(accounts.User)]
-    A --> AP[(accounts.Program / University)]
-
-    M --> MM[(Material / Course)]
-    M --> MD[(MaterialDownload)]
-    M --> MR[(MaterialRating)]
-    M --> AU
-
-    T --> TP[(TutorProfile / Subject)]
-    T --> TA[(TutorAvailability)]
-    T --> TR[(TutoringRequest)]
-    T --> TGR[(TutoringRating)]
-    T --> AU
-
-    N --> NO[(Notification)]
-    N --> TR
-    N --> AU
-
-    TR -- post_save / pre_save signals --> N
+    U[University Student] --> B[Web Browser]
+ 
+    B -->|HTTP / HTTPS| D[Django Application]
+ 
+    subgraph Django Application
+        URL[URL Router]
+        V[Views]
+        T[Templates]
+        M[Models]
+        A[Authentication and Authorization]
+        S[Static and Media Configuration]
+    end
+ 
+    D --> URL
+    URL --> V
+    V --> M
+    V --> T
+    V --> A
+    T --> B
+ 
+    M --> DB[(SQLite Database)]
+ 
+    S --> W[WhiteNoise Static Files]
+    S --> L[Local Media Storage]
+    S -. Production configuration .-> R[Cloudflare R2 Storage]
 ```
 
 **General architecture overview:**
