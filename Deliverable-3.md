@@ -178,11 +178,6 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
  
 ### 1.3 Data Model
  
-> ⚠️ **FALTANTE (GIS-3 — Gisel):** modelo **relacional** hecho en **GenMyModel** (la plantilla exige esa herramienta).
-> - Incluir las 9 tablas actuales con tipos de datos, PK, FK, cardinalidad y la tabla intermedia `tutoring_tutorprofile_subjects` (corrección del docente al Deliverable 2).
-> - Agregar las tablas nuevas del Sprint 3 (calificaciones de materiales y de tutorías, descargas, disponibilidad del tutor, notificaciones), con los nombres reales de los modelos cuando estén en `main`.
-> - Escribir debajo, de forma explícita, **qué cambió** frente al Deliverable 2.
- 
 **Changes from Deliverable 2:**
 
 <a href="https://github.com/user-attachments/assets/b0fab3f1-32aa-4cde-888a-f8fe6d020109" target="_blank">
