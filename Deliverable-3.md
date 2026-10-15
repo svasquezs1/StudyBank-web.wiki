@@ -27,7 +27,7 @@
 ### Deployment Diagram
 
 <a href="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" target="_blank">
-  <img width="900" height="900" style="max-width: 100%; height: auto;" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" />
+  <img width="750" height="800" style="max-width: 100%; height: auto;" alt="Deployment Diagram" src="https://github.com/user-attachments/assets/a8e13232-6094-4e25-b5d0-1a22a6d84b5f" />
 </a>
 
 **Diagram description:**
