@@ -162,7 +162,7 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
 - **notifications:** manages the user's notification list and unread count. Django signals observe `TutoringRequest` creation and status changes to create notifications for tutors and students for RF-19 and RF-20.
 - **config:** contains project-wide settings, URL routing, middleware and environment-based configuration used by all applications.
 
-*Note on dependencies: The dashed lines in the component diagram indicate that **materials**, **tutoring**, and **notifications** depend on the `login` function of **accounts**, as all of their workflows are restricted to authenticated users and require a valid session to execute.*
+*Note on dependencies: The dashed lines in the component diagram indicate that specific workflows and complete modules require a valid user session. Specifically, the entire **tutoring** and **notifications** modules depend on the `login` function of **accounts**. Additionally, within the **materials** module, specific interfaces such as `upload`, `material_detail`, and `download_material` have explicit dependencies mapped to the `login` function, indicating that these specific actions are restricted to authenticated users, while other interfaces in the module remain public or are handled differently.*
 
 **Changes from Deliverable 2 (Sprint 3):**
 
