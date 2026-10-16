@@ -150,8 +150,8 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
 
 ### Component Diagram
 
-<a href="https://github.com/user-attachments/assets/5312029a-895c-4672-b377-7cac45d1f2e6" target="_blank">
-  <img width="1826" height="311" style="max-width: 100%; height: auto;" alt="Component Diagram" src="https://github.com/user-attachments/assets/5312029a-895c-4672-b377-7cac45d1f2e6" />
+<a href="https://github.com/user-attachments/assets/96523b5d-0f42-4f34-86b6-d036956d0bcb" target="_blank">
+  <img width="1826" height="311" style="max-width: 100%; height: auto;" alt="Component Diagram" src="https://github.com/user-attachments/assets/96523b5d-0f42-4f34-86b6-d036956d0bcb" />
 </a>
 
 **Module descriptions:**
