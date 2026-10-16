@@ -547,9 +547,15 @@ The video (4–5 minutes) follows the structure requested in the template, and t
 | Pitch | 0:00 – 1:00 | Sebastián (single presenter) | Team, project name, problem, solution, where we are and where we want to go |
 | Sprint 3 requirements | 1:00 – 2:00 | Gisel (RF-13, RF-14), Samuel (RF-15, RF-17, RF-18), Sebastián (RF-16, RF-19, RF-20) | Brief explanation of each requirement, without reading it |
 | Evidence | 2:00 – 4:00 | Each member narrates their own module | Live demo: rate and sort materials → tutor availability and tutor sorting → tutor profile and notifications → complete and rate a session |
-| Users' perception | 4:00 – 4:40 | Gisel + EAFIT students | Opinions of potential users who tried the platform |
 
-**Video link:** ⚠️ _Pending — add the YouTube link here after uploading the video._
+**Video link 1:** https://drive.google.com/file/d/1FedOQCn6UPHSz9tBCfbXw8_MWEvMzVf5/view?usp=sharing
+**Video link 2:** https://drive.google.com/file/d/10hFn7xa1VH2TYCUFj6UCL7Vd5IS6BN0O/view?usp=sharing
+**Video link 3:** https://drive.google.com/file/d/1qt_t_AZIU98ylJWAWaVkNNsvP6nIh0Fg/view?usp=sharing
+**video link 4:** https://drive.google.com/file/d/1vYWSz3HFYFLwgUgqafCoG0W-fMRQWIQ7/view?usp=sharing
+
+
+
+>⚠️ como hemos tenido problemas para la edición del video debido a percances de varios miembros del equipo, se adjuntan los links de algunos videos individuales como prueba de que ya se hizo la grabación pero falta unificarlos. En bien esté listo el video final se adjuntará.
 
 ---
  
