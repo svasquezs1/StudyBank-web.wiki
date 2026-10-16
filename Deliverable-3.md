@@ -550,10 +550,6 @@ The video (4–5 minutes) follows the structure requested in the template, and t
 
 **Videos links:** https://youtu.be/0eLgFVSFEPQ
 
-
-
->⚠️ como hemos tenido problemas para la edición del video debido a percances de varios miembros del equipo, se adjuntan los links de algunos videos individuales como prueba de que ya se hizo la grabación pero falta unificarlos. En bien esté listo el video final se adjuntará.
-
 ---
  
 ## 5. Project Management
