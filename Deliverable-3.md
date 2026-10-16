@@ -150,7 +150,7 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
 
 ### Component Diagram
 
-<a href="https://github.com/user-attachments/assets/c72d5e56-4db0-45ac-a63d-4cf595becb6e" target="_blank">
+<a href="https://github.com/user-attachments/assets/d2246751-91b3-452f-ae3c-f21ef57d4716" target="_blank">
   <img width="1826" height="311" style="max-width: 100%; height: auto;" alt="Component Diagram" src="https://github.com/user-attachments/assets/c72d5e56-4db0-45ac-a63d-4cf595becb6e" />
 </a>
 
@@ -162,7 +162,7 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
 - **notifications:** manages the user's notification list and unread count. Django signals observe `TutoringRequest` creation and status changes to create notifications for tutors and students for RF-19 and RF-20.
 - **config:** contains project-wide settings, URL routing, middleware and environment-based configuration used by all applications.
 
-*Note on dependencies: The dashed lines in the component diagram indicate that specific workflows and complete modules require a valid user session. Specifically, the entire **tutoring** and **notifications** modules depend on the `login` function of **accounts**. Additionally, within the **materials** module, specific interfaces such as `upload`, `material_detail`, and `download_material` have explicit dependencies mapped to the `login` function, indicating that these specific actions are restricted to authenticated users, while other interfaces in the module remain public or are handled differently.*
+*Note on dependencies: The dashed lines in the component diagram indicate that specific workflows and complete modules require a valid user session. Specifically, the entire **tutoring** and **notifications** modules depend on the `login` function of **accounts**. Additionally, within the **materials** module, specific interfaces such as `upload`, `material_detail`, and `download_material` have explicit dependencies mapped to the `login` function, indicating that these specific actions are restricted to authenticated users, while other interfaces in the module remain public or are handled differently. Finally, there is an explicit dependency mapped from **notifications** to **tutoring**, illustrating that the notifications module relies on tutoring events (via Django Signals) to generate alerts.*
 
 **Changes from Deliverable 2 (Sprint 3):**
 
