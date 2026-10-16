@@ -412,13 +412,13 @@ I plan to finish implementing the remaining corrections in the documentation and
 > **Gisel Jaramillo**
 
 - **What did I do this week?**
-I continued updating the Wiki documentation, adding missing elements from previous sprints and incorporating suggestions from the project managers. On the development side, I created a new branch (fix/materials-list-filter) to remove unnecessary functions that were no longer being used by the web application and to fix several broken links.
+I finished implementing the remaining corrections in the Wiki documentation based on the project management team's feedback from last week. In terms of coding, I created a new branch `(fix/materials-list-filter)` to clean up the codebase by removing unused functions and fixing broken links in the web application.
 
 - **What obstacles did I have?**
-The hardest part was integrating this new branch with the main branch. I encountered several merge conflicts that had to be resolved carefully to ensure nothing broke in the production code.
+The biggest obstacle was integrating this new cleanup branch with the `main branch`. I encountered several merge conflicts that had to be carefully resolved to ensure the production code remained stable for our next sprint.
 
 - **What will I do next week?**
-Next week, I will start coding the new features for rating study materials and implementing a filter to sort materials by their highest ratings.
+I will start coding the new features assigned to me, specifically RF-13 and RF-14, which involve implementing the 1 to 5-star rating system for downloaded materials and adding new filtering options.
 
 > **Samuel Serna**
 
