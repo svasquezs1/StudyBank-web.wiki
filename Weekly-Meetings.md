@@ -214,9 +214,14 @@ Next week, I will begin developing my assigned features for this sprint, mainly 
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+Started the development of functional requirements RF-05 and RF-06, which enable users to filter study materials by keyword, title, university, or subject.
+
+- **What obstacles did I have?**
+The main challenge was resolving errors that surfaced in the models and views. The initial code frequently fell short of the acceptance criteria defined for each requirement, which required continuous refactoring and fine-tuning to get right.
+
+- **What will I do next week?**
+I will Continue developing, refining, and polishing my assigned features.
 
 > **Samuel Serna**
 
@@ -248,9 +253,14 @@ Next week, I will begin developing my assigned features for this sprint, mainly 
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I improved the project backlog and GitHub issues based on the instructor's feedback. My main focus was updating outdated issue statuses and assigning them to their correct sprints, which wasn't set up before. I also continued developing my assigned features.
+
+- **What obstacles did I have?**
+The hardest part was fixing code errors and adjusting unhandled design components that were left unmodified.
+
+- **What will I do next week?**
+I plan to finish my part of the development, integrate my code into the main branch with my teammates' work, and polish the documentation on the GitHub Wiki.
 
 > **Samuel Serna**
 
@@ -282,9 +292,14 @@ Next week, I will begin developing my assigned features for this sprint, mainly 
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+My main focus was centralizing all the project rubrics and in-class corrections into a single PDF document, as requested by the project managers.
+
+- **What obstacles did I have?**
+The hardest part was drafting and organizing the document. It was very extensive, and I had to be extremely careful to ensure absolutely all the information was accurate and complete.
+
+- **What will I do next week?**
+I will focus on implementing the requested improvements for the project and finally wrapping up my part of the development.
 
 > **Samuel Serna**
 
