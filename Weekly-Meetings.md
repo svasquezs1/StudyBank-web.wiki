@@ -490,12 +490,13 @@ I plan to finish developing my two assigned requirements for this sprint and wra
 > **Gisel Jaramillo**
 
 - **What did I do this week?**
-
+I finished the entire development for RF-13 and RF-14. I submitted their respective pull requests on GitHub and successfully integrated my code with the `main` branch alongside my teammates' work. Additionally, I finished adding and polishing the unforeseen documentation updates on the Wiki.
 
 - **What obstacles did I have?**
+The hardest part was resolving merge conflicts between branches during the integration phase to ensure the codebase remained fully functional.
 
 - **What will I do next week?**
-
+I plan to meet with my team to define our workflow for the next sprint, discuss what was left pending in this sprint, and determine the final improvements we need to implement.
 
 > **Samuel Serna**
 
