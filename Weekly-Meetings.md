@@ -333,9 +333,14 @@ I will focus on implementing the requested improvements for the project and fina
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I finished my assigned development tasks and submitted the respective pull requests on GitHub. Once approved by my teammates, I integrated my two branches into the main branch. I also helped polish the final details of the project documentation on the Wiki.
+
+- **What obstacles did I have?**
+The hardest part was dealing with merge conflicts that appeared when creating the pull requests. I had to manually resolve these conflicts both directly on the GitHub web interface and locally in VS Code.
+
+- **What will I do next week?**
+I plan to start implementing project improvements with the help of the project leaders. I will also continue adding new features to the web application, focusing mainly on the study materials section.
 
 > **Samuel Serna**
 
@@ -367,9 +372,14 @@ I will focus on implementing the requested improvements for the project and fina
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I reviewed all the feedback and corrections provided by the project management team. I also started updating the documentation on the Wiki, focusing primarily on correcting the diagrams.
+
+- **What obstacles did I have?**
+The most challenging part was recreating the data model from scratch on a new platform. Adding every single table with its respective fields, data types, primary/foreign keys, relationships, and cardinalities turned out to be a very tedious and time-consuming process.
+
+- **What will I do next week?**
+I plan to finish implementing the remaining corrections in the documentation and start coding the new features assigned for this sprint.
 
 > **Samuel Serna**
 
