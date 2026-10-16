@@ -411,9 +411,14 @@ I plan to finish implementing the remaining corrections in the documentation and
 
 > **Gisel Jaramillo**
 
-- What did I do this week?
-- What obstacles did I have?
-- What will I do next week?
+- **What did I do this week?**
+I continued updating the Wiki documentation, adding missing elements from previous sprints and incorporating suggestions from the project managers. On the development side, I created a new branch (fix/materials-list-filter) to remove unnecessary functions that were no longer being used by the web application and to fix several broken links.
+
+- **What obstacles did I have?**
+The hardest part was integrating this new branch with the main branch. I encountered several merge conflicts that had to be resolved carefully to ensure nothing broke in the production code.
+
+- **What will I do next week?**
+Next week, I will start coding the new features for rating study materials and implementing a filter to sort materials by their highest ratings.
 
 > **Samuel Serna**
 
@@ -449,7 +454,7 @@ I plan to finish implementing the remaining corrections in the documentation and
 I started developing functional requirements RF-13 and RF-14. These allow users to rate study materials from 1 to 5 stars after downloading them, and introduce new filtering options to sort materials by highest rating, upload date (newest to oldest), and most to least downloads.
 
 - **What obstacles did I have?**
-The hardest part was implementing the filter for the number of downloads. The logic wasn't correctly identifying the most downloaded materials; instead, it was treating them all as having the same number of downloads. I had to modify the ´download_material´ function several times and eventually solved the issue by using a ´@never_cache´ decorator, which I had never used before.
+The hardest part was implementing the filter for the number of downloads. The logic wasn't correctly identifying the most downloaded materials; instead, it was treating them all as having the same number of downloads. I had to modify the `download_material` function several times and eventually solved the issue by using a `@never_cache` decorator, which I had never used before.
 
 - **What will I do next week?**
 I plan to finish developing my two assigned requirements for this sprint and wrap up the final polishing and organization of the Wiki documentation.
