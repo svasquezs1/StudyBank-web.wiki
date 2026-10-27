@@ -425,6 +425,7 @@ The following tables are currently implemented:
 - `tutoring_tutorprofile_subjects`
 - `tutoring_tutoravailability`
 - `tutoring_tutoringrequest`
+- `tutoring_tutoringrating`
 - `notifications_notification`
 
 Implementation status is tracked through GitHub Issues, Pull Requests, and the project board.
