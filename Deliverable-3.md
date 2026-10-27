@@ -180,7 +180,7 @@ S -. Production configuration .-> R[Cloudflare R2 Storage]
  
 **Changes from Deliverable 2:**
 
-<a href="https://github.com/user-attachments/assets/a73d6a14-e5e7-481f-99d6-a4852264d7b4" target="_blank">
+<a href="https://github.com/user-attachments/assets/e9b2e21f-fe49-4c21-af74-41c543ce3075" target="_blank">
   <img style="max-width: 100%; height: auto;" alt="Diagrama detallado" src="https://github.com/user-attachments/assets/a73d6a14-e5e7-481f-99d6-a4852264d7b4" />
 </a>
 <br>
