@@ -427,10 +427,6 @@ The following tables are currently implemented:
 - `tutoring_tutoringrequest`
 - `notifications_notification`
 
-The following table is implemented in a feature branch and not yet merged into `main`:
-
-- `tutoring_tutoringrating` (RF-17 / RF-18)
-
 Implementation status is tracked through GitHub Issues, Pull Requests, and the project board.
 
  
