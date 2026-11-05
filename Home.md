@@ -11,6 +11,7 @@ Welcome to the official documentation of **StudyBank**, a project developed for 
 | [Deliverable 1](Deliverable-1) | Sprint 1 | Project definition and Software Requirements Specification |
 | [Deliverable 2](Deliverable-2) | Sprint 2 | Solution design and functionality preview |
 | [Deliverable 3](Deliverable-3) | Sprint 3 | MVP |
+| [Deliverable 4](Deliverable-4) | Sprint 4 | Final product and deployment |
  
 ## Project Management
  
