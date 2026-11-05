@@ -1,0 +1,305 @@
+# Deliverable 4: PMV + Documentation
+ 
+**Sprint 4** · 15/10/2026 – __/__/2026
+ 
+## Index
+ 
+- [1. Validation of Product Vision and Course Requirements](#1-validation-of-product-vision-and-course-requirements)
+  - [1.1 Product Vision Board Validation](#11-product-vision-board-validation)
+  - [1.2 Data Analytics Requirement Validation](#12-data-analytics-requirement-validation)
+  - [1.3 Project Requirements](#13-project-requirements)
+  - [1.4 Deployment Validation](#14-deployment-validation)
+- [2. System Design](#2-system-design)
+  - [2.1 Deployment View](#21-deployment-view)
+  - [2.2 Implementation View](#22-implementation-view)
+  - [2.3 Data Model](#23-data-model)
+- [3. Usability Analysis](#3-usability-analysis)
+- [4. Repository](#4-repository)
+- [5. Executive Project Infographic](#5-executive-project-infographic)
+- [6. Limitations and Future Work](#6-limitations-and-future-work)
+- [7. Project Management](#7-project-management)
+  - [7.1 Backlog](#71-backlog)
+  - [7.2 Weekly Meetings](#72-weekly-meetings)
+  - [7.3 Retrospective](#73-retrospective)
+- [8. Sprint Review](#8-sprint-review)
+- [9. Corrections](#9-corrections)
+  - [9.1 Corrections to Deliverable 3](#91-corrections-to-deliverable-3)
+  - [9.2 Pending corrections from Deliverable 2](#92-pending-corrections-from-deliverable-2)
+---
+ 
+## 1. Validation of Product Vision and Course Requirements
+ 
+### 1.1 Product Vision Board Validation
+ 
+Evaluation of the final product against the Product Vision Board corrected in [Deliverable 2 — 6.6](Deliverable-2#66-product-vision-board).
+ 
+| Element | Initial Definition | Achievement Level | Evidence |
+|---|---|---|---|
+| Vision | An accessible platform for all EAFIT students that promotes learning, diversity in teaching and collaborative work, helping students get better grades, improve study habits and reduce academic stress. | Partially achieved | The platform is available to EAFIT students and covers study materials and tutoring ([1.3](#13-project-requirements)). Its effect on grades and academic stress was not measured during the course. |
+| Target group | University students who need academic material or tutors, or who want to share their notes and knowledge. | Achieved | Registration with a unique `@eafit.edu.co` email (RF-01); any student can upload materials (RF-04) or register as a tutor (RF-09). |
+| Needs | Insufficient study materials; inefficient explanations of topics; stress due to academic workload; lack of university support with tutoring. | Achieved | Materials can be uploaded, searched, filtered by course or university, downloaded and rated (RF-04 to RF-08, RF-13, RF-14, RF-26). Students find approved tutors by subject and request sessions (RF-10, RF-11, RF-12). |
+| Product | Study bank with course-specific notes and tutoring; rating system for notes and tutors ranked from highest to lowest; scheduling of in-person or virtual sessions with tutor availability; tutor registration. | Achieved | Material ratings and ranking (RF-13, RF-14); tutor ratings and ranking (RF-17, RF-18); tutor availability (RF-15); in-person or virtual tutoring requests that students can cancel (RF-11, RF-28); tutor registration with approval (RF-09); owners can edit or delete their materials (RF-24, RF-25). |
+| Business Goals | EAFIT-wide coverage and scale; democratization of knowledge for every EAFIT student; finding notes or confirming a tutoring session in under 2 minutes. | Partially achieved | Every registered student can access every material regardless of program (RF-05 to RF-08). The application is deployed on AWS EC2 ([1.4](#14-deployment-validation)). Adoption across faculties was not measured; the time goal is validated in the [usability analysis](#3-usability-analysis). |
+ 
+### 1.2 Data Analytics Requirement Validation
+ 
+StudyBank turns the activity of its users (downloads, ratings and tutoring sessions) into indicators that help students choose materials and tutors, and help tutors follow their activity.
+ 
+| Analytics Feature | Data Used | Insight Generated | Decision Supported |
+|---|---|---|---|
+| Material ranking by rating (RF-13, RF-14) | 1–5 star ratings given by students after downloading a material (`materials_materialrating`) | Average rating of each material and which materials students find most useful | Which material to study first; the catalog is sorted by highest rating |
+| Most downloaded materials (RF-14, RF-29) | Download counter per user and material (`materials_materialdownload.times_downloaded`) | Which materials are in highest demand | Which material to open first; which courses need more content |
+| Tutor ranking by rating (RF-16, RF-17, RF-18) | 1–5 star ratings of completed tutoring sessions (`tutoring_tutoringrating`) | Average rating and number of ratings of each tutor | Which tutor to request; tutors with better ratings appear first in search |
+| Tutor activity statistics (RF-30) | Tutoring requests of the tutor and their status (`tutoring_tutoringrequest`) | Number of requests received, accepted, rejected, completed and cancelled | How the tutor manages their workload and availability |
+ 
+### 1.3 Project Requirements
+ 
+All functional requirements from [Deliverable 1](Deliverable-1), written with the EARS structure. No new functional requirements were added during development. **29 of 33** requirements were developed: every *Must* and *Should* requirement and 8 of the 9 *Could* requirements; RF-22 stays in the backlog and RF-31 to RF-33 were classified as *Won't have this time*. Full specification, validation criteria and non-functional requirements: [Requirements](Requirements).
+ 
+| Requirement Identifier | Requirement Description | Developed (Yes / No) | Sprint | Responsible Team Member |
+|---|---|---|---|---|
+| RF-01 | **User registration.** THE system SHALL PROVIDE visitors WITH THE ABILITY TO register an account using a unique institutional email ending in `@eafit.edu.co`. | Yes | 1 | Sebastián |
+| RF-02 | **User login.** THE system SHALL PROVIDE registered users WITH THE ABILITY TO log in using institutional email and password. | Yes | 1 | Sebastián |
+| RF-03 | **User profile editing.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO update their profile data, including university, program, and profile picture. | Yes | 2 | Sebastián |
+| RF-04 | **Upload study material.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO upload study material associated with a course, university, file type, title, and file. | Yes | 1 | Sebastián |
+| RF-05 | **Search study materials.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO search study materials by keyword. | Yes | 2 | Gisel |
+| RF-06 | **Filter materials by subject.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO filter study materials by course/subject. | Yes | 2 | Gisel |
+| RF-07 | **View material details.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO view the details of a selected material. | Yes | 1 | Gisel |
+| RF-08 | **Download material.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO download an available study material file. | Yes | 1 | Gisel |
+| RF-09 | **Register as a tutor.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO register as tutors and select one or more subjects they can teach. New tutor profiles SHALL require approval before appearing in tutor search. | Yes | 1 | Samuel |
+| RF-10 | **Search tutors by subject.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO search approved tutors by subject. | Yes | 1 | Samuel |
+| RF-11 | **Request tutoring session.** THE system SHALL PROVIDE students WITH THE ABILITY TO request tutoring from an approved tutor by selecting subject, future date/time, mode, and an optional message. | Yes | 2 | Samuel |
+| RF-12 | **Accept/reject tutoring request.** THE system SHALL PROVIDE approved tutors WITH THE ABILITY TO accept or reject their pending tutoring requests. | Yes | 2 | Samuel |
+| RF-13 | **Rate material.** AFTER downloading a material, THE system SHOULD PROVIDE authenticated users WITH THE ABILITY TO assign a rating from 1 to 5 stars. | Yes | 3 | Gisel |
+| RF-14 | **Rank materials by rating.** THE system SHOULD PROVIDE authenticated users WITH THE ABILITY TO sort materials from highest to lowest average rating. | Yes | 3 | Gisel |
+| RF-15 | **Tutor availability.** THE system SHOULD PROVIDE approved tutors WITH THE ABILITY TO create, edit, and delete recurring availability slots. | Yes | 3 | Samuel |
+| RF-16 | **Tutor public profile.** THE system SHOULD PROVIDE authenticated users WITH THE ABILITY TO view a tutor profile that includes tutor information, offered subjects, and average rating. | Yes | 3 | Sebastián |
+| RF-17 | **Rate tutoring session.** AFTER a tutoring request is marked completed, THE system SHOULD PROVIDE its student WITH THE ABILITY TO rate the session from 1 to 5 stars and optionally submit feedback. | Yes | 3 | Samuel |
+| RF-18 | **Rank tutors by rating.** THE system SHOULD PROVIDE authenticated users WITH THE ABILITY TO sort approved tutors by average rating. | Yes | 3 | Samuel |
+| RF-19 | **Notify tutor of new request.** AS SOON AS a tutoring request is created, THE system SHOULD notify the corresponding tutor. | Yes | 3 | Sebastián |
+| RF-20 | **Notify student of decision.** AS SOON AS a tutor accepts or rejects a tutoring request, THE system SHOULD notify the requesting student. | Yes | 3 | Sebastián |
+| RF-21 | **Session logout.** THE system SHALL PROVIDE authenticated users WITH THE ABILITY TO end their current session. | Yes | 2 | Sebastián |
+| RF-22 | **Password recovery.** THE system COULD PROVIDE registered users WITH THE ABILITY TO recover access when they forget their password. | No (backlog) | — | — |
+| RF-23 | **Public user profile view.** THE system COULD PROVIDE registered users WITH THE ABILITY TO view another user's public profile information. | Yes | 4 | Sebastián |
+| RF-24 | **Edit uploaded material.** THE system COULD PROVIDE the uploader WITH THE ABILITY TO edit metadata for a material they uploaded. | Yes | 4 | Gisel |
+| RF-25 | **Delete uploaded material.** THE system COULD PROVIDE the uploader WITH THE ABILITY TO delete a material they uploaded. | Yes | 4 | Gisel |
+| RF-26 | **Filter materials by university.** THE system COULD PROVIDE authenticated users WITH THE ABILITY TO filter study materials by university. | Yes | 4 | Gisel |
+| RF-27 | **View tutoring request status.** THE system COULD PROVIDE students WITH THE ABILITY TO view the current status of their tutoring requests. | Yes | 2 | Samuel |
+| RF-28 | **Cancel tutoring session.** THE system COULD PROVIDE students WITH THE ABILITY TO cancel an eligible tutoring session. | Yes | 4 | Samuel |
+| RF-29 | **Most-downloaded materials panel.** THE system COULD PROVIDE authenticated users WITH THE ABILITY TO view materials ordered by total number of downloads. | Yes | 3 | Gisel |
+| RF-30 | **Tutor activity statistics.** THE system COULD PROVIDE tutors WITH THE ABILITY TO view summary statistics about their tutoring activity. | Yes | 4 | Samuel |
+| RF-31 | **Report inappropriate material.** THE system WON'T PROVIDE a material-reporting workflow in the current release. | No (Won't have this time) | — | — |
+| RF-32 | **Most-searched trends dashboard.** THE system WON'T PROVIDE an administrator trends dashboard in the current release. | No (Won't have this time) | — | — |
+| RF-33 | **Top-rated materials report.** THE system WON'T PROVIDE a per-subject top-rated-material report in the current release. | No (Won't have this time) | — | — |
+ 
+### 1.4 Deployment Validation
+ 
+StudyBank is deployed on an **AWS EC2** instance with **Amazon Linux 2023**.
+ 
+- **Deployment URL:** http://__.__.__.__
+- **Screenshot of the deployed application:**
+<!-- Drag here the screenshot of the application opened at the EC2 public IP -->
+- **Deployment guide:** [`deploy/README.md`](https://github.com/svasquezs1/StudyBank-web/blob/main/deploy/README.md)
+**Deployment limitations:**
+ 
+- The application is served over **HTTP** on the instance public IP, without a domain or TLS certificate.
+- The public IP changes when the instance is stopped and started, unless an Elastic IP is associated; the AWS Academy lab stops the instance at the end of each session.
+- **SQLite** and the uploaded files live on the disk of a single instance, so there is no horizontal scaling or automatic backup.
+- Only users with an `@eafit.edu.co` email can register.
+---
+ 
+## 2. System Design
+ 
+### 2.1 Deployment View
+ 
+<!-- Drag deployment-diagram.png here -->
+ 
+The browser of the client device reaches **Nginx** on port 80 of the **AWS EC2** instance (**Amazon Linux 2023**). Nginx serves static and uploaded files directly and forwards every other request to **Gunicorn 23.0.0**, which runs the Django 6.0.7 project inside the **Python 3.12** virtual environment as a `systemd` service. The project stores its data in **SQLite 3** and its files in the instance file system. The dependencies of `requirements.txt` are installed in that environment with `pip install -r requirements.txt`.
+ 
+| Node / element | Stereotype | Content |
+|---|---|---|
+| Client device | `«device»` | PC (Windows, macOS) and mobile (Android, iOS) with a web browser |
+| AWS EC2 instance | `«device»` | `t2.micro` / `t3.micro` virtual server |
+| Amazon Linux 2023 | `«executionEnvironment»` | Operating system of the instance |
+| Nginx | `«executionEnvironment»` | Reverse proxy on port 80; serves `/static/` and `/media/` |
+| Python 3.12 | `«executionEnvironment»` | Runtime with a virtual environment |
+| Gunicorn 23.0.0 | `«executionEnvironment»` | WSGI server on `127.0.0.1:8000`, managed by `systemd` |
+| StudyBank Project — Django 6.0.7 | `«component»` | Apps `config`, `accounts`, `materials`, `tutoring`, `notifications` |
+| `requirements.txt` | `«artifact»` | Django 6.0.7, Gunicorn 23.0.0, Pillow 12.3.0, WhiteNoise 6.12.0, django-storages 1.14.6, boto3 1.43.56, python-dotenv 1.2.2 |
+| SQLite 3 | `«database»` | `db.sqlite3` |
+| File system | `«artifact»` | `staticfiles/` and `media/` (uploaded materials and profile pictures) |
+ 
+**Connections:** client → Nginx (`HTTP :80`); Nginx → Gunicorn (`HTTP proxy 127.0.0.1:8000`); Gunicorn → Django project (`WSGI`); `requirements.txt` → Python 3.12 (dashed arrow `«install» pip install -r requirements.txt`); Django project → SQLite 3 (`Django ORM`); Django project → file system (`Django storage API`).
+ 
+### 2.2 Implementation View
+ 
+<!-- Drag component-diagram.png here -->
+ 
+The **StudyBank Project** component contains `config`, the shared templates and static files, and one component per Django app. Each app lists the requirements it implements, including the Sprint 4 requirements (RF-23 to RF-30). The dependencies drawn are the ones that exist in the code:
+ 
+| From | To | Dependency |
+|---|---|---|
+| `config` | `accounts`, `materials`, `tutoring`, `notifications` | `«include»` — URL routing of each app |
+| Every app | Shared templates & static | `«use»` — every page extends `base.html` |
+| `materials` | `accounts` | `«use»` — `User` and `University` (uploader and university of each material) |
+| `tutoring` | `accounts` | `«use»` — `User` (students and tutors) |
+| `accounts` | `materials`, `tutoring` | `«use»` — `Material` and `TutorProfile` shown on the public profile (RF-23) |
+| `notifications` | `tutoring` | `«use»` — signals on `TutoringRequest` (RF-19, RF-20) |
+| `notifications` | `accounts` | `«use»` — `User` as notification recipient |
+| StudyBank Project | Django 6.0.7 framework | `«use»` — auth, ORM, admin, messages, signals and static files |
+ 
+### 2.3 Data Model
+ 
+<!-- Drag data-model.png here -->
+ 
+Relational model with the **14 project tables**, generated from the Django models so that names, data types, primary keys (PK), foreign keys (FK) and unique constraints (UK, `UNIQUE`) match the database. Crow's foot marks the *many* side and a bar the *one* side; a circle marks an optional relationship.
+ 
+| App | Tables |
+|---|---|
+| `accounts` | `accounts_university`, `accounts_program`, `accounts_user` |
+| `materials` | `materials_course`, `materials_material`, `materials_materialdownload`, `materials_materialrating` |
+| `tutoring` | `tutoring_subject`, `tutoring_tutorprofile`, `tutoring_tutorprofile_subjects` (intermediate table), `tutoring_tutoravailability`, `tutoring_tutoringrequest`, `tutoring_tutoringrating` |
+| `notifications` | `notifications_notification` |
+ 
+Changes from Deliverable 3: `materials_materialdownload.times_downloaded` is `INT`, and `tutoring_tutoringrating` is part of `main` since Sprint 3 (PR #69). The Sprint 4 requirements reuse the existing tables: RF-28 stores the cancellation as a new value of `tutoring_tutoringrequest.status`, and RF-23, RF-24, RF-25, RF-26 and RF-30 read or update existing columns.
+ 
+---
+ 
+## 3. Usability Analysis
+ 
+Usability test with EAFIT students who had not used StudyBank, based on the usability requirements of [Deliverable 1 — 2.2](Deliverable-1#22-usability-requirements). Each participant completed the tasks on the deployed application without instructions while a team member timed them and noted where they hesitated.
+ 
+- **Date:** __/__/2026
+- **Participants:** __ EAFIT students (programs: __________)
+| Task | Usability requirement | Target | Average time | Completed |
+|---|---|---|---|---|
+| Register with an `@eafit.edu.co` email | UR-02 | Under 2 minutes | __ | __ / __ |
+| Upload a study material | UR-03 | Under 3 minutes | __ | __ / __ |
+| Find a material and a tutor starting from any page | UR-01 | One click per section | __ | __ / __ |
+| Request a tutoring session with an available tutor | UR-06 | Without help | __ | __ / __ |
+| Find a note or confirm a session (business goal) | PVB | Under 2 minutes | __ | __ / __ |
+ 
+| Usability Issue | Severity (High / Medium / Low) | Improvement implemented |
+|---|---|---|
+| __ | __ | __ |
+ 
+---
+ 
+## 4. Repository
+ 
+- **Repository:** [svasquezs1/StudyBank-web](https://github.com/svasquezs1/StudyBank-web)
+- **README:** [installation and execution](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md#-getting-started) — Python 3.12 or higher, virtual environment, `pip install -r requirements.txt`, `.env` file, `python manage.py migrate`, `python manage.py runserver` and `python manage.py test`.
+- **Libraries:** [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt). Gunicorn 23.0.0 is added in Sprint 4 as the production server.
+- **Commits:** every commit states the requirement it develops, using the format `type(scope): description (RF-XX)`, and every requirement enters `main` through a reviewed pull request. `git shortlog -sne` shows one identity per member thanks to the `.mailmap` file.
+**Pull requests merged in Sprint 4:**
+ 
+| PR | Branch | Content | Responsible |
+|---|---|---|---|
+| #74 | `chore/aws-deployment` | Settings prepared for AWS EC2 | Sebastián |
+| #__ | `docs/readme-aws-mailmap` | README for AWS EC2 and `.mailmap` | Sebastián |
+| #__ | `chore/aws-ec2-deployment` | AWS EC2 deployment (Nginx, Gunicorn, scripts) | Sebastián |
+| #__ | `feat/rf23-public-user-profile` | RF-23 — Public user profile | Sebastián |
+| #__ | `test/accounts-coverage` | Automated tests for `accounts` | Sebastián |
+| #__ | | RF-24 — Edit uploaded material | Gisel |
+| #__ | | RF-25 — Delete uploaded material | Gisel |
+| #__ | | RF-26 — Filter materials by university | Gisel |
+| #__ | | RF-28 — Cancel tutoring session | Samuel |
+| #__ | | RF-30 — Tutor activity statistics | Samuel |
+ 
+---
+ 
+## 5. Executive Project Infographic
+ 
+<!-- Drag infographic.png here -->
+ 
+One-page summary of the project: overview and team, problem statement (39 words), proposed solution (83 words), screenshots of the main functionality, implemented features, technology stack and project links.
+ 
+---
+ 
+## 6. Limitations and Future Work
+ 
+**Technical limitations**
+ 
+- **SQLite on a single instance:** it is simple and enough for the course, but it does not support many simultaneous writes or several servers.
+- **HTTP without a domain:** traffic is not encrypted and the public IP can change between lab sessions.
+- **Files on the instance disk:** uploaded materials are lost if the instance is deleted; Cloudflare R2 is configurable but not enabled.
+**Functional limitations**
+ 
+- **EAFIT only:** registration requires an `@eafit.edu.co` email, so students from other universities cannot join.
+- **No in-app communication:** after a tutoring request is accepted, student and tutor coordinate outside the platform.
+- **Manual tutor approval:** an administrator approves tutors from the Django admin panel.
+**Features planned but not completed**
+ 
+- **RF-22 — Password recovery:** it requires sending emails, which needs an email service not configured in the project.
+- **RF-31 to RF-33 — Report inappropriate material, most-searched trends and top-rated report:** classified as *Won't have this time*.
+**Future enhancements**
+ 
+- **Moderation and reports (RF-31):** let students flag wrong or inappropriate materials.
+- **Analytics dashboards (RF-32, RF-33):** show the most searched topics and best-rated materials to guide content creation.
+- **Other universities:** support institutional domains beyond EAFIT, in line with the original nationwide vision.
+- **Managed infrastructure:** PostgreSQL, object storage for files and HTTPS with a domain.
+---
+ 
+## 7. Project Management
+ 
+### 7.1 Backlog
+ 
+- [Project Board](https://github.com/users/svasquezs1/projects/2) — issues with tasks, responsible person and status.
+- [Requirements](Requirements) — every requirement with its structure, priority, validation criterion, sprint, responsible person and status.
+Sprint 4 plan (two to three items per member, without dependencies between members):
+ 
+| Issue | Requirement / task | Acceptance criterion | Responsible | Status |
+|---|---|---|---|---|
+| #__ | AWS EC2 deployment | The application answers at the public IP with `DEBUG=False`; static and uploaded files load; the main flows work. | Sebastián | ✅ Done |
+| #__ | RF-23 — Public user profile | Opening an existing user's public profile displays only fields defined as public; the email is never shown. | Sebastián | ✅ Done |
+| #__ | Automated tests for `accounts` | `python manage.py test accounts` covers RF-01, RF-02, RF-03, RF-21, RNF-04 and RNF-05 without failures. | Sebastián | ✅ Done |
+| #__ | RF-24 — Edit uploaded material | The owner can save valid changes; another user cannot modify the material. | Gisel | ✅ Done |
+| #__ | RF-25 — Delete uploaded material | The owner can remove the material; another user cannot delete it. | Gisel | ✅ Done |
+| #__ | RF-26 — Filter materials by university | Selecting a university returns only materials associated with that university. | Gisel | ✅ Done |
+| #__ | RF-28 — Cancel tutoring session | The owning student can cancel an eligible request and the updated state is persisted. | Samuel | ✅ Done |
+| #__ | RF-30 — Tutor activity statistics | The tutor statistics view reports values derived from that tutor's sessions only. | Samuel | ✅ Done |
+ 
+### 7.2 Weekly Meetings
+ 
+See [Weekly Meetings — Sprint 4](Weekly-Meetings#sprint-4).
+ 
+### 7.3 Retrospective
+ 
+See [Retrospectives](Retrospectives) — ⏳ Retrospective 4 is recorded after the Sprint 4 review.
+ 
+---
+ 
+## 8. Sprint Review
+ 
+1. **Pitch** by a single team member: ⏳ __________.
+2. **Demo on the deployed application**, by member:
+   - **Sebastián:** application running on AWS EC2 and public user profile (RF-23).
+   - **Gisel:** editing, deleting and filtering materials by university (RF-24, RF-25, RF-26).
+   - **Samuel:** cancelling a tutoring session and tutor statistics (RF-28, RF-30).
+---
+ 
+## 9. Corrections
+ 
+### 9.1 Corrections to Deliverable 3
+ 
+Corrections requested by the instructor on [Deliverable 3](Deliverable-3), applied during Sprint 4.
+ 
+| # | Correction | Where it is applied | Responsible | Status |
+|---|---|---|---|---|
+| 1 | Weekly meetings: individual answers, project managers' meetings, Week 13 (22/10) | [Weekly Meetings](Weekly-Meetings#sprint-4) | Sebastián, Gisel, Samuel | 🔄 Weeks 13 and 14 created; Sebastián answered; Gisel and Samuel pending; managers' meeting date pending |
+| 2 | Deployment diagram: AWS EC2 with Amazon Linux 2023, Python version, labelled `requirements.txt` arrow, "Proyect" typo | [2.1 Deployment View](#21-deployment-view) | Sebastián | ✅ Done — new UML diagram in 2.1 |
+| 3 | Component diagram: draw the dependencies and add `config` | [2.2 Implementation View](#22-implementation-view) | Samuel | ✅ Done — dependencies drawn, `config` added and every developed requirement included |
+| 4 | Data model: `times_downloaded` as `INT`; remove "not in `main`" for `tutoring_tutoringrating` | [2.3 Data Model](#23-data-model) | Gisel | ✅ Done — model generated from the Django models; `times_downloaded` is `INT` |
+| 5 | Synchronize the Wiki requirements table with the board and update the Deliverable 2 corrections table | [Requirements](Requirements), [9.2](#92-pending-corrections-from-deliverable-2) | Sebastián | ✅ Done — sprint, responsible and status of every requirement updated; pending Deliverable 2 corrections followed up in 9.2 |
+| 6 | README pull request from 15/10 not merged; `.mailmap`; protection of `main` | Repository | Sebastián | ✅ Done — README and `.mailmap` merged in pull request #__; old README pull request closed as superseded; `main` protected with a ruleset (pull request and one approval required) |
+| 7 | Publish the documentation during the sprint, not on the delivery day | Wiki | Sebastián, Gisel, Samuel | ✅ Done — Deliverable 4 page published during Sprint 4 and updated as each requirement was merged |
+ 
+### 9.2 Pending corrections from Deliverable 2
+ 
+Corrections from [Deliverable 2](Deliverable-2) still open at the end of Sprint 3 (see [Deliverable 3 — 7.1](Deliverable-3#71-corrections-to-deliverable-2)).
+ 
+| Correction | Where it is applied | Responsible | Status |
+|---|---|---|---|
+| Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | ✅ Done for Sprints 2 and 3 — the real date of the project managers' meeting is pending |
+| Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ✅ Done — `.mailmap` added in pull request #__ and `main` protected; ⏳ comment on issue #7 explaining that RF-06 entered `main` without a pull request |
+ 
