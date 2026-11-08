@@ -94,16 +94,17 @@ All functional requirements from [Deliverable 1](Deliverable-1), written with th
  
 ### 1.4 Deployment Validation
  
-StudyBank is deployed on an **AWS EC2** instance with **Amazon Linux 2023**.
+StudyBank is deployed on an **AWS EC2** instance (`t3.micro`, Amazon Linux 2023) of the **AWS Academy Learner Lab**, following the course tutorial *Taller 4 — Despliegue: AWS + Django*.
  
-- **Deployment URL:** http://__.__.__.__
+- **Deployment URL:** http://3.94.193.168 — the public IP changes every time the Learner Lab starts; `deploy/start_studybank.sh` updates the configuration and prints the current address.
 - **Screenshot of the deployed application:**
 <!-- Drag here the screenshot of the application opened at the EC2 public IP -->
 - **Deployment guide:** [`deploy/README.md`](https://github.com/svasquezs1/StudyBank-web/blob/main/deploy/README.md)
 **Deployment limitations:**
  
+- The application runs on the **Django development server** (`manage.py runserver 0.0.0.0:80`), as taught in the course tutorial. It works for the course demo, but it is not designed for production traffic.
 - The application is served over **HTTP** on the instance public IP, without a domain or TLS certificate.
-- The public IP changes when the instance is stopped and started, unless an Elastic IP is associated; the AWS Academy lab stops the instance at the end of each session.
+- The public IP changes every time the Learner Lab starts, and the instance only runs while the lab session is active. After each start, `start_studybank.sh` must be run to update `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` and to start the server.
 - **SQLite** and the uploaded files live on the disk of a single instance, so there is no horizontal scaling or automatic backup.
 - Only users with an `@eafit.edu.co` email can register.
 ---
@@ -114,22 +115,22 @@ StudyBank is deployed on an **AWS EC2** instance with **Amazon Linux 2023**.
  
 <!-- Drag deployment-diagram.png here -->
  
-The browser of the client device reaches **Nginx** on port 80 of the **AWS EC2** instance (**Amazon Linux 2023**). Nginx serves static and uploaded files directly and forwards every other request to **Gunicorn 23.0.0**, which runs the Django 6.0.7 project inside the **Python 3.12** virtual environment as a `systemd` service. The project stores its data in **SQLite 3** and its files in the instance file system. The dependencies of `requirements.txt` are installed in that environment with `pip install -r requirements.txt`.
+The browser of the client device sends HTTP requests to port 80 of the **AWS EC2** instance (`t3.micro`, **Amazon Linux 2023**). There, the **Django server** (`manage.py runserver 0.0.0.0:80` with `DEBUG=False`) runs the StudyBank project inside the **Python 3.12** virtual environment. WhiteNoise serves the collected static files, Django serves the uploaded files (`SERVE_MEDIA=True`), the data is stored in **SQLite 3**, and the dependencies of `requirements.txt` are installed in the virtual environment with `pip install -r requirements.txt`. The `start_studybank.sh` script writes the current public IP into `.env` and starts the server.
  
 | Node / element | Stereotype | Content |
 |---|---|---|
 | Client device | `«device»` | PC (Windows, macOS) and mobile (Android, iOS) with a web browser |
-| AWS EC2 instance | `«device»` | `t2.micro` / `t3.micro` virtual server |
+| AWS EC2 instance | `«device»` | `t3.micro` virtual server in `us-east-1`, AWS Academy Learner Lab |
 | Amazon Linux 2023 | `«executionEnvironment»` | Operating system of the instance |
-| Nginx | `«executionEnvironment»` | Reverse proxy on port 80; serves `/static/` and `/media/` |
-| Python 3.12 | `«executionEnvironment»` | Runtime with a virtual environment |
-| Gunicorn 23.0.0 | `«executionEnvironment»` | WSGI server on `127.0.0.1:8000`, managed by `systemd` |
-| StudyBank Project — Django 6.0.7 | `«component»` | Apps `config`, `accounts`, `materials`, `tutoring`, `notifications` |
-| `requirements.txt` | `«artifact»` | Django 6.0.7, Gunicorn 23.0.0, Pillow 12.3.0, WhiteNoise 6.12.0, django-storages 1.14.6, boto3 1.43.56, python-dotenv 1.2.2 |
+| Python 3.12 | `«executionEnvironment»` | Runtime with a virtual environment (`venv`) |
+| Django server | `«executionEnvironment»` | `manage.py runserver 0.0.0.0:80` with `DEBUG=False` |
+| StudyBank Project — Django 6.0.7 | `«component»` | Apps `config`, `accounts`, `materials`, `tutoring`, `notifications`; WhiteNoise 6.12.0 for static files |
+| `start_studybank.sh` | `«artifact»` | Writes the public IP into `.env` and starts the server on port 80 |
+| `requirements.txt` | `«artifact»` | Django 6.0.7, Pillow 12.3.0, WhiteNoise 6.12.0, python-dotenv 1.2.2, django-storages 1.14.6, boto3 1.43.56, sqlparse 0.5.5 |
 | SQLite 3 | `«database»` | `db.sqlite3` |
-| File system | `«artifact»` | `staticfiles/` and `media/` (uploaded materials and profile pictures) |
+| File system | `«artifact»` | `staticfiles/` (served by WhiteNoise) and `media/` (uploaded materials and profile pictures) |
  
-**Connections:** client → Nginx (`HTTP :80`); Nginx → Gunicorn (`HTTP proxy 127.0.0.1:8000`); Gunicorn → Django project (`WSGI`); `requirements.txt` → Python 3.12 (dashed arrow `«install» pip install -r requirements.txt`); Django project → SQLite 3 (`Django ORM`); Django project → file system (`Django storage API`).
+**Connections:** browser → Django server (`«HTTP»` port 80); `start_studybank.sh` → Django server (`«execute»`); `requirements.txt` → Python 3.12 (`«install» pip install -r requirements.txt`); StudyBank Project → SQLite 3 (Django ORM); StudyBank Project → file system (Django storage API).
  
 ### 2.2 Implementation View
  
@@ -189,18 +190,18 @@ Usability test with EAFIT students who had not used StudyBank, based on the usab
  
 - **Repository:** [svasquezs1/StudyBank-web](https://github.com/svasquezs1/StudyBank-web)
 - **README:** [installation and execution](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md#-getting-started) — Python 3.12 or higher, virtual environment, `pip install -r requirements.txt`, `.env` file, `python manage.py migrate`, `python manage.py runserver` and `python manage.py test`.
-- **Libraries:** [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt). Gunicorn 23.0.0 is added in Sprint 4 as the production server.
+- **Libraries:** [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt).
 - **Commits:** every commit states the requirement it develops, using the format `type(scope): description (RF-XX)`, and every requirement enters `main` through a reviewed pull request. `git shortlog -sne` shows one identity per member thanks to the `.mailmap` file.
 **Pull requests merged in Sprint 4:**
  
 | PR | Branch | Content | Responsible |
 |---|---|---|---|
 | #74 | `chore/aws-deployment` | Settings prepared for AWS EC2 | Sebastián |
-| #__ | `docs/readme-aws-mailmap` | README for AWS EC2 and `.mailmap` | Sebastián |
-| #__ | `chore/aws-ec2-deployment` | AWS EC2 deployment (Nginx, Gunicorn, scripts) | Sebastián |
+| #75 | `docs/readme-aws-mailmap` | README for AWS EC2 and `.mailmap` | Sebastián |
+| #__ | `chore/aws-ec2-deployment` | AWS EC2 deployment documented and automated (start and update scripts, guide) | Sebastián |
 | #__ | `feat/rf23-public-user-profile` | RF-23 — Public user profile | Sebastián |
 | #__ | `test/accounts-coverage` | Automated tests for `accounts` | Sebastián |
-| #__ | | RF-24 — Edit uploaded material | Gisel |
+| #76 | `feature/RF-24-edit-material` | RF-24 — Edit uploaded material | Gisel |
 | #__ | | RF-25 — Delete uploaded material | Gisel |
 | #__ | | RF-26 — Filter materials by university | Gisel |
 | #__ | | RF-28 — Cancel tutoring session | Samuel |
@@ -220,6 +221,7 @@ One-page summary of the project: overview and team, problem statement (39 words)
  
 **Technical limitations**
  
+- **Development server in production:** the instance runs `manage.py runserver`, as in the course tutorial; it handles one demo session well, but not real production traffic.
 - **SQLite on a single instance:** it is simple and enough for the course, but it does not support many simultaneous writes or several servers.
 - **HTTP without a domain:** traffic is not encrypted and the public IP can change between lab sessions.
 - **Files on the instance disk:** uploaded materials are lost if the instance is deleted; Cloudflare R2 is configurable but not enabled.
@@ -237,7 +239,8 @@ One-page summary of the project: overview and team, problem statement (39 words)
 - **Moderation and reports (RF-31):** let students flag wrong or inappropriate materials.
 - **Analytics dashboards (RF-32, RF-33):** show the most searched topics and best-rated materials to guide content creation.
 - **Other universities:** support institutional domains beyond EAFIT, in line with the original nationwide vision.
-- **Managed infrastructure:** PostgreSQL, object storage for files and HTTPS with a domain.
+- **Production server:** Gunicorn behind Nginx, managed by `systemd`, so the application starts with the instance and handles concurrent users.
+- **Managed infrastructure:** an Elastic IP or a domain with HTTPS, PostgreSQL and object storage for the uploaded files.
 ---
  
 ## 7. Project Management
@@ -250,14 +253,16 @@ Sprint 4 plan (two to three items per member, without dependencies between membe
  
 | Issue | Requirement / task | Acceptance criterion | Responsible | Status |
 |---|---|---|---|---|
-| #__ | AWS EC2 deployment | The application answers at the public IP with `DEBUG=False`; static and uploaded files load; the main flows work. | Sebastián | ✅ Done |
-| #__ | RF-23 — Public user profile | Opening an existing user's public profile displays only fields defined as public; the email is never shown. | Sebastián | ✅ Done |
-| #__ | Automated tests for `accounts` | `python manage.py test accounts` covers RF-01, RF-02, RF-03, RF-21, RNF-04 and RNF-05 without failures. | Sebastián | ✅ Done |
-| #__ | RF-24 — Edit uploaded material | The owner can save valid changes; another user cannot modify the material. | Gisel | ✅ Done |
-| #__ | RF-25 — Delete uploaded material | The owner can remove the material; another user cannot delete it. | Gisel | ✅ Done |
-| #__ | RF-26 — Filter materials by university | Selecting a university returns only materials associated with that university. | Gisel | ✅ Done |
-| #__ | RF-28 — Cancel tutoring session | The owning student can cancel an eligible request and the updated state is persisted. | Samuel | ✅ Done |
-| #__ | RF-30 — Tutor activity statistics | The tutor statistics view reports values derived from that tutor's sessions only. | Samuel | ✅ Done |
+| #__ | AWS EC2 deployment | The application answers at the instance public IP with `DEBUG=False`; static and uploaded files load; the main flows work; `deploy/README.md` documents how to start and update it. | Sebastián | ✅ Done |
+| #43 | RF-23 — Public user profile | Opening an existing user's public profile displays only fields defined as public; the email is never shown. | Sebastián | ✅ Done |
+| #25, #26 | Automated tests for `accounts` (RNF-04, RNF-05) | `python manage.py test accounts` covers RF-01, RF-02, RF-03, RF-21, RNF-04 and RNF-05 without failures. | Sebastián | ✅ Done |
+| #44 | RF-24 — Edit uploaded material | The owner can save valid changes; another user cannot modify the material. | Gisel | ✅ Done |
+| #45 | RF-25 — Delete uploaded material | The owner can remove the material; another user cannot delete it. | Gisel | ✅ Done |
+| #46 | RF-26 — Filter materials by university | Selecting a university returns only materials associated with that university. | Gisel | ✅ Done |
+| #48 | RF-28 — Cancel tutoring session | The owning student can cancel an eligible request and the updated state is persisted. | Samuel | ✅ Done |
+| #50 | RF-30 — Tutor activity statistics | The tutor statistics view reports values derived from that tutor's sessions only. | Samuel | ✅ Done |
+ 
+RF-27 (#47) is covered by the "My requests" view of RF-11 and RF-29 (#49) by the "Most Downloaded" sort of RF-14; both issues were closed as completed. RF-22 (#42, password recovery) stays in the backlog.
  
 ### 7.2 Weekly Meetings
  
@@ -291,7 +296,7 @@ Corrections requested by the instructor on [Deliverable 3](Deliverable-3), appli
 | 3 | Component diagram: draw the dependencies and add `config` | [2.2 Implementation View](#22-implementation-view) | Samuel | ✅ Done — dependencies drawn, `config` added and every developed requirement included |
 | 4 | Data model: `times_downloaded` as `INT`; remove "not in `main`" for `tutoring_tutoringrating` | [2.3 Data Model](#23-data-model) | Gisel | ✅ Done — model generated from the Django models; `times_downloaded` is `INT` |
 | 5 | Synchronize the Wiki requirements table with the board and update the Deliverable 2 corrections table | [Requirements](Requirements), [9.2](#92-pending-corrections-from-deliverable-2) | Sebastián | ✅ Done — sprint, responsible and status of every requirement updated; pending Deliverable 2 corrections followed up in 9.2 |
-| 6 | README pull request from 15/10 not merged; `.mailmap`; protection of `main` | Repository | Sebastián | ✅ Done — README and `.mailmap` merged in pull request #__; old README pull request closed as superseded; `main` protected with a ruleset (pull request and one approval required) |
+| 6 | README pull request from 15/10 not merged; `.mailmap`; protection of `main` | Repository | Sebastián | ✅ Done — the README update of 15/10 had reached `main` as a direct commit (`d209eb2`); the README and the new `.mailmap` were then updated through the reviewed pull request #75, and `main` is protected with the ruleset *Protect main* (pull request with one approval, no force pushes, no deletion) |
 | 7 | Publish the documentation during the sprint, not on the delivery day | Wiki | Sebastián, Gisel, Samuel | ✅ Done — Deliverable 4 page published during Sprint 4 and updated as each requirement was merged |
  
 ### 9.2 Pending corrections from Deliverable 2
@@ -301,5 +306,5 @@ Corrections from [Deliverable 2](Deliverable-2) still open at the end of Sprint 
 | Correction | Where it is applied | Responsible | Status |
 |---|---|---|---|
 | Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | ✅ Done for Sprints 2 and 3 — the real date of the project managers' meeting is pending |
-| Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ✅ Done — `.mailmap` added in pull request #__ and `main` protected; ⏳ comment on issue #7 explaining that RF-06 entered `main` without a pull request |
- 
+| Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ✅ Done — traceability note on issue #7 (RF-06 entered `main` through `9397baa` and `dd4c7c1` without a pull request), `.mailmap` added in pull request #75 and `main` protected with a ruleset |
+
