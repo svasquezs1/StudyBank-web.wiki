@@ -177,7 +177,12 @@ The browser of the client device sends HTTP requests to port 80 of the **AWS EC2
 
 ### 2.3 Data Model
 
-![Data model](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/data-model.png)
+<a href="https://github.com/user-attachments/assets/e9b2e21f-fe49-4c21-af74-41c543ce3075" target="_blank">
+  <img style="max-width: 100%; height: auto;" alt="Diagrama detallado" src="https://github.com/user-attachments/assets/e9b2e21f-fe49-4c21-af74-41c543ce3075" />
+</a>
+<br>
+
+*Click the diagram to open it in full size.*
 
 Relational model with the **14 project tables**, generated from the Django models so that names, data types, primary keys (PK), foreign keys (FK) and unique constraints (UK, `UNIQUE`) match the database. Crow's foot marks the *many* side and a bar the *one* side; a circle marks an optional relationship.
 
