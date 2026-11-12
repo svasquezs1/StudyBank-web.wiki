@@ -174,6 +174,16 @@ The browser of the client device sends HTTP requests to port 80 of the **AWS EC2
 
 *Note on dependencies: the arrows are drawn between whole components, not between individual interfaces. The `accounts` interfaces (`login`, `logout`, `Register`, `edit_profile`) are provided to the rest of the system through the user model and the authentication session.*
 
+**Changes from Deliverable 3:**
+
+- **`config` component added:** the Django project configuration package (`settings.py` and `urls.py`) is now part of the diagram, since it registers and routes every app.
+- **Missing dependencies added:** the Deliverable 3 diagram did not draw the dependencies between components. It now shows them as dashed arrows from the dependent component to the one it depends on:
+  - `config` → `accounts`, `materials`, `tutoring` and `notifications`
+  - `materials` → `accounts`
+  - `tutoring` → `accounts`
+  - `notifications` → `accounts`
+  - `notifications` → `tutoring`
+
 
 ### 2.3 Data Model
 
