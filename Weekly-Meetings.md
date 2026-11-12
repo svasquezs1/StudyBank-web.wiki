@@ -411,12 +411,11 @@ I plan to meet with my team to define our workflow for the next sprint, discuss 
 > **Gisel Jaramillo**
  
 - **What did I do this week?**
-  _Pending — Gisel's answer._
+I focused on analyzing the Sprint 3 corrections and started fixing the ones assigned to me.
 - **What obstacles did I have?**
-  _Pending — Gisel's answer._
+I didn't really have any obstacles. Everything was relatively easy, and the changes were few and simple.
 - **What will I do next week?**
-  _Pending — Gisel's answer._
-> **Samuel Serna**
+Next week, I hope to start developing the features assigned to me and help improve the project.
  
 - **What did I do this week?**
   I reviewed the Sprint 4 requirements assigned to me, RF-28 (student tutoring session cancellation) and RF-30 (tutor activity statistics dashboard), and analysed how they depend on the existing tutoring request states and permissions.
@@ -441,11 +440,11 @@ I plan to meet with my team to define our workflow for the next sprint, discuss 
 > **Gisel Jaramillo**
  
 - **What did I do this week?**
-  _Pending — Gisel's answer._
+I reviewed the issues assigned to me (RF-24, RF-25 and RF-26), created their respective branches on my local computer and briefly started their development.
 - **What obstacles did I have?**
-  _Pending — Gisel's answer._
+I didn't have many obstacles. Creating the branches was straightforward, and the code I wrote was not very complicated.
 - **What will I do next week?**
-  _Pending — Gisel's answer._
+Next week, I will continue developing my issues, help with the Sprint 4 documentation, and run tests and make improvements to the web application.
 > **Samuel Serna**
  
 - **What did I do this week?**
@@ -480,15 +479,14 @@ Follow-up of the Sprint 4 progress with the project managers between 26/10 and 0
 - **What will I do next week?**
   I will automate the start and update of the server with scripts, implement the public user profile (RF-23) and write the automated tests of the `accounts` app.
 
-> **Gisel Jaramillo**
+> > **Gisel Jaramillo**
 
 - **What did I do this week?**
-  _Pending — Gisel's answer._
+I fully completed RF-24, which allows a registered user to edit the study material they previously uploaded. I submitted the pull request on GitHub, where it was approved by my teammates and merged into `main`. I also made significant progress on RF-25 and RF-26, leaving both almost completely finished.
 - **What obstacles did I have?**
-  _Pending — Gisel's answer._
+The hardest part was resolving some errors in the design and in the database configuration so that the requirement met 100% of the acceptance criteria.
 - **What will I do next week?**
-  _Pending — Gisel's answer._
-
+Next week, I hope to finish my remaining issues and push them to GitHub, complete some tests, and finish polishing the documentation on the Wiki.
 > **Samuel Serna**
 
 - **What did I do this week?**
@@ -516,11 +514,11 @@ Follow-up of the Sprint 4 progress with the project managers between 26/10 and 0
 > **Gisel Jaramillo**
 
 - **What did I do this week?**
-  _Pending — Gisel's answer._
+I finalized my two remaining issues (RF-25 and RF-26) at 100% and submitted their respective pull requests on GitHub so they can be merged afterwards. I also helped finish the documentation on the Wiki and wrote some tests for the `materials` app.
 - **What obstacles did I have?**
-  _Pending — Gisel's answer._
+The hardest part was writing the tests, since they were very slow and sometimes threw errors when I ran them, so I had to fix them several times.
 - **What will I do next week?**
-  _Pending — Gisel's answer._
+Next week, I will give the final presentation of our project's MVP with my team, where I will show my professor and classmates the result of the work done throughout the semester.
 
 > **Samuel Serna**
 
