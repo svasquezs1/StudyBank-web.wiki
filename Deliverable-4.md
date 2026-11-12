@@ -150,9 +150,7 @@ The browser of the client device sends HTTP requests to port 80 of the **AWS EC2
 
 > Click the image to view it at full size.
 
-<a href="https://github.com/user-attachments/assets/8f8e3b01-961a-49d2-9f24-569cd391e3b6" target="_blank">
-  <img width="2500" height="540" alt="StudyBank component diagram" src="https://github.com/user-attachments/assets/8f8e3b01-961a-49d2-9f24-569cd391e3b6" />
-</a>
+<a href="https://github.com/user-attachments/assets/8df61d80-d8f2-4e50-a6ac-50e30f4ecf42" target="_blank"> <img width="2180" height="417" alt="StudyBank component diagram" src="https://github.com/user-attachments/assets/8df61d80-d8f2-4e50-a6ac-50e30f4ecf42" /> </a>
 
 **How to read the diagram:** each dark box is a component (a Django app or the project configuration package). Blue circles are the interfaces a component provides. Dashed arrows are dependencies: the arrow starts at the component that depends on another one and points to the component it depends on.
 
