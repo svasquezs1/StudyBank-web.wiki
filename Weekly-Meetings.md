@@ -419,11 +419,11 @@ I plan to meet with my team to define our workflow for the next sprint, discuss 
 > **Samuel Serna**
  
 - **What did I do this week?**
-  _Pending — Samuel's answer._
+  I reviewed the Sprint 4 requirements assigned to me, RF-28 (student tutoring session cancellation) and RF-30 (tutor activity statistics dashboard), and analysed how they depend on the existing tutoring request states and permissions.
 - **What obstacles did I have?**
-  _Pending — Samuel's answer._
+  The cancellation depends on the request statuses already in place, so I had to define which states can be canceled (only Pending and Accepted) without affecting the accept, reject and complete flows.
 - **What will I do next week?**
-  _Pending — Samuel's answer._
+ I will define the approach for both requirements and start working on the cancellation of tutoring requests (RF-28) locally.
 ---
  
 ### Week 14 — 29/10/2026
@@ -449,11 +449,11 @@ I plan to meet with my team to define our workflow for the next sprint, discuss 
 > **Samuel Serna**
  
 - **What did I do this week?**
-  _Pending — Samuel's answer._
+  I planned the implementation of RF-28 and RF-30 and started working on the cancellation flow locally: which requests can be canceled, who can cancel them and how the Canceled status should be shown on the student's and the tutor's side.
 - **What obstacles did I have?**
-  _Pending — Samuel's answer._
+  Making sure that only the student who created the request can cancel it, and that requests already Rejected, Completed or Canceled cannot be canceled even if the action is sent manually.
 - **What will I do next week?**
-  _Pending — Samuel's answer._
+  I will continue the cancellation flow with its confirmation dialog and start defining how the metrics for the statistics dashboard (RF-30) will be calculated.
  
 ---
 
@@ -492,11 +492,11 @@ Follow-up of the Sprint 4 progress with the project managers between 26/10 and 0
 > **Samuel Serna**
 
 - **What did I do this week?**
-  _Pending — Samuel's answer._
+  I kept developing RF-28 and tested the cancellation with requests in each status. I also started RF-30, the tutor statistics view with the total requests received and the accepted, rejected and canceled sessions.
 - **What obstacles did I have?**
-  _Pending — Samuel's answer._
+  Once a request is Canceled its status has to be locked and its action buttons disabled on both sides, so I had to check that this did not break the existing accept, reject and complete flows.
 - **What will I do next week?**
-  _Pending — Samuel's answer._
+  I will finish both requirements, push them to the repository and open the pull requests so the team can review them before the Sprint Review.
 
 ---
 
@@ -525,8 +525,8 @@ Follow-up of the Sprint 4 progress with the project managers between 26/10 and 0
 > **Samuel Serna**
 
 - **What did I do this week?**
-  _Pending — Samuel's answer._
+  I implemented and pushed RF-28 (tutoring session cancellation) and RF-30 (tutor activity statistics dashboard) on 9 November. Both were reviewed and merged into `main` through pull requests #80 and #81. I also tested them together with the rest of the tutoring flow.
 - **What obstacles did I have?**
-  _Pending — Samuel's answer._
+  The metrics of the dashboard had to match the real data, so I checked the counts against requests in each status, and I had to make sure that users who are not tutors cannot open the view.
 - **What will I do next week?**
-  _Pending — Samuel's answer._
+  I will present the demo of RF-28 and RF-30 in the Sprint Review, take part in the Sprint 4 retrospective with the team and help close the final documentation.
