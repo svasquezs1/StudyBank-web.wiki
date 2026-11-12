@@ -146,22 +146,36 @@ The browser of the client device sends HTTP requests to port 80 of the **AWS EC2
 
 **Connections:** browser → Django server (`«HTTP»` port 80); `start_studybank.sh` → Django server (`«execute»`); `requirements.txt` → Python 3.12 (`«install» pip install -r requirements.txt`); StudyBank Project → SQLite 3 (Django ORM); StudyBank Project → file system (Django storage API).
 
-### 2.2 Implementation View
+### 2.2 Component diagram
 
-![Component diagram](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/component-diagram.png)
+> Click the image to view it at full size.
 
-The **StudyBank Project** component contains `config`, the shared templates and static files, and one component per Django app. Each app lists the requirements it implements, including the Sprint 4 requirements (RF-23 to RF-30). The `accounts` app also contains the login and logout views with feedback messages (UX-01) and the `seed_studybank` management command (DATA-01). The dependencies drawn are the ones that exist in the code:
+<a href="https://github.com/user-attachments/assets/8f8e3b01-961a-49d2-9f24-569cd391e3b6" target="_blank">
+  <img width="2500" height="540" alt="StudyBank component diagram" src="https://github.com/user-attachments/assets/8f8e3b01-961a-49d2-9f24-569cd391e3b6" />
+</a>
 
-| From | To | Dependency |
+**How to read the diagram:** each dark box is a component (a Django app or the project configuration package). Blue circles are the interfaces a component provides. Dashed arrows are dependencies: the arrow starts at the component that depends on another one and points to the component it depends on.
+
+**Module descriptions:**
+
+- **config:** the Django project configuration package. `settings.py` registers the apps in `INSTALLED_APPS` and defines the database and static/media settings, and `urls.py` routes requests to each app. It has no functional interfaces of its own.
+- **accounts:** manages registration, authentication integration and profile editing. Its interfaces are `Register`, `login`, `logout` and `edit_profile`, and its user model is referenced by the other applications.
+- **materials:** manages material upload, detail, search/filter, download tracking, material rating, catalog sorting, and editing and deletion of the user's own materials. Its interfaces are `upload`, `material_list`, `material_detail`, `search_materials`, `download_material`, `rate_material`, `material_edit` and `material_delete`. Sprint 3 added `MaterialDownload` and `MaterialRating`, plus the `rate_material` flow and rating/download-based sorting.
+- **tutoring:** manages tutor registration and search, tutor profiles, tutoring requests, tutor decisions, recurring tutor availability, request cancellation, session completion, tutoring ratings, tutor statistics and tutor sorting. Its interfaces are `register_tutor`, `tutor_search`, `tutor_profile`, `tutor_availability`, `edit_availability`, `delete_availability`, `tutor_statistics`, `request_tutoring`, `my_tutoring_requests`, `incoming_tutoring_requests`, `accept_tutoring_request`, `reject_tutoring_request`, `cancel_tutoring_request`, `complete_tutoring_request` and `rate_tutoring_request`. Sprint 3 added `TutorAvailability`, `TutoringRating`, completed-session handling and rating/popularity ordering.
+- **notifications:** manages the user's notification list and unread count through the `notification_list` interface. Django signals observe `TutoringRequest` creation and status changes to create notifications for tutors and students for RF-19 and RF-20.
+
+**Dependencies shown in the diagram:**
+
+| From | To | Reason |
 |---|---|---|
-| `config` | `accounts`, `materials`, `tutoring`, `notifications` | `«include»` — URL routing of each app |
-| Every app | Shared templates & static | `«use»` — every page extends `base.html` |
-| `materials` | `accounts` | `«use»` — `User` and `University` (uploader and university of each material) |
-| `tutoring` | `accounts` | `«use»` — `User` (students and tutors) |
-| `accounts` | `materials`, `tutoring` | `«use»` — `Material` and `TutorProfile` shown on the public profile (RF-23); `Course` and `Subject` created by `seed_studybank` |
-| `notifications` | `tutoring` | `«use»` — signals on `TutoringRequest` (RF-19, RF-20) |
-| `notifications` | `accounts` | `«use»` — `User` as notification recipient |
-| StudyBank Project | Django 6.0.7 framework | `«use»` — auth, ORM, admin, messages, signals and static files |
+| `config` | `accounts`, `materials`, `tutoring`, `notifications` | The project configuration registers each app in `INSTALLED_APPS` and routes its URLs. |
+| `materials` | `accounts` | Each material belongs to the user who uploaded it, and its views require an authenticated session. |
+| `tutoring` | `accounts` | Tutors and students are users, and every tutoring view requires an authenticated session. |
+| `notifications` | `accounts` | Each notification belongs to the user who receives it, and the notification list requires an authenticated session. |
+| `notifications` | `tutoring` | Notifications reference the tutoring request that originated them and are created by Django signals when a `TutoringRequest` is created or changes status. |
+
+*Note on dependencies: the arrows are drawn between whole components, not between individual interfaces. The `accounts` interfaces (`login`, `logout`, `Register`, `edit_profile`) are provided to the rest of the system through the user model and the authentication session.*
+
 
 ### 2.3 Data Model
 
