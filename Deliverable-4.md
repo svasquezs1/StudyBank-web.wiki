@@ -1,6 +1,6 @@
 # Deliverable 4: PMV + Documentation
  
-**Sprint 4** · 15/10/2026 – __/__/2026
+**Sprint 4** · 15/10/2026 – 12/11/2026
  
 ## Index
  
@@ -39,7 +39,7 @@ Evaluation of the final product against the Product Vision Board corrected in [D
 | Target group | University students who need academic material or tutors, or who want to share their notes and knowledge. | Achieved | Registration with a unique `@eafit.edu.co` email (RF-01); any student can upload materials (RF-04) or register as a tutor (RF-09). |
 | Needs | Insufficient study materials; inefficient explanations of topics; stress due to academic workload; lack of university support with tutoring. | Achieved | Materials can be uploaded, searched, filtered by course or university, downloaded and rated (RF-04 to RF-08, RF-13, RF-14, RF-26). Students find approved tutors by subject and request sessions (RF-10, RF-11, RF-12). |
 | Product | Study bank with course-specific notes and tutoring; rating system for notes and tutors ranked from highest to lowest; scheduling of in-person or virtual sessions with tutor availability; tutor registration. | Achieved | Material ratings and ranking (RF-13, RF-14); tutor ratings and ranking (RF-17, RF-18); tutor availability (RF-15); in-person or virtual tutoring requests that students can cancel (RF-11, RF-28); tutor registration with approval (RF-09); owners can edit or delete their materials (RF-24, RF-25). |
-| Business Goals | EAFIT-wide coverage and scale; democratization of knowledge for every EAFIT student; finding notes or confirming a tutoring session in under 2 minutes. | Partially achieved | Every registered student can access every material regardless of program (RF-05 to RF-08). The application is deployed on AWS EC2 ([1.4](#14-deployment-validation)). Adoption across faculties was not measured; the time goal is validated in the [usability analysis](#3-usability-analysis). |
+| Business Goals | EAFIT-wide coverage and scale; democratization of knowledge for every EAFIT student; finding notes or confirming a tutoring session in under 2 minutes. | Partially achieved | Every registered student can access every material regardless of program (RF-05 to RF-08). The application is deployed on AWS EC2 ([1.4](#14-deployment-validation)). Adoption across faculties was not measured. In the [usability analysis](#3-usability-analysis), three students explored every section in 3 to 4 minutes; the time of each individual task was not measured. |
  
 ### 1.2 Data Analytics Requirement Validation
  
@@ -50,7 +50,8 @@ StudyBank turns the activity of its users (downloads, ratings and tutoring sessi
 | Material ranking by rating (RF-13, RF-14) | 1–5 star ratings given by students after downloading a material (`materials_materialrating`) | Average rating of each material and which materials students find most useful | Which material to study first; the catalog is sorted by highest rating |
 | Most downloaded materials (RF-14, RF-29) | Download counter per user and material (`materials_materialdownload.times_downloaded`) | Which materials are in highest demand | Which material to open first; which courses need more content |
 | Tutor ranking by rating (RF-16, RF-17, RF-18) | 1–5 star ratings of completed tutoring sessions (`tutoring_tutoringrating`) | Average rating and number of ratings of each tutor | Which tutor to request; tutors with better ratings appear first in search |
-| Tutor activity statistics (RF-30) | Tutoring requests of the tutor and their status (`tutoring_tutoringrequest`) | Number of requests received, accepted, rejected, completed and cancelled | How the tutor manages their workload and availability |
+| Tutor activity statistics (RF-30) | Tutoring requests received by the tutor and their status (`tutoring_tutoringrequest`) | Total requests received and how many are accepted, rejected and cancelled by students | How the tutor manages their workload and availability |
+| Materials by university (RF-26) | University of each material (`materials_material.university_id`) | Which universities have shared materials | Where to look for material of a given university |
  
 ### 1.3 Project Requirements
  
@@ -92,13 +93,22 @@ All functional requirements from [Deliverable 1](Deliverable-1), written with th
 | RF-32 | **Most-searched trends dashboard.** THE system WON'T PROVIDE an administrator trends dashboard in the current release. | No (Won't have this time) | — | — |
 | RF-33 | **Top-rated materials report.** THE system WON'T PROVIDE a per-subject top-rated-material report in the current release. | No (Won't have this time) | — | — |
  
+Sprint 4 also included two improvement tasks that are not new functional requirements: **UX-01** (feedback messages on login, registration and logout, PR #83) and **DATA-01** (shared seed data and administrator accounts, PR #85). See [4. Repository](#4-repository).
+ 
 ### 1.4 Deployment Validation
  
 StudyBank is deployed on an **AWS EC2** instance (`t3.micro`, Amazon Linux 2023) of the **AWS Academy Learner Lab**, following the course tutorial *Taller 4 — Despliegue: AWS + Django*.
  
-- **Deployment URL:** http://3.94.193.168 — the public IP changes every time the Learner Lab starts; `deploy/start_studybank.sh` updates the configuration and prints the current address.
-- **Screenshot of the deployed application:**
-<!-- Drag here the screenshot of the application opened at the EC2 public IP -->
+- **Deployment URL:** http://100.59.197.39 (address of 11/11/2026). The public IP changes every time the Learner Lab starts; `deploy/start_studybank.sh` updates the configuration and prints the current address.
+- **Deployed version:** commit `bc5ed16` of `main` (every Sprint 4 pull request, up to #88), updated on 11/11/2026 with `deploy/update.sh`, which also applied the pending migration `tutoring.0005`.
+- **Data:** `python manage.py seed_studybank` loaded the shared catalogs (Universidad EAFIT, 6 programs, 12 courses, 12 tutoring subjects) and the team administrator accounts; the team then uploaded 13 study materials from the application.
+- **Screenshots of the deployed application:**
+![Home page of StudyBank on the AWS EC2 instance](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/aws-home.png)
+ 
+![Materials list on the AWS EC2 instance](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/aws-materials.png)
+ 
+![Django administration on the AWS EC2 instance](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/aws-admin.png)
+ 
 - **Deployment guide:** [`deploy/README.md`](https://github.com/svasquezs1/StudyBank-web/blob/main/deploy/README.md)
 **Deployment limitations:**
  
@@ -113,9 +123,9 @@ StudyBank is deployed on an **AWS EC2** instance (`t3.micro`, Amazon Linux 2023)
  
 ### 2.1 Deployment View
  
-<!-- Drag deployment-diagram.png here -->
+![Deployment diagram](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/deployment-diagram.png)
  
-The browser of the client device sends HTTP requests to port 80 of the **AWS EC2** instance (`t3.micro`, **Amazon Linux 2023**). There, the **Django server** (`manage.py runserver 0.0.0.0:80` with `DEBUG=False`) runs the StudyBank project inside the **Python 3.12** virtual environment. WhiteNoise serves the collected static files, Django serves the uploaded files (`SERVE_MEDIA=True`), the data is stored in **SQLite 3**, and the dependencies of `requirements.txt` are installed in the virtual environment with `pip install -r requirements.txt`. The `start_studybank.sh` script writes the current public IP into `.env` and starts the server.
+The browser of the client device sends HTTP requests to port 80 of the **AWS EC2** instance (`t3.micro`, **Amazon Linux 2023**). There, the **Django server** (`manage.py runserver 0.0.0.0:80` with `DEBUG=False`) runs the StudyBank project inside the **Python 3.12** virtual environment. WhiteNoise serves the collected static files, Django serves the uploaded files (`SERVE_MEDIA=True`), the data is stored in **SQLite 3**, and the dependencies of `requirements.txt` are installed in the virtual environment with `pip install -r requirements.txt`. The `start_studybank.sh` script writes the current public IP into `.env` and starts the server; `update.sh` deploys a new version of `main` (pull, dependencies, migrations, static files and restart).
  
 | Node / element | Stereotype | Content |
 |---|---|---|
@@ -134,9 +144,9 @@ The browser of the client device sends HTTP requests to port 80 of the **AWS EC2
  
 ### 2.2 Implementation View
  
-<!-- Drag component-diagram.png here -->
+![Component diagram](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/component-diagram.png)
  
-The **StudyBank Project** component contains `config`, the shared templates and static files, and one component per Django app. Each app lists the requirements it implements, including the Sprint 4 requirements (RF-23 to RF-30). The dependencies drawn are the ones that exist in the code:
+The **StudyBank Project** component contains `config`, the shared templates and static files, and one component per Django app. Each app lists the requirements it implements, including the Sprint 4 requirements (RF-23 to RF-30). The `accounts` app also contains the login and logout views with feedback messages (UX-01) and the `seed_studybank` management command (DATA-01). The dependencies drawn are the ones that exist in the code:
  
 | From | To | Dependency |
 |---|---|---|
@@ -144,14 +154,14 @@ The **StudyBank Project** component contains `config`, the shared templates and 
 | Every app | Shared templates & static | `«use»` — every page extends `base.html` |
 | `materials` | `accounts` | `«use»` — `User` and `University` (uploader and university of each material) |
 | `tutoring` | `accounts` | `«use»` — `User` (students and tutors) |
-| `accounts` | `materials`, `tutoring` | `«use»` — `Material` and `TutorProfile` shown on the public profile (RF-23) |
+| `accounts` | `materials`, `tutoring` | `«use»` — `Material` and `TutorProfile` shown on the public profile (RF-23); `Course` and `Subject` created by `seed_studybank` |
 | `notifications` | `tutoring` | `«use»` — signals on `TutoringRequest` (RF-19, RF-20) |
 | `notifications` | `accounts` | `«use»` — `User` as notification recipient |
 | StudyBank Project | Django 6.0.7 framework | `«use»` — auth, ORM, admin, messages, signals and static files |
  
 ### 2.3 Data Model
  
-<!-- Drag data-model.png here -->
+![Data model](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/data-model.png)
  
 Relational model with the **14 project tables**, generated from the Django models so that names, data types, primary keys (PK), foreign keys (FK) and unique constraints (UK, `UNIQUE`) match the database. Crow's foot marks the *many* side and a bar the *one* side; a circle marks an optional relationship.
  
@@ -162,58 +172,68 @@ Relational model with the **14 project tables**, generated from the Django model
 | `tutoring` | `tutoring_subject`, `tutoring_tutorprofile`, `tutoring_tutorprofile_subjects` (intermediate table), `tutoring_tutoravailability`, `tutoring_tutoringrequest`, `tutoring_tutoringrating` |
 | `notifications` | `notifications_notification` |
  
-Changes from Deliverable 3: `materials_materialdownload.times_downloaded` is `INT`, and `tutoring_tutoringrating` is part of `main` since Sprint 3 (PR #69). The Sprint 4 requirements reuse the existing tables: RF-28 stores the cancellation as a new value of `tutoring_tutoringrequest.status`, and RF-23, RF-24, RF-25, RF-26 and RF-30 read or update existing columns.
+Changes from Deliverable 3: `materials_materialdownload.times_downloaded` is `INT`, and `tutoring_tutoringrating` is part of `main` since Sprint 3 (PR #69). The Sprint 4 requirements reuse the existing tables: RF-28 stores the cancellation as a new value of `tutoring_tutoringrequest.status` (migration `0005`), and RF-23, RF-24, RF-25, RF-26 and RF-30 read or update existing columns.
  
 ---
  
 ## 3. Usability Analysis
  
-Usability test with EAFIT students who had not used StudyBank, based on the usability requirements of [Deliverable 1 — 2.2](Deliverable-1#22-usability-requirements). Each participant completed the tasks on the deployed application without instructions while a team member timed them and noted where they hesitated.
+Usability test with three EAFIT students who had not used StudyBank, based on the usability requirements of [Deliverable 1 — 2.2](Deliverable-1#22-usability-requirements). Each participant explored the application freely on a team member's computer (local environment), while a team member noted the time and their comments.
  
-- **Date:** __/__/2026
-- **Participants:** __ EAFIT students (programs: __________)
-| Task | Usability requirement | Target | Average time | Completed |
-|---|---|---|---|---|
-| Register with an `@eafit.edu.co` email | UR-02 | Under 2 minutes | __ | __ / __ |
-| Upload a study material | UR-03 | Under 3 minutes | __ | __ / __ |
-| Find a material and a tutor starting from any page | UR-01 | One click per section | __ | __ / __ |
-| Request a tutoring session with an available tutor | UR-06 | Without help | __ | __ / __ |
-| Find a note or confirm a session (business goal) | PVB | Under 2 minutes | __ | __ / __ |
+| Date | Participant | Program | Environment | Total time | Result and comments |
+|---|---|---|---|---|---|
+| 06/11/2026 | Sara Cardona | Law | Local | About 3 minutes | Entered every section without help. She found the application practical and intuitive and did not notice any problem. |
+| 08/11/2026 | Jeremías | Systems Engineering | Local | About 3 minutes | Found the application practical. Suggested that users could delete the documents they upload. |
+| 08/11/2026 | Emilton | Systems Engineering | Local | About 4 minutes | Suggested that the Home page should show that the user has logged in. |
  
-| Usability Issue | Severity (High / Medium / Low) | Improvement implemented |
-|---|---|---|
-| __ | __ | __ |
+**Results against the usability requirements:**
+ 
+- **UR-01 (consistent navigation):** Sara Cardona entered every section from the navigation bar without help, and no participant reported navigation problems.
+- **Business goal (find a note or a tutor in under 2 minutes):** the three participants explored the whole application in 3 to 4 minutes; the time of each individual task was not measured, so this goal is only partially validated.
+- The test was run locally, not on the deployed application, and with three participants, so the results are indicative.
+| Usability Issue | Source | Severity (High / Medium / Low) | Improvement implemented |
+|---|---|---|---|
+| After logging in, the Home page did not show that the session had started. | Emilton (08/11) | Medium | UX-01 (PR #83, 11/11): after login the Home page shows "Welcome back, *name*!", and registration and logout also show a confirmation. |
+| Users could not delete the documents they had uploaded. | Jeremías (08/11) | Medium | RF-25 (PR #87, 11/11): the uploader can delete a material after confirming in a dialog; other users cannot. |
+| Failed login and registration attempts showed field errors that revealed whether an email was already registered. | Team review | High | UX-01 (PR #83): every failed login or registration shows the same generic message, and the registration form lists its requirements (institutional email, password rules). |
+| The **Sign up** button in the navigation bar had low text contrast. | Team review | Medium | Text color of the button fixed in PR #83. |
+| After some redirects (uploading or deleting a material, logging in from a link to another page) the confirmation message appears on a later page instead of the next one. | Team review | Low | Not implemented — recorded in [6. Limitations and Future Work](#6-limitations-and-future-work). |
+ 
+**Trade-off with UR-04 (clear form error feedback):** the login and registration forms no longer show field-level errors, so that the page never reveals which value failed or whether an email has an account. The material upload and profile forms keep their field-level errors.
  
 ---
  
 ## 4. Repository
  
 - **Repository:** [svasquezs1/StudyBank-web](https://github.com/svasquezs1/StudyBank-web)
-- **README:** [installation and execution](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md#-getting-started) — Python 3.12 or higher, virtual environment, `pip install -r requirements.txt`, `.env` file, `python manage.py migrate`, `python manage.py runserver` and `python manage.py test`.
+- **README:** [installation and execution](https://github.com/svasquezs1/StudyBank-web/blob/main/README.md#-getting-started) — Python 3.12 or higher, virtual environment, `pip install -r requirements.txt`, `.env` file, `python manage.py migrate`, `python manage.py seed_studybank`, `python manage.py runserver` and `python manage.py test`.
 - **Libraries:** [requirements.txt](https://github.com/svasquezs1/StudyBank-web/blob/main/requirements.txt).
-- **Commits:** every commit states the requirement it develops, using the format `type(scope): description (RF-XX)`, and every requirement enters `main` through a reviewed pull request. `git shortlog -sne` shows one identity per member thanks to the `.mailmap` file.
+- **Commits:** every commit states the requirement it develops, using the format `type(scope): description (RF-XX)`, and every requirement enters `main` through a reviewed pull request. `main` is protected (pull request with one approval). `git shortlog -sn` on `main` shows one identity per member thanks to the `.mailmap` file: Sebastián 56, Gisel 26 and Samuel 23 commits.
+- **Automated tests:** `python manage.py test` runs **185 tests** without failures (`accounts` 65, `materials` 33, `tutoring` 70, `notifications` 17).
 **Pull requests merged in Sprint 4:**
  
 | PR | Branch | Content | Responsible |
 |---|---|---|---|
 | #74 | `chore/aws-deployment` | Settings prepared for AWS EC2 | Sebastián |
 | #75 | `docs/readme-aws-mailmap` | README for AWS EC2 and `.mailmap` | Sebastián |
-| #__ | `chore/aws-ec2-deployment` | AWS EC2 deployment documented and automated (start and update scripts, guide) | Sebastián |
-| #__ | `feat/rf23-public-user-profile` | RF-23 — Public user profile | Sebastián |
-| #__ | `test/accounts-coverage` | Automated tests for `accounts` | Sebastián |
+| #78 | `chore/aws-ec2-deployment` | AWS EC2 deployment documented and automated (start and update scripts, guide) — issue #77 | Sebastián |
+| #79 | `feat/rf23-public-user-profile` | RF-23 — Public user profile (16 tests) | Sebastián |
+| #83 | `feat/auth-feedback-messages` | UX-01 — Feedback messages on login, registration and logout (11 tests) | Sebastián |
+| #85 | `chore/seed-database` | DATA-01 — `seed_studybank` command: shared catalogs and administrator accounts (9 tests) | Sebastián |
+| #86 | `test/accounts-coverage` | Automated tests for `accounts`: RNF-04 and RNF-05 (29 tests) — closes #25 and #26 | Sebastián |
 | #76 | `feature/RF-24-edit-material` | RF-24 — Edit uploaded material | Gisel |
-| #__ | | RF-25 — Delete uploaded material | Gisel |
-| #__ | | RF-26 — Filter materials by university | Gisel |
-| #__ | | RF-28 — Cancel tutoring session | Samuel |
-| #__ | | RF-30 — Tutor activity statistics | Samuel |
+| #87 | `feature/RF-25-delete-material` | RF-25 — Delete uploaded material | Gisel |
+| #88 | `feature/RF-26-filter-by-university` | RF-26 — Filter materials by university | Gisel |
+| #80 | `RF28` | RF-28 — Cancel tutoring session | Samuel |
+| #81 | `RF30` | RF-30 — Tutor activity statistics | Samuel |
  
 ---
  
 ## 5. Executive Project Infographic
  
-<!-- Drag infographic.png here -->
+![StudyBank executive infographic](https://raw.githubusercontent.com/wiki/svasquezs1/StudyBank-web/images/infographic.png)
  
-One-page summary of the project: overview and team, problem statement (39 words), proposed solution (83 words), screenshots of the main functionality, implemented features, technology stack and project links.
+One-page summary of the project: overview and team, problem statement (39 words), proposed solution (85 words), screenshots of the main functionality (materials filtered by university, tutor statistics and public profile), implemented features, technology stack and project links.
  
 ---
  
@@ -227,9 +247,11 @@ One-page summary of the project: overview and team, problem statement (39 words)
 - **Files on the instance disk:** uploaded materials are lost if the instance is deleted; Cloudflare R2 is configurable but not enabled.
 **Functional limitations**
  
-- **EAFIT only:** registration requires an `@eafit.edu.co` email, so students from other universities cannot join.
+- **EAFIT only:** registration requires an `@eafit.edu.co` email, so students from other universities cannot join, although materials can be associated with other universities.
 - **No in-app communication:** after a tutoring request is accepted, student and tutor coordinate outside the platform.
 - **Manual tutor approval:** an administrator approves tutors from the Django admin panel.
+- **Delayed confirmation messages:** some pages do not display messages, so after a few redirects the confirmation appears on a later page.
+- **Registration and account privacy:** the generic error message hides which value failed, but without email verification a registration attempt can still indicate that an email is already in use.
 **Features planned but not completed**
  
 - **RF-22 — Password recovery:** it requires sending emails, which needs an email service not configured in the project.
@@ -238,6 +260,8 @@ One-page summary of the project: overview and team, problem statement (39 words)
  
 - **Moderation and reports (RF-31):** let students flag wrong or inappropriate materials.
 - **Analytics dashboards (RF-32, RF-33):** show the most searched topics and best-rated materials to guide content creation.
+- **Email service:** enable password recovery (RF-22), email verification and notifications by email.
+- **Messages on every page:** render the feedback messages in `base.html` so they always appear on the next page.
 - **Other universities:** support institutional domains beyond EAFIT, in line with the original nationwide vision.
 - **Production server:** Gunicorn behind Nginx, managed by `systemd`, so the application starts with the instance and handles concurrent users.
 - **Managed infrastructure:** an Elastic IP or a domain with HTTPS, PostgreSQL and object storage for the uploaded files.
@@ -251,34 +275,36 @@ One-page summary of the project: overview and team, problem statement (39 words)
 - [Requirements](Requirements) — every requirement with its structure, priority, validation criterion, sprint, responsible person and status.
 Sprint 4 plan (two to three items per member, without dependencies between members):
  
-| Issue | Requirement / task | Acceptance criterion | Responsible | Status |
-|---|---|---|---|---|
-| #__ | AWS EC2 deployment | The application answers at the instance public IP with `DEBUG=False`; static and uploaded files load; the main flows work; `deploy/README.md` documents how to start and update it. | Sebastián | ✅ Done |
-| #43 | RF-23 — Public user profile | Opening an existing user's public profile displays only fields defined as public; the email is never shown. | Sebastián | ✅ Done |
-| #25, #26 | Automated tests for `accounts` (RNF-04, RNF-05) | `python manage.py test accounts` covers RF-01, RF-02, RF-03, RF-21, RNF-04 and RNF-05 without failures. | Sebastián | ✅ Done |
-| #44 | RF-24 — Edit uploaded material | The owner can save valid changes; another user cannot modify the material. | Gisel | ✅ Done |
-| #45 | RF-25 — Delete uploaded material | The owner can remove the material; another user cannot delete it. | Gisel | ✅ Done |
-| #46 | RF-26 — Filter materials by university | Selecting a university returns only materials associated with that university. | Gisel | ✅ Done |
-| #48 | RF-28 — Cancel tutoring session | The owning student can cancel an eligible request and the updated state is persisted. | Samuel | ✅ Done |
-| #50 | RF-30 — Tutor activity statistics | The tutor statistics view reports values derived from that tutor's sessions only. | Samuel | ✅ Done |
+| Issue | Requirement / task | Acceptance criterion | Responsible | PR | Status |
+|---|---|---|---|---|---|
+| #77 | AWS EC2 deployment | The application answers at the instance public IP with `DEBUG=False`; static and uploaded files load; the main flows work; `deploy/README.md` documents how to start and update it. | Sebastián | #78 | ✅ Done |
+| #43 | RF-23 — Public user profile | Opening an existing user's public profile displays only fields defined as public; the email is never shown. | Sebastián | #79 | ✅ Done |
+| #25, #26 | Automated tests for `accounts` (RNF-04, RNF-05) | `python manage.py test accounts` covers RF-01, RF-02, RF-03, RF-21, RNF-04 and RNF-05 without failures. | Sebastián | #86 | ✅ Done |
+| #82 | UX-01 — Feedback messages on login, registration and logout | Success shows a confirmation; every failed attempt shows the same generic message without revealing which value failed. | Sebastián | #83 | ✅ Done |
+| #84 | DATA-01 — Shared seed data and administrator accounts | `seed_studybank` creates the shared catalogs and the three administrators; the password is read from `.env`; running it again duplicates nothing. | Sebastián | #85 | ✅ Done |
+| #44 | RF-24 — Edit uploaded material | The owner can save valid changes; another user cannot modify the material. | Gisel | #76 | ✅ Done |
+| #45 | RF-25 — Delete uploaded material | The owner can remove the material; another user cannot delete it. | Gisel | #87 | ✅ Done |
+| #46 | RF-26 — Filter materials by university | Selecting a university returns only materials associated with that university. | Gisel | #88 | ✅ Done |
+| #48 | RF-28 — Cancel tutoring session | The owning student can cancel an eligible request and the updated state is persisted. | Samuel | #80 | ✅ Done |
+| #50 | RF-30 — Tutor activity statistics | The tutor statistics view reports values derived from that tutor's sessions only. | Samuel | #81 | ✅ Done |
  
 RF-27 (#47) is covered by the "My requests" view of RF-11 and RF-29 (#49) by the "Most Downloaded" sort of RF-14; both issues were closed as completed. RF-22 (#42, password recovery) stays in the backlog.
  
 ### 7.2 Weekly Meetings
  
-See [Weekly Meetings — Sprint 4](Weekly-Meetings#sprint-4).
+See [Weekly Meetings — Sprint 4](Weekly-Meetings#sprint-4): weeks 13 (22/10), 14 (29/10), 15 (05/11) and 16 (12/11, Sprint Review).
  
 ### 7.3 Retrospective
  
-See [Retrospectives](Retrospectives) — ⏳ Retrospective 4 is recorded after the Sprint 4 review.
+See [Retrospectives — Retrospective 4](Retrospectives#retrospective-4--sprint-4), recorded after the Sprint 4 review on 12/11/2026.
  
 ---
  
 ## 8. Sprint Review
  
-1. **Pitch** by a single team member: ⏳ __________.
+1. **Pitch** by a single team member: **Gisel Jaramillo**.
 2. **Demo on the deployed application**, by member:
-   - **Sebastián:** application running on AWS EC2 and public user profile (RF-23).
+   - **Sebastián:** application running on AWS EC2 with the shared data, feedback messages on login and registration (UX-01) and the public user profile (RF-23).
    - **Gisel:** editing, deleting and filtering materials by university (RF-24, RF-25, RF-26).
    - **Samuel:** cancelling a tutoring session and tutor statistics (RF-28, RF-30).
 ---
@@ -291,11 +317,11 @@ Corrections requested by the instructor on [Deliverable 3](Deliverable-3), appli
  
 | # | Correction | Where it is applied | Responsible | Status |
 |---|---|---|---|---|
-| 1 | Weekly meetings: individual answers, project managers' meetings, Week 13 (22/10) | [Weekly Meetings](Weekly-Meetings#sprint-4) | Sebastián, Gisel, Samuel | 🔄 Weeks 13 and 14 created; Sebastián answered; Gisel and Samuel pending; managers' meeting date pending |
+| 1 | Weekly meetings: individual answers, project managers' meetings, Week 13 (22/10) | [Weekly Meetings](Weekly-Meetings#sprint-4) | Sebastián, Gisel, Samuel | 🔄 Weeks 13 to 16 recorded with Sebastián's answers; Sprint 4 follow-ups with the project managers recorded (26/10, 28/10, 02/11 and 03/11/2026, mainly through WhatsApp); Gisel's and Samuel's answers are pending |
 | 2 | Deployment diagram: AWS EC2 with Amazon Linux 2023, Python version, labelled `requirements.txt` arrow, "Proyect" typo | [2.1 Deployment View](#21-deployment-view) | Sebastián | ✅ Done — new UML diagram in 2.1 |
 | 3 | Component diagram: draw the dependencies and add `config` | [2.2 Implementation View](#22-implementation-view) | Samuel | ✅ Done — dependencies drawn, `config` added and every developed requirement included |
 | 4 | Data model: `times_downloaded` as `INT`; remove "not in `main`" for `tutoring_tutoringrating` | [2.3 Data Model](#23-data-model) | Gisel | ✅ Done — model generated from the Django models; `times_downloaded` is `INT` |
-| 5 | Synchronize the Wiki requirements table with the board and update the Deliverable 2 corrections table | [Requirements](Requirements), [9.2](#92-pending-corrections-from-deliverable-2) | Sebastián | ✅ Done — sprint, responsible and status of every requirement updated; pending Deliverable 2 corrections followed up in 9.2 |
+| 5 | Synchronize the Wiki requirements table with the board and update the Deliverable 2 corrections table | [Requirements](Requirements), [9.2](#92-pending-corrections-from-deliverable-2) | Sebastián | ✅ Done — sprint, responsible, status and pull request of every requirement updated; pending Deliverable 2 corrections followed up in 9.2 |
 | 6 | README pull request from 15/10 not merged; `.mailmap`; protection of `main` | Repository | Sebastián | ✅ Done — the README update of 15/10 had reached `main` as a direct commit (`d209eb2`); the README and the new `.mailmap` were then updated through the reviewed pull request #75, and `main` is protected with the ruleset *Protect main* (pull request with one approval, no force pushes, no deletion) |
 | 7 | Publish the documentation during the sprint, not on the delivery day | Wiki | Sebastián, Gisel, Samuel | ✅ Done — Deliverable 4 page published during Sprint 4 and updated as each requirement was merged |
  
@@ -307,4 +333,4 @@ Corrections from [Deliverable 2](Deliverable-2) still open at the end of Sprint 
 |---|---|---|---|
 | Weekly meetings answered individually, including 03/09/2026 | [Weekly Meetings](Weekly-Meetings) | Sebastián, Gisel, Samuel | ✅ Done for Sprints 2 and 3 — the real date of the project managers' meeting is pending |
 | Traceability: RF-06 merged without a pull request; unified Git identities | Repository (`.mailmap`, branch protection, comment on issue #7) | Sebastián, Gisel | ✅ Done — traceability note on issue #7 (RF-06 entered `main` through `9397baa` and `dd4c7c1` without a pull request), `.mailmap` added in pull request #75 and `main` protected with a ruleset |
-
+ 

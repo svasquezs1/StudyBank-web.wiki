@@ -455,3 +455,78 @@ I plan to meet with my team to define our workflow for the next sprint, discuss 
 - **What will I do next week?**
   _Pending — Samuel's answer._
  
+---
+
+### Project Managers Follow-up — 26/10, 28/10, 02/11 and 03/11/2026
+
+**Attendees:** Sebastián Vásquez, Gisel Jaramillo, Samuel Serna and the project managers
+
+**Channel:** mainly WhatsApp
+
+Follow-up of the Sprint 4 progress with the project managers between 26/10 and 03/11/2026.
+
+---
+
+### Week 15 — 05/11/2026
+
+**Attendees:** Sebastián Vásquez, Gisel Jaramillo, Samuel Serna
+
+> **Sebastián Vásquez**
+
+- **What did I do this week?**
+  I deployed StudyBank on the AWS EC2 instance of the Learner Lab following the course tutorial (Amazon Linux 2023, Python 3.12, Django server on port 80), opened the pull request that updates the README for AWS and adds the `.mailmap` file (PR #75), and published the first version of the Deliverable 4 page.
+- **What obstacles did I have?**
+  The public IP of the instance changes every time the lab starts, so `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` had to be updated by hand before each session.
+- **What will I do next week?**
+  I will automate the start and update of the server with scripts, implement the public user profile (RF-23) and write the automated tests of the `accounts` app.
+
+> **Gisel Jaramillo**
+
+- **What did I do this week?**
+  _Pending — Gisel's answer._
+- **What obstacles did I have?**
+  _Pending — Gisel's answer._
+- **What will I do next week?**
+  _Pending — Gisel's answer._
+
+> **Samuel Serna**
+
+- **What did I do this week?**
+  _Pending — Samuel's answer._
+- **What obstacles did I have?**
+  _Pending — Samuel's answer._
+- **What will I do next week?**
+  _Pending — Samuel's answer._
+
+---
+
+### Week 16 — 12/11/2026 (Sprint 4 Review)
+
+**Attendees:** Sebastián Vásquez, Gisel Jaramillo, Samuel Serna
+
+> **Sebastián Vásquez**
+
+- **What did I do this week?**
+  I protected `main` with a ruleset that requires a reviewed pull request and merged the README and `.mailmap` update (PR #75), the deployment scripts and guide (PR #78), the public user profile (RF-23, PR #79), the feedback messages for login, registration and logout (UX-01, PR #83), the `seed_studybank` command with the shared data and administrator accounts (DATA-01, PR #85) and the `accounts` tests (PR #86, which closed RNF-04 and RNF-05). I reviewed my teammates' pull requests and updated the EC2 instance to the final version of `main`, with the shared data and 10 study materials.
+- **What obstacles did I have?**
+  The pull requests of RF-23 and UX-01 had a merge conflict in `accounts/views.py`, solved by keeping both changes. The EC2 instance was 24 commits behind `main`, so the code had to be updated before running the new deployment script.
+- **What will I do next week?**
+  I will present the demo of the deployment, UX-01 and RF-23 in the Sprint Review, record the Sprint 4 retrospective with the team and close the final documentation.
+
+> **Gisel Jaramillo**
+
+- **What did I do this week?**
+  _Pending — Gisel's answer._
+- **What obstacles did I have?**
+  _Pending — Gisel's answer._
+- **What will I do next week?**
+  _Pending — Gisel's answer._
+
+> **Samuel Serna**
+
+- **What did I do this week?**
+  _Pending — Samuel's answer._
+- **What obstacles did I have?**
+  _Pending — Samuel's answer._
+- **What will I do next week?**
+  _Pending — Samuel's answer._
